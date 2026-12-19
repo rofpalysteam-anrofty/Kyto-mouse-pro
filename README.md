@@ -1,6 +1,6 @@
 <div align="center">
 
-# KYTO MOUSE PRO
+# KYTO MOUSE PRO 3
 
 **Play mobile games with a mouse and keyboard, like on a PC.**
 
@@ -14,9 +14,23 @@
 
 Kyto Mouse Pro turns the keys and mouse of a wired keyboard and mouse into touches on the screen: WASD moves a virtual stick, the mouse turns the camera, mouse buttons fire, keys press the on-screen buttons. You draw the layout once over your game and keep it as a profile.
 
-> **Status: version 0.1.0, first build.** The code is checked with automatic tests of the mapping engine and is built on GitHub, but it has **not been tried on a real phone by the author yet**. If something does not work, open *Diagnostics* in the app, copy the text and open an issue.
+> **Status: version 0.2.0, second release.** The code is checked with automatic tests of the mapping engine and is built on GitHub, but it has **not been tried on a real phone by the author yet**. If something does not work, open *Diagnostics* in the app, copy the text and open an issue.
 
 This is an independent, original app. It is not related to, and does not copy, any other mouse-mapping app.
+
+## Kyto Mouse Pro 3 preview
+
+<div align="center">
+
+![Kyto Mouse Pro 3 logo](assets/kyto-mouse-pro-3.svg)
+
+![Animated key mapping preview](assets/keymap-preview.svg)
+
+![Animated macro preview](assets/macro-preview.svg)
+
+![Animated mouse preview](assets/mouse-preview.svg)
+
+</div>
 
 ## What it does
 
@@ -70,6 +84,10 @@ sh test/run.sh
 ```
 
 How it works: `app/src/main/java/org/kyto/mouse/core` (engine, no Android), `.../server` (the helper: reads `/dev/input`, injects touches), the rest is the app.
+
+## Release 0.2.0
+
+Second public release. Includes the Kyto Mouse Pro 3 visual identity, indigo/violet theme, and a local game library for selecting and launching installed games. The existing mapping engine and activation methods are retained.
 
 ## License
 
