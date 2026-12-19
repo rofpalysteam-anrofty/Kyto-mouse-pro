@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         void key(String name);
     }
 
-    private static final String VERSION = "0.1.0";
+    private static final String VERSION = "3.0.0";
     private static final String[][] COLOURS = {
             {"White", "#FFFFFF"}, {"Green", "#19E3B1"}, {"Red", "#FF3B4E"}, {"Blue", "#22A7FF"},
             {"Yellow", "#FFD23F"}, {"Pink", "#FF7AC8"}, {"Cyan", "#22E0FF"}};
@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
         // header
         LinearLayout hdr = ui.row();
         TextView title = ui.text("", 24, s.text);
-        SpannableStringBuilder sb = new SpannableStringBuilder("KYTO MOUSE PRO");
+        SpannableStringBuilder sb = new SpannableStringBuilder("KYTO MOUSE PRO 3");
         sb.setSpan(new ForegroundColorSpan(s.accent), 5, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         title.setText(sb);
         title.setTypeface(s.head);
@@ -159,7 +159,7 @@ public class MainActivity extends Activity {
         page.addView(macroPanel());
         page.addView(themePanel());
         page.addView(helpPanel());
-        TextView foot = ui.dim("Kyto Mouse Pro " + VERSION + "  \u00B7  BSL-1.0\n" + T.s("An independent app. Not affiliated with any other mouse-mapping app."));
+        TextView foot = ui.dim("Kyto Mouse Pro 3 " + VERSION + "  \u00B7  BSL-1.0\n" + T.s("An independent app. Not affiliated with any other mouse-mapping app."));
         foot.setGravity(Gravity.CENTER);
         foot.setPadding(0, ui.dp(6), 0, 0);
         page.addView(foot);
