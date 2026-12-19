@@ -148,6 +148,7 @@ public class MainActivity extends Activity {
         sub.setPadding(0, ui.dp(2), 0, ui.dp(14));
         page.addView(sub);
 
+        page.addView(GameLibrary.panel(this, ui));
         page.addView(activationPanel());
         page.addView(permissionPanel());
         page.addView(playPanel());
