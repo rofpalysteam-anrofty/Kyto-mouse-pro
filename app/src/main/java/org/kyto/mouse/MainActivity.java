@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
         LinearLayout bar = ui.row();
         bar.setPadding(ui.dp(7), ui.dp(6), ui.dp(7), ui.dp(6));
         bar.setBackgroundColor(0xFF171C50);
-        String[] labels = {"⌂\\nGAME", "⌘\\nKEYMAP", "⚙\\nSETTING", "◉\\nPROFILE"};
+        String[] labels = {"⌂\nGAME", "⌘\nKEYMAP", "⚙\nSETTING", "◉\nPROFILE"};
         for (int i = 0; i < labels.length; i++) {
             final int tab = i;
             TextView item = ui.text(labels[i], 12, i == selectedTab ? 0xFFFFFFFF : 0xFFB8BCEB);
