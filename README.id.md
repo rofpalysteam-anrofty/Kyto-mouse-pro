@@ -1,6 +1,6 @@
 <div align="center">
 
-# KYTO MOUSE PRO
+# KYTO MOUSE PRO 3
 
 **Main game HP pakai mouse dan keyboard, seperti di PC.**
 
@@ -8,9 +8,9 @@
 
 </div>
 
-Kyto Mouse Pro mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
+Kyto Mouse Pro 3 mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
 
-> **Status: versi 0.1.0, build pertama.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
+> **Status: versi 3.0.0 (rebranding dan pembaruan tema pada branch pengembangan).** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
 
 Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi pemeta mouse lain.
 
@@ -22,7 +22,7 @@ Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi 
 - Gaya pointer: panah / titik / silang / cincin, warna, ukuran, kejelasan
 - Makro (`tap`, `swipe`, `down`, `up`, `wait`), profil (gandakan, ganti nama, ekspor/impor)
 - Tombol jeda: mengembalikan mouse dan keyboard ke Android
-- Tema Hitam / Merah dan Hitam / Biru
+- Tema gaming Indigo / Violet
 
 ## Metode aktivasi
 
