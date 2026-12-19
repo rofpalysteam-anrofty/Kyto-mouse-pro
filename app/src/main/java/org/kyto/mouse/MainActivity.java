@@ -245,7 +245,7 @@ public class MainActivity extends Activity {
         playStatus = ui.text("", 14, s.text);
         playStatus.setPadding(0, 0, 0, ui.dp(6));
         p.addView(playStatus);
-        startBtn = ui.button(T.s("Start"), true, v -> onStart());
+        startBtn = ui.button(T.s("Start"), true, v -> startOrStop());
         startBtn.setMinHeight(ui.dp(54));
         startBtn.setTextSize(17);
         p.addView(startBtn, new LinearLayout.LayoutParams(-1, -2));
@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
         return p;
     }
 
-    private void onStart() {
+    private void startOrStop() {
         if (OverlayService.running) {
             startService(new Intent(this, OverlayService.class).setAction(OverlayService.A_STOP));
             return;
