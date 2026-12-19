@@ -2,7 +2,7 @@ plugins {
     id 'com.android.application'
 }
 
-def kytoVersion = (project.findProperty('kytoVersion') ?: '0.1.0').toString()
+def kytoVersion = (project.findProperty('kytoVersion') ?: '0.3.0').toString()
 def kytoCode = (kytoVersion.split('\\.').collect { it.toInteger() }).with { it[0] * 10000 + it[1] * 100 + it[2] }
 
 android {
