@@ -104,7 +104,7 @@ jobs:
           KYTO_KEYSTORE_PASSWORD: ${{ secrets.KYTO_KEYSTORE_PASSWORD }}
         run: |
           set -o pipefail
-          gradle --no-daemon -PkytoVersion=${{ steps.v.outputs.v }} assembleRelease 2>&1 | tee build.log
+          gradle --no-daemon clean -PkytoVersion=${{ steps.v.outputs.v }} assembleRelease 2>&1 | tee build.log
 
       - name: Name the file and the checksums
         run: |
