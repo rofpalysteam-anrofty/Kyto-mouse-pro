@@ -148,6 +148,7 @@ public class MainActivity extends Activity {
         TextView sub = ui.dim(T.s("Play mobile games with a mouse and keyboard, like on a PC."));
         sub.setPadding(0, ui.dp(2), 0, ui.dp(14));
         page.addView(sub);
+        page.addView(heroPanel());
 
         if (selectedTab == 0) {
             page.addView(GameLibrary.panel(this, ui));
@@ -206,6 +207,34 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    /** Original Kyto command banner: quick navigation without changing mapping behavior. */
+    private View heroPanel() {
+        LinearLayout hero = ui.panel("KYTO GAMING HUB");
+        TextView headline = ui.text("PRECISION CONTROL", 22, s.text);
+        headline.setTypeface(s.head);
+        headline.setLetterSpacing(0.06f);
+        hero.addView(headline);
+        TextView copy = ui.dim("Build your layout. Tune your mouse. Play your way.");
+        copy.setPadding(0, ui.dp(4), 0, ui.dp(12));
+        hero.addView(copy);
+        LinearLayout actions = ui.buttons(
+                ui.button("KEYMAP STUDIO", true, v -> {
+                    selectedTab = 1;
+                    build();
+                }),
+                ui.button("MOUSE SETTINGS", false, v -> {
+                    selectedTab = 2;
+                    build();
+                }));
+        hero.addView(actions);
+        TextView note = ui.text("●  MAPPING ENGINE READY", 11, s.ok);
+        note.setTypeface(s.mono);
+        note.setLetterSpacing(0.06f);
+        note.setPadding(0, ui.dp(12), 0, 0);
+        hero.addView(note);
+        return hero;
     }
 
     private LinearLayout bottomNavigation() {
