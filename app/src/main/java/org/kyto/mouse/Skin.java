@@ -28,23 +28,23 @@ final class Skin {
         this.blue = blue;
         dp = c.getResources().getDisplayMetrics().density;
         if (!blue) {
-            bg = 0xFF080A1A;
-            panel = 0xFF15183B;
-            panel2 = 0xFF20265A;
-            line = 0xFF5158B8;
+            bg = 0xFF0A0B20;
+            panel = 0xFF191C4B;
+            panel2 = 0xFF292F78;
+            line = 0xFF555EC8;
             accent = 0xFF777BFF;
-            accent2 = 0xFF9B7BFF;
+            accent2 = 0xFFAD78FF;
         } else {
-            bg = 0xFF080A1A;
-            panel = 0xFF15183B;
-            panel2 = 0xFF20265A;
-            line = 0xFF5158B8;
+            bg = 0xFF0A0B20;
+            panel = 0xFF191C4B;
+            panel2 = 0xFF292F78;
+            line = 0xFF555EC8;
             accent = 0xFF777BFF;
-            accent2 = 0xFF9B7BFF;
+            accent2 = 0xFFAD78FF;
         }
-        onAccent = 0xFF05060A;
+        onAccent = 0xFFFFFFFF;
         text = 0xFFF1F2F6;
-        dim = 0xFF8D90A0;
+        dim = 0xFFB0B5E5;
         ok = 0xFF19E3B1;
         warn = 0xFFFFB020;
         bad = 0xFFFF5566;
