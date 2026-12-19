@@ -18,7 +18,7 @@ name: Kyto Mouse Pro build
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, 'feature/kyto-mouse-pro-3']
 
 permissions:
   contents: write            # to make the Release and the ci-log branch
@@ -39,6 +39,7 @@ jobs:
           v="$(tr -d ' \r\n' < VERSION)"
           echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION must look like 0.1.0"; exit 1; }
           echo "v=$v" >> "$GITHUB_OUTPUT"
+          echo "Building release v$v from $GITHUB_REF"
 
       - uses: actions/setup-java@v4
         with:
@@ -110,7 +111,9 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/release/*.apk dist/KytoMousePro.apk
           (cd dist && sha256sum KytoMousePro.apk | tee SHA256SUMS.txt)
-          ls -l dist
+          ls -lh dist
+          echo "APK_BYTES=$(stat -c%s dist/KytoMousePro.apk)" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK size: $(du -h dist/KytoMousePro.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:

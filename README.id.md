@@ -1,6 +1,6 @@
 <div align="center">
 
-# KYTO MOUSE PRO
+# KYTO MOUSE PRO 3
 
 **Main game HP pakai mouse dan keyboard, seperti di PC.**
 
@@ -8,11 +8,25 @@
 
 </div>
 
-Kyto Mouse Pro mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
+Kyto Mouse Pro 3 mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
 
-> **Status: versi 0.1.0, build pertama.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
+> **Status: versi 0.2.0, rilis kedua.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
 
 Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi pemeta mouse lain.
+
+## Tampilan Kyto Mouse Pro 3
+
+<div align="center">
+
+![Logo Kyto Mouse Pro 3](assets/kyto-mouse-pro-3.svg)
+
+![Pratinjau keymapping animasi](assets/keymap-preview.svg)
+
+![Pratinjau macro animasi](assets/macro-preview.svg)
+
+![Pratinjau mouse animasi](assets/mouse-preview.svg)
+
+</div>
 
 ## Fitur
 
@@ -22,7 +36,8 @@ Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi 
 - Gaya pointer: panah / titik / silang / cincin, warna, ukuran, kejelasan
 - Makro (`tap`, `swipe`, `down`, `up`, `wait`), profil (gandakan, ganti nama, ekspor/impor)
 - Tombol jeda: mengembalikan mouse dan keyboard ke Android
-- Tema Hitam / Merah dan Hitam / Biru
+- Tema gaming Indigo / Violet
+- Game Library: pilih, simpan, jalankan, dan hapus game yang terpasang
 
 ## Metode aktivasi
 
@@ -52,6 +67,10 @@ APK ditandatangani dengan kunci sementara sampai pemilik repo memasang kunci tet
 - Sebagian game online **mem-banned akun** yang memakai alat mouse dan keyboard. Pakai hanya di game yang membolehkan. Risikonya kamu tanggung sendiri.
 - Game yang mendeteksi sentuhan buatan bisa mengabaikannya.
 - Tidak semua HP mengizinkan semua metode. *Diagnosis* di aplikasi menunjukkan apa yang berhasil.
+
+## Rilis 0.2.0
+
+Rilis publik kedua. Memperkenalkan identitas visual Kyto Mouse Pro 3, tema indigo/violet, dan Game Library lokal untuk memilih serta menjalankan game yang sudah terpasang. Mesin keymapping dan metode aktivasi yang sudah ada tetap dipertahankan.
 
 ## Lisensi
 

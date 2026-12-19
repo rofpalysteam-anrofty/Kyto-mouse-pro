@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         void key(String name);
     }
 
-    private static final String VERSION = "0.1.0";
+    private static final String VERSION = "0.2.0";
     private static final String[][] COLOURS = {
             {"White", "#FFFFFF"}, {"Green", "#19E3B1"}, {"Red", "#FF3B4E"}, {"Blue", "#22A7FF"},
             {"Yellow", "#FFD23F"}, {"Pink", "#FF7AC8"}, {"Cyan", "#22E0FF"}};
@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     private Button startBtn, pauseBtn;
     private final Handler h = new Handler(Looper.getMainLooper());
     private boolean askedMethod;
+    private int selectedTab = 0;
 
     private final Backend.Listener live = new Backend.Listener() {
         @Override
@@ -132,7 +133,7 @@ public class MainActivity extends Activity {
         // header
         LinearLayout hdr = ui.row();
         TextView title = ui.text("", 24, s.text);
-        SpannableStringBuilder sb = new SpannableStringBuilder("KYTO MOUSE PRO");
+        SpannableStringBuilder sb = new SpannableStringBuilder("KYTO MOUSE PRO 3");
         sb.setSpan(new ForegroundColorSpan(s.accent), 5, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         title.setText(sb);
         title.setTypeface(s.head);
@@ -148,18 +149,30 @@ public class MainActivity extends Activity {
         sub.setPadding(0, ui.dp(2), 0, ui.dp(14));
         page.addView(sub);
 
-        page.addView(activationPanel());
-        page.addView(permissionPanel());
-        page.addView(playPanel());
-        page.addView(profilePanel());
-        page.addView(mousePanel());
-        page.addView(keysPanel());
-        page.addView(pointerPanel());
-        page.addView(optionsPanel());
-        page.addView(macroPanel());
-        page.addView(themePanel());
-        page.addView(helpPanel());
-        TextView foot = ui.dim("Kyto Mouse Pro " + VERSION + "  \u00B7  BSL-1.0\n" + T.s("An independent app. Not affiliated with any other mouse-mapping app."));
+        if (selectedTab == 0) {
+            page.addView(GameLibrary.panel(this, ui));
+            page.addView(playPanel());
+            page.addView(activationPanel());
+            page.addView(permissionPanel());
+        } else if (selectedTab == 1) {
+            page.addView(keymapStudioPanel());
+            page.addView(playPanel());
+            page.addView(keysPanel());
+            page.addView(macroPanel());
+        } else if (selectedTab == 2) {
+            page.addView(mousePanel());
+            page.addView(pointerPanel());
+            page.addView(optionsPanel());
+            page.addView(themePanel());
+            page.addView(activationPanel());
+            page.addView(permissionPanel());
+            page.addView(helpPanel());
+        } else {
+            page.addView(profilePanel());
+            page.addView(macroPanel());
+            page.addView(helpPanel());
+        }
+        TextView foot = ui.dim("Kyto Mouse Pro 3 " + VERSION + "  \u00B7  BSL-1.0\n" + T.s("An independent app. Not affiliated with any other mouse-mapping app."));
         foot.setGravity(Gravity.CENTER);
         foot.setPadding(0, ui.dp(6), 0, 0);
         page.addView(foot);
@@ -168,9 +181,15 @@ public class MainActivity extends Activity {
         FrameLayout wrap = new FrameLayout(this);
         wrap.addView(page, new FrameLayout.LayoutParams(maxW, -2, Gravity.CENTER_HORIZONTAL));
         scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
         scroll.setBackgroundColor(s.bg);
         scroll.addView(wrap, new ViewGroupLayout().match());
-        setContentView(scroll);
+
+        LinearLayout shell = ui.column();
+        shell.setBackgroundColor(s.bg);
+        shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        shell.addView(bottomNavigation(), new LinearLayout.LayoutParams(-1, ui.dp(66)));
+        setContentView(shell);
         final int fy = keep;
         scroll.post(new Runnable() {
             @Override
@@ -187,6 +206,81 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    private LinearLayout bottomNavigation() {
+        LinearLayout bar = ui.row();
+        bar.setPadding(ui.dp(7), ui.dp(6), ui.dp(7), ui.dp(6));
+        bar.setBackgroundColor(0xFF171C50);
+        String[] labels = {"⌂\\nGAME", "⌘\\nKEYMAP", "⚙\\nSETTING", "◉\\nPROFILE"};
+        for (int i = 0; i < labels.length; i++) {
+            final int tab = i;
+            TextView item = ui.text(labels[i], 12, i == selectedTab ? 0xFFFFFFFF : 0xFFB8BCEB);
+            item.setTypeface(s.head);
+            item.setGravity(Gravity.CENTER);
+            item.setLineSpacing(0, 0.95f);
+            item.setBackground(s.plain(i == selectedTab ? 0xFF5965F5 : 0xFF252B70,
+                    i == selectedTab ? 0xFF9A9EFF : 0xFF414A9A));
+            item.setPadding(ui.dp(3), ui.dp(4), ui.dp(3), ui.dp(4));
+            item.setOnClickListener(v -> {
+                if (selectedTab != tab) {
+                    selectedTab = tab;
+                    build();
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
+            lp.setMargins(ui.dp(3), 0, ui.dp(3), 0);
+            bar.addView(item, lp);
+        }
+        return bar;
+    }
+
+    private View keymapStudioPanel() {
+        LinearLayout p = ui.panel("Keymap studio");
+        p.addView(ui.dim("Buka editor overlay Kyto untuk menempatkan titik sentuh dan mengatur kontrol game. Mesin pemetaan yang sudah ada tetap digunakan."));
+        p.addView(ui.button("BUKA EDITOR KEYMAP", true, v -> {
+            if (!OverlayService.running) {
+                toast(T.s("Press Start first"));
+                return;
+            }
+            startService(new Intent(this, OverlayService.class).setAction(OverlayService.A_EDIT_LATER));
+        }), new LinearLayout.LayoutParams(-1, -2));
+        p.addView(ui.gap(12));
+        String[][] tools = {
+                {"☝", "Sentuh", "Tap dan tombol aksi"},
+                {"↗", "Geser", "Gerakan swipe"},
+                {"↕", "Gulir Mouse", "Scroll mouse"},
+                {"⌘", "Makro", "Rangkaian input otomatis"},
+                {"✥", "Joystick", "Gerakan WASD"},
+                {"⊕", "Tampilan FPS", "Area bidik dan kontrol"},
+                {"◎", "Lihat Bebas", "Kontrol pandangan"},
+                {"◉", "Pilih Mouse", "Tombol mouse"}
+        };
+        for (int i = 0; i < tools.length; i += 2) {
+            LinearLayout r = ui.row();
+            for (int j = i; j < Math.min(i + 2, tools.length); j++) {
+                LinearLayout tile = ui.column();
+                tile.setGravity(Gravity.CENTER);
+                tile.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12));
+                tile.setBackground(s.plain(0xFF20265A, 0xFF747BFF));
+                TextView glyph = ui.text(tools[j][0], 26, 0xFFE9E8FF);
+                glyph.setGravity(Gravity.CENTER);
+                tile.addView(glyph);
+                TextView name = ui.text(tools[j][1], 14, s.text);
+                name.setTypeface(s.head);
+                name.setGravity(Gravity.CENTER);
+                tile.addView(name);
+                TextView detail = ui.dim(tools[j][2]);
+                detail.setGravity(Gravity.CENTER);
+                tile.addView(detail);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+                lp.setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+                r.addView(tile, lp);
+            }
+            p.addView(r);
+        }
+        p.addView(ui.dim("Catatan: pilihan komponen di atas adalah panduan visual. Penempatan dan pengikatan tombol dilakukan melalui editor overlay yang aktif."));
+        return p;
     }
 
     /** Tiny helper so that the scroll child gets MATCH_PARENT x WRAP_CONTENT. */
