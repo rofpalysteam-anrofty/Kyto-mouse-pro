@@ -1,0 +1,177 @@
+# Kyto Mouse Pro - builds KytoMousePro.apk on GitHub and puts it in a Release (notes from CHANGELOG.md, see tools/release_notes.py).
+#
+# It starts by itself on every push to the main branch (the Release gets the number in the file VERSION) - or by hand:
+#     Actions -> "Kyto Mouse Pro build" -> Run workflow
+# After about 5 minutes the page  Releases  has the newest release, and this link always gives the newest APK:
+#     https://github.com/USER/REPO/releases/latest/download/KytoMousePro.apk
+#
+# The log of every build is also saved in the branch  ci-log  (file build.log), so that errors can be read without opening Actions.
+#
+# SIGNING (recommended, once): Android only installs a new APK OVER the old app when both are signed with the same key.
+# Without the two secrets below every build gets a different throw-away key: the app installs fine, but an update asks to uninstall the old app first.
+#     python3 tools/make_keystore.py            (makes the key and prints the two values)
+#     GitHub: Settings -> Secrets and variables -> Actions -> New repository secret:
+#         KYTO_KEYSTORE_B64        the long text that the tool prints
+#         KYTO_KEYSTORE_PASSWORD   the password that the tool prints
+name: Kyto Mouse Pro build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write            # to make the Release and the ci-log branch
+
+concurrency:
+  group: kyto-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: v
+        name: Version
+        run: |
+          v="$(tr -d ' \r\n' < VERSION)"
+          echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION must look like 0.1.0"; exit 1; }
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Tests of the mapping engine (plain Java, no phone needed)
+        run: |
+          set -o pipefail
+          sh test/run.sh 2>&1 | tee test.log
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      # The GitHub machine (ubuntu-latest) already has the Android SDK.
+      - name: Android SDK (platform 34 + build-tools 34.0.0)
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Android SDK folder: $SDK"
+          SDKM="$(command -v sdkmanager || true)"
+          [ -n "$SDKM" ] || SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --sdk_root="$SDK" --licenses > /dev/null || true
+          "$SDKM" --sdk_root="$SDK" --install "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK" > local.properties
+
+      # libkytograb.so lets the server take the mouse / keyboard away from Android while mapping (EVIOCGRAB).
+      - name: Native part (libkytograb.so for 4 CPU types)
+        run: |
+          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}"
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then NDK="$(ls -d "$ANDROID_HOME"/ndk/* 2>/dev/null | sort -V | tail -1)"; fi
+          echo "NDK: $NDK"
+          BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          if [ ! -d "$BIN" ]; then
+            echo "::warning::No NDK found: the app is built without the 'take the mouse away from Android' part."
+            exit 0
+          fi
+          for pair in arm64-v8a:aarch64-linux-android24 armeabi-v7a:armv7a-linux-androideabi24 x86_64:x86_64-linux-android24 x86:i686-linux-android24; do
+            abi="${pair%%:*}"; tgt="${pair##*:}"
+            mkdir -p "app/src/main/jniLibs/$abi"
+            "$BIN/$tgt-clang" -shared -fPIC -O2 -Wl,-z,max-page-size=16384 -o "app/src/main/jniLibs/$abi/libkytograb.so" native/kytograb.c \
+              || echo "::warning::native build failed for $abi"
+          done
+          ls -l app/src/main/jniLibs/* || true
+
+      - name: Your signing key (optional)
+        env:
+          KS_B64: ${{ secrets.KYTO_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/kyto.keystore"
+            echo "KYTO_KEYSTORE=$RUNNER_TEMP/kyto.keystore" >> "$GITHUB_ENV"
+            echo "Signing with your key."
+          else
+            echo "::warning::No KYTO_KEYSTORE_B64 secret: the APK gets a throw-away key (updates will ask to uninstall the old app). See the top of this file."
+          fi
+
+      - name: Build the APK
+        env:
+          KYTO_KEYSTORE_PASSWORD: ${{ secrets.KYTO_KEYSTORE_PASSWORD }}
+        run: |
+          set -o pipefail
+          gradle --no-daemon -PkytoVersion=${{ steps.v.outputs.v }} assembleRelease 2>&1 | tee build.log
+
+      - name: Name the file and the checksums
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/KytoMousePro.apk
+          (cd dist && sha256sum KytoMousePro.apk | tee SHA256SUMS.txt)
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: dist/
+
+      - name: Release notes
+        env:
+          V: ${{ steps.v.outputs.v }}
+        id: notes
+        run: |
+          python3 tools/release_notes.py "$V" --repo "$GITHUB_REPOSITORY" --sums dist/SHA256SUMS.txt > NOTES.md
+          echo "title=$(python3 tools/release_notes.py "$V" --title)" >> "$GITHUB_OUTPUT"
+          cat NOTES.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.v }}
+          name: ${{ steps.notes.outputs.title }}
+          body_path: NOTES.md
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/KytoMousePro.apk
+            dist/SHA256SUMS.txt
+
+      # Older versions that are in CHANGELOG.md get the same tidy title and notes (their files stay as they are).
+      - name: Tidy the older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.v }}
+        run: |
+          for old in $(python3 tools/release_notes.py --list); do
+            [ "$old" = "$V" ] && continue
+            if gh release view "v$old" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              python3 tools/release_notes.py "$old" --repo "$GITHUB_REPOSITORY" > "OLD-$old.md"
+              gh release edit "v$old" --repo "$GITHUB_REPOSITORY" --title "$(python3 tools/release_notes.py "$old" --title)" \
+                --notes-file "OLD-$old.md" --latest=false \
+                && echo "updated v$old" || echo "could not update v$old (not important)"
+            else
+              echo "no release v$old - skipped"
+            fi
+          done
+
+      # Always runs (also when the build failed): keeps the log in the branch ci-log.
+      - name: Save the build log in the branch ci-log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set +e
+          OUT="$RUNNER_TEMP/cilog"
+          rm -rf "$OUT"; mkdir -p "$OUT"
+          tail -c 600000 build.log > "$OUT/build.log" 2>/dev/null || echo "(no build.log: the build did not start)" > "$OUT/build.log"
+          cp test.log "$OUT/test.log" 2>/dev/null || true
+          echo "commit: $GITHUB_SHA  run: $GITHUB_RUN_ID  status: $JOB_STATUS" > "$OUT/STATUS.txt"
+          cd "$OUT"
+          git init -q -b ci-log
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI log of $GITHUB_SHA ($JOB_STATUS)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-log && echo "log saved in branch ci-log" || echo "could not save the log (not important)"

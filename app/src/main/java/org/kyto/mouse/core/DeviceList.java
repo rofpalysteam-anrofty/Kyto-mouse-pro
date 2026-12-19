@@ -1,0 +1,77 @@
+// Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
+package org.kyto.mouse.core;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Reads /proc/bus/input/devices: which keyboards and mice (USB / Bluetooth) are plugged in, and which /dev/input/eventN belongs to each. */
+public final class DeviceList {
+    public static final class Dev {
+        public String name = "";
+        public int bus;
+        public String event;            // "event4"
+        public boolean mouse;           // has a mouse handler
+        public boolean keys;            // has a keyboard handler
+        public boolean letters;         // really a keyboard (has the A key)
+
+        public String path() {
+            return "/dev/input/" + event;
+        }
+
+        public String id() {
+            return event + ":" + name;
+        }
+
+        /** USB (0003) or Bluetooth (0005) mouse / keyboard: the built-in buttons and the touch screen are left alone. */
+        public boolean wanted() {
+            return event != null && (bus == 3 || bus == 5) && (mouse || keys);
+        }
+
+        public String kind() {
+            return mouse ? "mouse" : (letters ? "keyboard" : "keys");
+        }
+    }
+
+    public static List<Dev> parse(String text) {
+        List<Dev> out = new ArrayList<Dev>();
+        if (text == null) return out;
+        Dev d = null;
+        for (String raw : text.split("\n")) {
+            String line = raw.trim();
+            if (line.isEmpty()) {
+                if (d != null) out.add(d);
+                d = null;
+                continue;
+            }
+            if (d == null) d = new Dev();
+            if (line.startsWith("I:")) {
+                int k = line.indexOf("Bus=");
+                if (k >= 0) {
+                    int e = line.indexOf(' ', k);
+                    try {
+                        d.bus = Integer.parseInt(line.substring(k + 4, e < 0 ? line.length() : e).trim(), 16);
+                    } catch (NumberFormatException ignore) {
+                    }
+                }
+            } else if (line.startsWith("N:")) {
+                int a = line.indexOf('"'), b = line.lastIndexOf('"');
+                d.name = a >= 0 && b > a ? line.substring(a + 1, b) : line.substring(2).trim();
+            } else if (line.startsWith("H:")) {
+                for (String t : line.substring(line.indexOf('=') + 1).trim().split("\\s+")) {
+                    if (t.matches("event\\d+")) d.event = t;
+                    else if (t.matches("mouse\\d+")) d.mouse = true;
+                    else if (t.equals("kbd")) d.keys = true;
+                }
+            } else if (line.startsWith("B:") && line.contains("KEY=")) {
+                String[] words = line.substring(line.indexOf("KEY=") + 4).trim().split("\\s+");
+                try {
+                    long low = Long.parseUnsignedLong(words[words.length - 1], 16);   // bits 0..31 (or 0..63) are always in the last word
+                    d.letters = ((low >> 30) & 1) != 0 && ((low >> 16) & 1) != 0;     // KEY_A and KEY_Q
+                } catch (NumberFormatException ignore) {
+                }
+            }
+        }
+        if (d != null) out.add(d);
+        return out;
+    }
+}

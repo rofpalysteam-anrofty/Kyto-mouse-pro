@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+def kytoVersion = (project.findProperty('kytoVersion') ?: '0.1.0').toString()
+def kytoCode = (kytoVersion.split('\\.').collect { it.toInteger() }).with { it[0] * 10000 + it[1] * 100 + it[2] }
+
+android {
+    namespace 'org.kyto.mouse'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.kyto.mouse'
+        minSdk 26
+        targetSdk 34
+        versionCode kytoCode
+        versionName kytoVersion
+    }
+
+    // A release key (so that a new APK installs over the old one): set these environment variables,
+    // otherwise the APK is signed with the debug key of the build machine.
+    signingConfigs {
+        release {
+            def ks = System.getenv('KYTO_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KYTO_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KYTO_KEY_ALIAS') ?: 'kyto'
+                keyPassword System.getenv('KYTO_KEY_PASSWORD') ?: System.getenv('KYTO_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KYTO_KEYSTORE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        aidl true
+    }
+
+    // The privileged server loads libkytograb.so from the app's lib folder, so it must be unpacked there.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

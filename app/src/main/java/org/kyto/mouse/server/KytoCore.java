@@ -1,0 +1,232 @@
+// Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
+package org.kyto.mouse.server;
+
+import android.os.RemoteException;
+import android.os.SystemClock;
+
+import org.kyto.mouse.core.Clock;
+import org.kyto.mouse.core.Engine;
+import org.kyto.mouse.core.Profile;
+import org.kyto.mouse.core.Touch;
+
+/**
+ * The real work of the privileged process, whichever way it was started (Shizuku, root, adb). It reads the USB mouse / keyboard,
+ * runs the Engine and injects the touches. The way to talk to it (binder or socket) is somebody else's job.
+ */
+public final class KytoCore {
+    public interface Events {
+        void cursor(float x, float y, boolean visible);
+
+        void mode(int mode);
+
+        void learned(int code);
+
+        void log(String line);
+    }
+
+    private final Clock clock = new Clock() {
+        @Override
+        public long now() {
+            return SystemClock.uptimeMillis();
+        }
+    };
+
+    private volatile Events cb;
+    private Engine engine;
+    private Touch touch;
+    private Injector injector;
+    private DeviceManager devices;
+    private volatile Profile profile = Profile.defaultProfile();
+    private volatile boolean alive = true;
+    private String injectError = "";
+    private volatile String lastLog = "";
+
+    public KytoCore() {
+    }
+
+    private void log(String s) {
+        lastLog = s;
+        Events c = cb;
+        if (c == null) return;
+        try {
+            c.log(s);
+        } catch (Throwable ignore) {
+        }
+    }
+
+    private final Touch.Sink nullSink = new Touch.Sink() {
+        @Override
+        public void send(int action, int actionIndex, int count, int[] ids, float[] xs, float[] ys, long downTime, long now) {
+        }
+    };
+
+    private final Touch.Sink sink = new Touch.Sink() {
+        @Override
+        public void send(int action, int actionIndex, int count, int[] ids, float[] xs, float[] ys, long downTime, long now) {
+            Injector i = injector;
+            if (i != null) i.send(action, actionIndex, count, ids, xs, ys, downTime, now);
+        }
+    };
+
+    private final Engine.Host host = new Engine.Host() {
+        @Override
+        public void cursor(float x, float y, boolean visible) {
+            Events c = cb;
+            if (c == null) return;
+            try {
+                c.cursor(x, y, visible);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void mode(int mode) {
+            Events c = cb;
+            if (c == null) return;
+            try {
+                c.mode(mode);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void learned(int code) {
+            Events c = cb;
+            if (c == null) return;
+            try {
+                c.learned(code);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void grab(boolean on) {
+            DeviceManager d = devices;
+            if (d != null) d.setGrab(on, profile.settings.grabMouse, profile.settings.grabKeyboard);
+        }
+
+        @Override
+        public void log(String line) {
+            KytoCore.this.log(line);
+        }
+    };
+
+    public synchronized void init(String nativeLib, int width, int height, Events callback) {
+        cb = callback;
+        if (engine != null) {
+            engine.setScreen(width, height);
+            return;
+        }
+        Native.load(nativeLib);
+        try {
+            injector = Injector.create();
+        } catch (Throwable t) {
+            injectError = String.valueOf(t.getMessage());
+        }
+        touch = new Touch(injector != null ? sink : nullSink, clock);
+        engine = new Engine(touch, host, clock);
+        engine.setScreen(width, height);
+        devices = new DeviceManager(engine);
+        devices.start();
+        Thread ticker = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (alive) {
+                    try {
+                        engine.tick();
+                    } catch (Throwable t) {
+                        log("tick: " + t);
+                    }
+                    try {
+                        Thread.sleep(8);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+            }
+        }, "kyto-tick");
+        ticker.setDaemon(true);
+        ticker.start();
+        log("service started (" + (injector != null ? "touch: " + injector.how : "NO touch injection") + ", grab: " + (Native.loaded ? "yes" : "no") + ")");
+    }
+
+    public void setProfile(String json) {
+        try {
+            profile = Profile.fromJson(json);
+            if (engine != null) engine.setProfile(profile);
+            DeviceManager d = devices;
+            if (d != null && engine != null) d.setGrab(engine.mode() == Engine.GAME || engine.mode() == Engine.CURSOR, profile.settings.grabMouse, profile.settings.grabKeyboard);
+        } catch (Throwable t) {
+            log("profile: " + t);
+        }
+    }
+
+    public void setScreen(int width, int height) {
+        if (engine != null) engine.setScreen(width, height);
+    }
+
+    public void setActive(boolean on) {
+        if (engine != null) engine.setActive(on);
+    }
+
+    public void setPaused(boolean paused) {
+        if (engine != null) engine.setPaused(paused);
+    }
+
+    public void learn(boolean on) {
+        if (engine != null) engine.learn(on);
+    }
+
+    public String status() {
+        StringBuilder b = new StringBuilder();
+        b.append("touch: ");
+        if (injector != null) {
+            b.append("ok (").append(injector.how).append(")");
+            if (injector.failures() > 0) b.append(", ").append(injector.failures()).append(" refused: ").append(injector.lastError);
+        } else {
+            b.append("NOT available - ").append(injectError);
+        }
+        b.append('\n');
+        b.append("grab: ").append(Native.loaded ? "ok" : "not available (" + Native.error + ")").append('\n');
+        b.append("devices:\n").append(devices != null ? devices.summary() : "  -\n");
+        if (!lastLog.isEmpty()) b.append("last message: ").append(lastLog).append('\n');
+        return b.toString();
+    }
+
+    public void testTap(final float x, final float y) {
+        final Touch t = touch;
+        if (t == null) return;
+        Thread th = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int slot = t.down(x, y);
+                try {
+                    Thread.sleep(80);
+                } catch (InterruptedException ignore) {
+                }
+                t.up(slot);
+            }
+        });
+        th.setDaemon(true);
+        th.start();
+    }
+
+    /** The app went away: give the mouse and keyboard back to Android, keep the process for the next connection. */
+    public void detach() {
+        cb = null;
+        try {
+            if (engine != null) engine.setActive(false);
+        } catch (Throwable ignore) {
+        }
+    }
+
+    public void destroy() {
+        alive = false;
+        try {
+            if (engine != null) engine.setActive(false);
+            if (devices != null) devices.stop();
+        } catch (Throwable ignore) {
+        }
+        System.exit(0);
+    }
+}

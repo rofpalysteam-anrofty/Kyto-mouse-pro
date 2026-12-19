@@ -1,0 +1,75 @@
+// Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
+package org.kyto.mouse;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.view.View;
+
+import org.kyto.mouse.core.Engine;
+import org.kyto.mouse.core.Profile;
+
+/** The see-through layer over the game: the labels of the layout and the mouse pointer. It never takes a touch. */
+final class HudView extends View {
+    interface SizeListener {
+        void size(int w, int h);
+    }
+
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final float dp;
+    private final int[] loc = new int[2];
+    private Profile profile;
+    private float cx, cy;
+    private boolean cursorVisible;
+    private int mode = Engine.OFF;
+    SizeListener sizeListener;
+
+    HudView(Context c) {
+        super(c);
+        dp = c.getResources().getDisplayMetrics().density;
+    }
+
+    void setProfile(Profile p) {
+        profile = p;
+        invalidate();
+    }
+
+    void setCursor(float x, float y, boolean visible) {
+        cx = x;
+        cy = y;
+        cursorVisible = visible;
+        invalidate();
+    }
+
+    void setMode(int m) {
+        mode = m;
+        invalidate();
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int ow, int oh) {
+        super.onSizeChanged(w, h, ow, oh);
+        if (sizeListener != null && w > 0 && h > 0) sizeListener.size(w, h);
+    }
+
+    @Override
+    protected void onDraw(Canvas c) {
+        Profile p = profile;
+        if (p == null) return;
+        getLocationOnScreen(loc);
+        int[] sz = Backend.realSize(getContext());
+        if (p.settings.hints && mode == Engine.GAME) {
+            for (Profile.Item it : p.items) Draw.item(c, paint, it, sz[0], sz[1], loc[0], loc[1], dp, false, 120);
+        }
+        if (cursorVisible && mode != Engine.PAUSED) {
+            int color;
+            try {
+                color = Color.parseColor(p.settings.cursorColor);
+            } catch (IllegalArgumentException e) {
+                color = Color.WHITE;
+            }
+            Draw.cursor(c, paint, p.settings.cursorStyle, color, p.settings.cursorAlpha, p.settings.cursorSize * dp, cx - loc[0], cy - loc[1], dp);
+        }
+    }
+}

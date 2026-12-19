@@ -1,0 +1,13 @@
+# secrets and build output: never commit these
+*.keystore
+*.jks
+*.pass
+*SECRETS*
+*.apk
+build/
+.gradle/
+local.properties
+app/build/
+app/src/main/jniLibs/
+__pycache__/
+*.class
