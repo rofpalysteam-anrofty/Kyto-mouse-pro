@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         void key(String name);
     }
 
-    private static final String VERSION = "3.0.0";
+    private static final String VERSION = "0.2.0";
     private static final String[][] COLOURS = {
             {"White", "#FFFFFF"}, {"Green", "#19E3B1"}, {"Red", "#FF3B4E"}, {"Blue", "#22A7FF"},
             {"Yellow", "#FFD23F"}, {"Pink", "#FF7AC8"}, {"Cyan", "#22E0FF"}};
