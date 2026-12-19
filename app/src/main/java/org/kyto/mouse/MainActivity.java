@@ -209,32 +209,103 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Original Kyto command banner: quick navigation without changing mapping behavior. */
+    /** Premium Kyto dashboard, built with native Android views and wired to the existing screens. */
     private View heroPanel() {
-        LinearLayout hero = ui.panel("KYTO GAMING HUB");
-        TextView headline = ui.text("PRECISION CONTROL", 22, s.text);
-        headline.setTypeface(s.head);
-        headline.setLetterSpacing(0.06f);
-        hero.addView(headline);
-        TextView copy = ui.dim("Build your layout. Tune your mouse. Play your way.");
-        copy.setPadding(0, ui.dp(4), 0, ui.dp(12));
-        hero.addView(copy);
-        LinearLayout actions = ui.buttons(
-                ui.button("KEYMAP STUDIO", true, v -> {
-                    selectedTab = 1;
-                    build();
+        LinearLayout root = ui.column();
+        root.setPadding(0, 0, 0, ui.dp(8));
+
+        LinearLayout banner = ui.column();
+        banner.setPadding(ui.dp(18), ui.dp(20), ui.dp(18), ui.dp(18));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF303B9D, 0xFF20245F, 0xFF171A43});
+        bg.setCornerRadius(ui.dp(18));
+        bg.setStroke(ui.dp(1), 0xFF747CFF);
+        banner.setBackground(bg);
+
+        LinearLayout top = ui.row();
+        TextView brand = ui.text("KYTO  /  GAMING CONTROL", 11, 0xFFC7CCFF);
+        brand.setTypeface(s.head);
+        brand.setLetterSpacing(0.12f);
+        top.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView version = ui.text("PRO 3", 11, 0xFFFFFFFF);
+        version.setTypeface(s.head);
+        version.setPadding(ui.dp(9), ui.dp(5), ui.dp(9), ui.dp(5));
+        version.setBackground(s.plain(0xFF535FE0, 0xFF9298FF));
+        top.addView(version);
+        banner.addView(top);
+
+        TextView title = ui.text("YOUR GAME.\nYOUR CONTROLS.", 27, 0xFFFFFFFF);
+        title.setTypeface(s.head);
+        title.setLetterSpacing(0.025f);
+        title.setPadding(0, ui.dp(18), 0, ui.dp(5));
+        banner.addView(title);
+
+        TextView copy = ui.text("Precision mouse and keyboard mapping,\nwith profiles made for the way you play.", 13, 0xFFD8DBFF);
+        copy.setLineSpacing(ui.dp(2), 1.05f);
+        banner.addView(copy);
+
+        LinearLayout state = ui.row();
+        TextView dot = ui.text(OverlayService.running ? "●" : "●", 13, OverlayService.running ? s.ok : 0xFFFFC66D);
+        state.addView(dot);
+        TextView status = ui.text(OverlayService.running ? "  MAPPING SESSION ACTIVE" : "  SYSTEM STANDBY  ·  READY TO CONFIGURE", 10, 0xFFE7E9FF);
+        status.setTypeface(s.head);
+        status.setLetterSpacing(0.04f);
+        state.addView(status);
+        state.setPadding(0, ui.dp(16), 0, ui.dp(12));
+        banner.addView(state);
+
+        banner.addView(ui.buttons(
+                ui.button(OverlayService.running ? "OPEN KEYMAP" : "START MAPPING", true, v -> {
+                    if (OverlayService.running) {
+                        startService(new Intent(this, OverlayService.class).setAction(OverlayService.A_EDIT_LATER));
+                    } else {
+                        startOrStop();
+                    }
                 }),
-                ui.button("MOUSE SETTINGS", false, v -> {
+                ui.button("CONTROL SETTINGS", false, v -> {
                     selectedTab = 2;
                     build();
-                }));
-        hero.addView(actions);
-        TextView note = ui.text("●  MAPPING ENGINE READY", 11, s.ok);
-        note.setTypeface(s.mono);
-        note.setLetterSpacing(0.06f);
-        note.setPadding(0, ui.dp(12), 0, 0);
-        hero.addView(note);
-        return hero;
+                })));
+        root.addView(banner, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView section = ui.head("QUICK ACCESS");
+        section.setPadding(ui.dp(2), ui.dp(16), 0, ui.dp(7));
+        root.addView(section);
+        String[][] tiles = {
+                {"⌖", "KEYMAP STUDIO", "Touch layout editor", "1"},
+                {"◉", "MOUSE TUNING", "Sensitivity and pointer", "2"},
+                {"▣", "PROFILES", "Save and switch layouts", "3"},
+                {"⌘", "MACRO LAB", "Automated input sequences", "3"}
+        };
+        for (int i = 0; i < tiles.length; i += 2) {
+            LinearLayout line = ui.row();
+            for (int j = i; j < i + 2; j++) {
+                final int tab = Integer.parseInt(tiles[j][3]);
+                LinearLayout tile = ui.column();
+                tile.setPadding(ui.dp(12), ui.dp(12), ui.dp(10), ui.dp(12));
+                tile.setBackground(s.plain(0xFF171B46, 0xFF424B9E));
+                TextView glyph = ui.text(tiles[j][0], 25, s.accent2);
+                glyph.setTypeface(s.head);
+                tile.addView(glyph);
+                TextView name = ui.text(tiles[j][1], 12, s.text);
+                name.setTypeface(s.head);
+                name.setPadding(0, ui.dp(7), 0, ui.dp(2));
+                tile.addView(name);
+                TextView desc = ui.dim(tiles[j][2]);
+                desc.setTextSize(11);
+                tile.addView(desc);
+                tile.setOnClickListener(v -> {
+                    selectedTab = tab;
+                    build();
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+                lp.setMargins(ui.dp(3), ui.dp(3), ui.dp(3), ui.dp(3));
+                line.addView(tile, lp);
+            }
+            root.addView(line);
+        }
+        return root;
     }
 
     private LinearLayout bottomNavigation() {
