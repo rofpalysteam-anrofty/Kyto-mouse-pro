@@ -1,7 +1,7 @@
 /* Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
  *
  * Four tiny functions for /dev/input/eventN, because Java cannot do ioctl():
- *   open   - open the device (read only)
+ *   open   - open the device (read only); returns the file number, or -errno when it fails
  *   read   - wait up to `ms` for events and read them (returns bytes, -2 = nothing yet, -1 = error / device gone)
  *   grab   - EVIOCGRAB: take the device away from Android (no cursor, no clicks, no typing in other apps) or give it back
  *   close
@@ -20,8 +20,9 @@ JNIEXPORT jint JNICALL Java_org_kyto_mouse_server_Native_open(JNIEnv *env, jclas
     const char *p = (*env)->GetStringUTFChars(env, path, NULL);
     if (p == NULL) return -1;
     int fd = open(p, O_RDONLY | O_CLOEXEC);
+    int err = errno;
     (*env)->ReleaseStringUTFChars(env, path, p);
-    return fd;
+    return fd >= 0 ? fd : -(err > 0 ? err : 1);     /* a negative number is -errno: 13 = permission denied, 2 = gone */
 }
 
 JNIEXPORT jint JNICALL Java_org_kyto_mouse_server_Native_read(JNIEnv *env, jclass cls, jint fd, jbyteArray buf, jint ms) {

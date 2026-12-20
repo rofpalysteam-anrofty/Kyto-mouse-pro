@@ -133,6 +133,7 @@ public final class KytoCore {
         cb = callback;
         if (engine != null) {
             engine.setScreen(width, height);
+            if (devices != null) devices.forget();
             sendDevices();
             return;
         }

@@ -59,6 +59,23 @@ public class MainActivity extends Activity {
         }
     };
 
+    private final android.hardware.input.InputManager.InputDeviceListener devListener = new android.hardware.input.InputManager.InputDeviceListener() {
+        @Override
+        public void onInputDeviceAdded(int id) {
+            refreshLive();
+        }
+
+        @Override
+        public void onInputDeviceRemoved(int id) {
+            refreshLive();
+        }
+
+        @Override
+        public void onInputDeviceChanged(int id) {
+            refreshLive();
+        }
+    };
+
     private final Runnable saver = new Runnable() {
         @Override
         public void run() {
@@ -79,6 +96,11 @@ public class MainActivity extends Activity {
         super.onResume();
         build();
         backend.addListener(live);
+        try {
+            android.hardware.input.InputManager im = (android.hardware.input.InputManager) getSystemService(android.content.Context.INPUT_SERVICE);
+            if (im != null) im.registerInputDeviceListener(devListener, h);
+        } catch (Throwable ignore) {
+        }
         backend.reconnect();
         refreshLive();
     }
@@ -86,6 +108,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         backend.removeListener(live);
+        try {
+            android.hardware.input.InputManager im = (android.hardware.input.InputManager) getSystemService(android.content.Context.INPUT_SERVICE);
+            if (im != null) im.unregisterInputDeviceListener(devListener);
+        } catch (Throwable ignore) {
+        }
         h.removeCallbacks(saver);
         saver.run();
         super.onPause();

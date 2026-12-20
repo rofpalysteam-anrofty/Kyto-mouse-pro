@@ -22,9 +22,21 @@ public final class DeviceList {
             return event + ":" + name;
         }
 
-        /** USB (0003) or Bluetooth (0005) mouse / keyboard: the built-in buttons and the touch screen are left alone. */
+        /**
+         * USB (0003) or Bluetooth (0005) mouse / keyboard. Other kinds of connection are accepted too when the device is really a mouse or a
+         * keyboard with letters (some OTG hubs and adapters show up differently); the phone's own buttons (bus 0019, 0018), the touch screen
+         * and the fingerprint sensor are always left alone.
+         */
         public boolean wanted() {
-            return event != null && (bus == 3 || bus == 5) && (mouse || keys);
+            if (event == null) return false;
+            if (bus == 3 || bus == 5) return mouse || keys;
+            if (bus == 0x19 || bus == 0x18 || bus == 0) return false;
+            return mouse || letters;
+        }
+
+        /** One line for the diagnostics: name, connection, handlers. */
+        public String describe() {
+            return name + " [" + event + ", bus " + Integer.toHexString(bus) + (mouse ? ", mouse" : "") + (keys ? ", kbd" : "") + (letters ? ", letters" : "") + "]";
         }
 
         public String kind() {

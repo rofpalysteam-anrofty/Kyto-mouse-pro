@@ -1,6 +1,8 @@
 // Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
 package org.kyto.mouse.server;
 
+import android.os.SystemClock;
+
 import org.kyto.mouse.core.DeviceList;
 import org.kyto.mouse.core.Engine;
 import org.kyto.mouse.core.EvdevParser;
@@ -9,15 +11,21 @@ import org.kyto.mouse.core.InputRouter;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Finds the USB / Bluetooth keyboards and mice, reads their events (one thread each) and can "grab" them, so that Android does not see them
- * while the mapping is on. New devices are found by looking at /proc/bus/input/devices every second and a half.
+ * while the mapping is on. New devices are found by looking at /proc/bus/input/devices every second.
+ *
+ * A device is only counted once it was really opened. When it cannot be opened (no permission ...) the reason is kept for the diagnostics
+ * and the device is tried again every few seconds, without telling the app again and again.
  */
 final class DeviceManager {
+    private static final long RETRY_MS = 4000;
+
     private final Engine engine;
     private final Runnable onChange;
     private final boolean is64 = android.os.Process.is64Bit();
@@ -25,6 +33,8 @@ final class DeviceManager {
     private volatile boolean alive = true;
     private boolean grabOn, grabMouse = true, grabKeys = true;
     private String lastError = "";
+    private String seen = "";
+    private int lastMice = -1, lastKeys = -1;
 
     DeviceManager(Engine engine, Runnable onChange) {
         this.engine = engine;
@@ -33,21 +43,36 @@ final class DeviceManager {
 
     synchronized int mice() {
         int n = 0;
-        for (Reader r : readers.values()) if (r.dev.mouse) n++;
+        for (Reader r : readers.values()) if (r.open && r.dev.mouse) n++;
         return n;
     }
 
     synchronized int keyboards() {
         int n = 0;
-        for (Reader r : readers.values()) if (!r.dev.mouse && r.dev.letters) n++;
+        for (Reader r : readers.values()) if (r.open && !r.dev.mouse && r.dev.letters) n++;
         return n;
     }
 
+    /** Tells the app, but only when the numbers changed. */
     private void changed() {
+        int m, k;
+        synchronized (this) {
+            m = mice();
+            k = keyboards();
+            if (m == lastMice && k == lastKeys) return;
+            lastMice = m;
+            lastKeys = k;
+        }
         try {
             if (onChange != null) onChange.run();
         } catch (Throwable ignore) {
         }
+    }
+
+    /** The app (re)connected: it has not heard the numbers yet. */
+    synchronized void forget() {
+        lastMice = -1;
+        lastKeys = -1;
     }
 
     void start() {
@@ -61,7 +86,7 @@ final class DeviceManager {
                         lastError = String.valueOf(e);
                     }
                     try {
-                        Thread.sleep(1500);
+                        Thread.sleep(1000);
                     } catch (InterruptedException e) {
                         return;
                     }
@@ -94,17 +119,35 @@ final class DeviceManager {
 
     private void scan() throws Exception {
         List<DeviceList.Dev> devs = DeviceList.parse(readAll("/proc/bus/input/devices"));
-        boolean added = false;
+        long now = SystemClock.uptimeMillis();
+        StringBuilder ignored = new StringBuilder();
+        List<String> present = new ArrayList<String>();
         synchronized (this) {
             for (DeviceList.Dev d : devs) {
-                if (!d.wanted() || readers.containsKey(d.id())) continue;
+                if (!d.wanted()) {
+                    if (d.event != null && ignored.length() < 600) ignored.append("  ignored: ").append(d.describe()).append('\n');
+                    continue;
+                }
+                present.add(d.id());
+                Reader old = readers.get(d.id());
+                if (old != null) {
+                    if (!old.ended || now - old.endedAt < RETRY_MS) continue;     // still reading, or failed a moment ago
+                    readers.remove(d.id());
+                }
                 Reader r = new Reader(d);
                 readers.put(d.id(), r);
                 r.start();
-                added = true;
             }
+            // devices that were unplugged
+            List<String> gone = new ArrayList<String>();
+            for (String id : readers.keySet()) if (!present.contains(id)) gone.add(id);
+            for (String id : gone) {
+                Reader r = readers.remove(id);
+                if (r != null) r.finish();
+            }
+            seen = ignored.toString();
         }
-        if (added) changed();
+        changed();
     }
 
     synchronized void setGrab(boolean on, boolean mouse, boolean keys) {
@@ -114,13 +157,28 @@ final class DeviceManager {
         for (Reader r : readers.values()) r.applyGrab();
     }
 
+    static String errnoName(int e) {
+        switch (e) {
+            case 1: return "EPERM";
+            case 2: return "ENOENT";
+            case 13: return "EACCES";
+            case 19: return "ENODEV";
+            case 24: return "EMFILE";
+            default: return "errno " + e;
+        }
+    }
+
     synchronized String summary() {
         StringBuilder b = new StringBuilder();
         for (Reader r : readers.values()) {
-            b.append("  ").append(r.dev.name).append(" (").append(r.dev.kind()).append(", ").append(r.dev.event);
-            b.append(r.grabbed ? ", grabbed" : (r.mode() ? ", not grabbed" : "")).append(")\n");
+            b.append("  ").append(r.dev.describe()).append(": ");
+            if (r.open) b.append(r.grabbed ? "reading, grabbed" : (r.wantsGrab() ? "reading, NOT grabbed" : "reading"));
+            else if (!r.problem.isEmpty()) b.append(r.problem);
+            else b.append("opening ...");
+            b.append('\n');
         }
-        if (readers.isEmpty()) b.append("  (no USB / Bluetooth mouse or keyboard found)\n");
+        if (readers.isEmpty()) b.append("  (no USB / Bluetooth mouse or keyboard in /proc/bus/input/devices)\n");
+        b.append(seen);
         if (!lastError.isEmpty()) b.append("  device scan error: ").append(lastError).append('\n');
         return b.toString();
     }
@@ -128,6 +186,9 @@ final class DeviceManager {
     private final class Reader extends Thread {
         final DeviceList.Dev dev;
         volatile boolean running = true;
+        volatile boolean open, ended;
+        volatile long endedAt;
+        volatile String problem = "";
         int fd = -1;
         FileInputStream fis;
         boolean grabbed;
@@ -138,8 +199,8 @@ final class DeviceManager {
             setDaemon(true);
         }
 
-        boolean mode() {
-            return dev.mouse || dev.letters;
+        boolean wantsGrab() {
+            return grabOn && ((dev.mouse && grabMouse) || (!dev.mouse && dev.letters && grabKeys));
         }
 
         void finish() {
@@ -149,23 +210,30 @@ final class DeviceManager {
         /** Called with the manager locked. */
         void applyGrab() {
             if (!Native.loaded || fd < 0) return;
-            boolean want = grabOn && ((dev.mouse && grabMouse) || (!dev.mouse && dev.letters && grabKeys));
+            boolean want = wantsGrab();
             if (want == grabbed) return;
             if (Native.grab(fd, want) == 0) grabbed = want;
+            else problem = "cannot " + (want ? "grab" : "release") + " the device";
         }
 
         @Override
         public void run() {
             try {
                 if (Native.loaded) {
-                    fd = Native.open(dev.path());
-                    if (fd < 0) return;
-                    synchronized (DeviceManager.this) {
-                        applyGrab();
+                    int f = Native.open(dev.path());
+                    if (f < 0) {
+                        problem = "cannot open " + dev.path() + ": " + errnoName(-f);
+                        return;
                     }
+                    fd = f;
                 } else {
                     fis = new FileInputStream(dev.path());
                 }
+                open = true;
+                synchronized (DeviceManager.this) {
+                    applyGrab();
+                }
+                changed();
                 EvdevParser parser = new EvdevParser(is64);
                 InputRouter router = new InputRouter(engine);
                 byte[] buf = new byte[384];
@@ -177,25 +245,31 @@ final class DeviceManager {
                     } else {
                         n = fis.read(buf);
                     }
-                    if (n <= 0) break;
+                    if (n <= 0) {
+                        if (running) problem = "the device stopped sending";
+                        break;
+                    }
                     parser.feed(buf, n, router);
                 }
             } catch (Throwable t) {
+                problem = "cannot open " + dev.path() + ": " + t.getMessage();
                 lastError = dev.event + ": " + t;
             } finally {
+                open = false;
                 if (fd >= 0) {
                     if (grabbed) Native.grab(fd, false);
                     Native.close(fd);
+                    fd = -1;
                 }
+                grabbed = false;
                 if (fis != null) {
                     try {
                         fis.close();
                     } catch (Throwable ignore) {
                     }
                 }
-                synchronized (DeviceManager.this) {
-                    readers.remove(dev.id());
-                }
+                endedAt = SystemClock.uptimeMillis();
+                ended = true;
                 changed();
             }
         }
