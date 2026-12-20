@@ -3,14 +3,13 @@ package org.kyto.mouse;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.view.View;
 
 import org.kyto.mouse.core.Engine;
 import org.kyto.mouse.core.Profile;
 
-/** The see-through layer over the game: the labels of the layout and the mouse pointer. It never takes a touch. */
+/** The see-through layer over the game: the labels of the layout, the mouse pointer and a small note while typing. It never takes a touch. */
 final class HudView extends View {
     interface SizeListener {
         void size(int w, int h);
@@ -60,16 +59,28 @@ final class HudView extends View {
         getLocationOnScreen(loc);
         int[] sz = Backend.realSize(getContext());
         if (p.settings.hints && mode == Engine.GAME) {
-            for (Profile.Item it : p.items) Draw.item(c, paint, it, sz[0], sz[1], loc[0], loc[1], dp, false, 120);
+            int base = Draw.color(p.settings.hintColor, 0xFFFFFFFF);
+            for (Profile.Item it : p.items) Draw.item(c, paint, it, sz[0], sz[1], loc[0], loc[1], dp, false, p.settings.hintAlpha, base);
+        }
+        if (mode == Engine.TYPING) {
+            String t = T.s("Typing: keys go to the game. ESC to leave.");
+            paint.setStyle(Paint.Style.FILL);
+            paint.setTextSize(13 * dp);
+            paint.setTextAlign(Paint.Align.CENTER);
+            float w = paint.measureText(t) + 28 * dp;
+            float x = getWidth() / 2f, y = 18 * dp;
+            paint.setColor(0xFF000000);
+            paint.setAlpha(200);
+            c.drawRoundRect(x - w / 2, y, x + w / 2, y + 30 * dp, 8 * dp, 8 * dp, paint);
+            paint.setColor(Draw.GREEN);
+            paint.setAlpha(255);
+            c.drawText(t, x, y + 20 * dp, paint);
+            paint.setTextAlign(Paint.Align.LEFT);
         }
         if (cursorVisible && mode != Engine.PAUSED) {
-            int color;
-            try {
-                color = Color.parseColor(p.settings.cursorColor);
-            } catch (IllegalArgumentException e) {
-                color = Color.WHITE;
-            }
-            Draw.cursor(c, paint, p.settings.cursorStyle, color, p.settings.cursorAlpha, p.settings.cursorSize * dp, cx - loc[0], cy - loc[1], dp);
+            int color = Draw.color(p.settings.cursorColor, 0xFFFFFFFF);
+            Draw.cursor(c, paint, p.settings.cursorStyle, color, p.settings.cursorAlpha, p.settings.cursorSize * dp, cx - loc[0], cy - loc[1], dp,
+                    p.settings.cursorStyle.equals("custom") ? Draw.customPointer(getContext()) : null);
         }
     }
 }

@@ -30,6 +30,7 @@ public class OverlayService extends Service {
     static final String A_PAUSE = "org.kyto.mouse.PAUSE";
     static final String A_EDIT = "org.kyto.mouse.EDIT";
     static final String A_EDIT_LATER = "org.kyto.mouse.EDIT_LATER";
+    static final String A_PROFILE = "org.kyto.mouse.PROFILE";
 
     private static final String CHANNEL = "kyto_mapping";
     private static final int NOTE = 41;
@@ -42,6 +43,7 @@ public class OverlayService extends Service {
     private WindowManager wm;
     private HudView hud;
     private EditorView editor;
+    private FloatMenu floatMenu;
     private boolean mapping;       // connected and the server is told to map
     private long deadline;
     private boolean listening;
@@ -99,6 +101,8 @@ public class OverlayService extends Service {
             return START_NOT_STICKY;
         } else if (a.equals(A_PAUSE)) {
             if (mapping) backend.setPaused(backend.mode != Engine.PAUSED);
+        } else if (a.equals(A_PROFILE)) {
+            if (hud != null) hud.setProfile(Store.get(this).cur());
         } else if (a.equals(A_EDIT)) {
             openEditor();
         } else if (a.equals(A_EDIT_LATER)) {
@@ -146,6 +150,8 @@ public class OverlayService extends Service {
         backend.setProfile(Store.get(this).cur());
         backend.setActive(true);
         mapping = true;
+        if (Store.get(this).cur().settings.showTouches) backend.showTouches(true);
+        showFloat();
         toast(T.s("Mapping is on. Press ` to pause."));
         notifyNow();
         backend.postChanged();
@@ -154,6 +160,8 @@ public class OverlayService extends Service {
     private void stopAll() {
         main.removeCallbacksAndMessages(null);
         closeEditor(false);
+        hideFloat();
+        if (backend.touchesOn) backend.showTouches(false);
         if (mapping) backend.setActive(false);
         mapping = false;
         running = false;
@@ -172,6 +180,8 @@ public class OverlayService extends Service {
     public void onDestroy() {
         if (running) {
             running = false;
+            hideFloat();
+            if (backend != null && backend.touchesOn) backend.showTouches(false);
             if (mapping) backend.setActive(false);
             mapping = false;
             hideHud();
@@ -237,6 +247,7 @@ public class OverlayService extends Service {
             toast(T.s("The server is not ready: keys cannot be learned"));
             return;
         }
+        if (floatMenu != null) floatMenu.hide();
         if (mapping) backend.setPaused(true);   // the mouse must not touch the editor while you place buttons
         final EditorView ev = new EditorView(this, backend, new EditorView.Done() {
             @Override
@@ -272,6 +283,38 @@ public class OverlayService extends Service {
         }
         if (mapping) backend.setPaused(false);
         if (hud != null) hud.setProfile(Store.get(this).cur());
+        if (mapping && running) showFloat();
+    }
+
+    // ---------------------------------------------------------------- the ball and its menu
+
+    private void showFloat() {
+        if (floatMenu == null) {
+            floatMenu = new FloatMenu(this, wm, backend, new FloatMenu.Host() {
+                @Override
+                public void onEdit() {
+                    openEditor();
+                }
+
+                @Override
+                public void onStop() {
+                    stopAll();
+                }
+
+                @Override
+                public void onProfile() {
+                    if (hud != null) hud.setProfile(Store.get(OverlayService.this).cur());
+                }
+            });
+        }
+        floatMenu.show();
+    }
+
+    private void hideFloat() {
+        if (floatMenu != null) {
+            floatMenu.hide();
+            floatMenu = null;
+        }
     }
 
     // ---------------------------------------------------------------- notification
@@ -291,6 +334,7 @@ public class OverlayService extends Service {
             case Engine.GAME: return T.s("Status: mapping (game mode)");
             case Engine.CURSOR: return T.s("Status: pointer mode");
             case Engine.PAUSED: return T.s("Status: paused");
+            case Engine.TYPING: return T.s("Status: typing with the keyboard");
             default: return T.s("Status: off");
         }
     }

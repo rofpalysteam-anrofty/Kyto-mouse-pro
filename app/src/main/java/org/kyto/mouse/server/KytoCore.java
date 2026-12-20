@@ -22,6 +22,8 @@ public final class KytoCore {
         void learned(int code);
 
         void log(String line);
+
+        void devices(int mice, int keyboards);
     }
 
     private final Clock clock = new Clock() {
@@ -109,12 +111,29 @@ public final class KytoCore {
         public void log(String line) {
             KytoCore.this.log(line);
         }
+
+        @Override
+        public void sendKey(int androidKey, boolean down) {
+            Injector i = injector;
+            if (i != null) i.key(androidKey, down);
+        }
     };
+
+    private void sendDevices() {
+        Events c = cb;
+        DeviceManager d = devices;
+        if (c == null || d == null) return;
+        try {
+            c.devices(d.mice(), d.keyboards());
+        } catch (Throwable ignore) {
+        }
+    }
 
     public synchronized void init(String nativeLib, int width, int height, Events callback) {
         cb = callback;
         if (engine != null) {
             engine.setScreen(width, height);
+            sendDevices();
             return;
         }
         Native.load(nativeLib);
@@ -126,7 +145,12 @@ public final class KytoCore {
         touch = new Touch(injector != null ? sink : nullSink, clock);
         engine = new Engine(touch, host, clock);
         engine.setScreen(width, height);
-        devices = new DeviceManager(engine);
+        devices = new DeviceManager(engine, new Runnable() {
+            @Override
+            public void run() {
+                sendDevices();
+            }
+        });
         devices.start();
         Thread ticker = new Thread(new Runnable() {
             @Override
@@ -175,6 +199,54 @@ public final class KytoCore {
 
     public void learn(boolean on) {
         if (engine != null) engine.learn(on);
+    }
+
+    public void setTyping(boolean on) {
+        if (engine != null) engine.setTyping(on);
+    }
+
+    /** One key press (Android key number): music keys, volume, Home, Back, recents. */
+    public void pressKey(int androidKey) {
+        final Injector i = injector;
+        if (i == null || androidKey <= 0 || androidKey > 400) return;
+        i.key(androidKey, true);
+        i.key(androidKey, false);
+    }
+
+    private static final java.util.regex.Pattern PKG = java.util.regex.Pattern.compile("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+");
+
+    /** Task manager: stops an app. The name is checked first because it ends up in a shell command. */
+    public void forceStop(String pkg) {
+        if (pkg == null || pkg.length() > 200 || !PKG.matcher(pkg).matches()) {
+            log("force-stop: refused a strange package name");
+            return;
+        }
+        shell("force-stop " + pkg, "am", "force-stop", pkg);
+    }
+
+    /** Android's own "show touches" (the dots where a finger is). */
+    public void showTouches(boolean on) {
+        shell("show touches " + (on ? "on" : "off"), "settings", "put", "system", "show_touches", on ? "1" : "0");
+    }
+
+    private void shell(final String what, final String... cmd) {
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+                    java.io.InputStream in = p.getInputStream();
+                    byte[] b = new byte[512];
+                    int n = in.read(b);
+                    int code = p.waitFor();
+                    if (code != 0) log(what + " failed (" + code + ")" + (n > 0 ? ": " + new String(b, 0, n, "UTF-8").trim() : ""));
+                } catch (Throwable e) {
+                    log(what + " failed: " + e);
+                }
+            }
+        }, "kyto-shell");
+        t.setDaemon(true);
+        t.start();
     }
 
     public String status() {

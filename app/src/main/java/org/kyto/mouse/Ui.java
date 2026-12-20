@@ -125,9 +125,7 @@ final class Ui {
         b.setTypeface(s.head);
         b.setTextSize(13.5f);
         b.setLetterSpacing(0.06f);
-        int col = primary ? s.onAccent : s.text;
-        b.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{s.dim, col}));
-        b.setBackground(s.button(primary));
+        restyle(b, primary);
         b.setMinHeight(dp(44));
         b.setMinimumHeight(dp(44));
         b.setMinWidth(0);
@@ -136,6 +134,75 @@ final class Ui {
         b.setStateListAnimator(null);
         b.setOnClickListener(l);
         return b;
+    }
+
+    /** Filled with the accent (primary) or dark with a thin line. */
+    void restyle(Button b, boolean primary) {
+        int col = primary ? s.onAccent : s.text;
+        b.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{s.dim, col}));
+        b.setBackground(s.button(primary));
+    }
+
+    /** A row of choices of the same width, one of them filled. */
+    LinearLayout chips(String[] labels, int selected, final Pick cb) {
+        final LinearLayout r = row();
+        r.setLayoutParams(lp(MATCH, WRAP, 0, 4, 0, 4));
+        final Button[] bs = new Button[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            final int idx = i;
+            bs[i] = button(labels[i], i == selected, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    for (int j = 0; j < bs.length; j++) restyle(bs[j], j == idx);
+                    cb.picked(idx);
+                }
+            });
+            LinearLayout.LayoutParams p = lp(0, WRAP, i == 0 ? 0 : 4, 0, 0, 0);
+            p.weight = 1;
+            bs[i].setLayoutParams(p);
+            r.addView(bs[i]);
+        }
+        return r;
+    }
+
+    private static int parse(String hex) {
+        try {
+            return Color.parseColor(hex);
+        } catch (IllegalArgumentException e) {
+            return Color.WHITE;
+        }
+    }
+
+    /** Small coloured squares; the chosen one has a white frame. */
+    LinearLayout swatches(final String[] hex, String current, final Pick cb) {
+        final LinearLayout r = row();
+        r.setLayoutParams(lp(MATCH, WRAP, 0, 6, 0, 6));
+        final View[] vs = new View[hex.length];
+        for (int i = 0; i < hex.length; i++) {
+            final int idx = i;
+            vs[i] = new View(c);
+            LinearLayout.LayoutParams p = lp(0, dp(34), i == 0 ? 0 : 4, 0, 0, 0);
+            p.weight = 1;
+            vs[i].setLayoutParams(p);
+            vs[i].setBackground(swatch(parse(hex[i]), hex[i].equalsIgnoreCase(current)));
+            vs[i].setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    for (int j = 0; j < vs.length; j++) vs[j].setBackground(swatch(parse(hex[j]), j == idx));
+                    cb.picked(idx);
+                }
+            });
+            r.addView(vs[i]);
+        }
+        return r;
+    }
+
+    private GradientDrawable swatch(int color, boolean chosen) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(4));
+        g.setStroke(dp(chosen ? 3 : 1), chosen ? 0xFFFFFFFF : s.line);
+        return g;
     }
 
     /** Buttons side by side with the same width (they wrap onto a new line only if you add several rows). */

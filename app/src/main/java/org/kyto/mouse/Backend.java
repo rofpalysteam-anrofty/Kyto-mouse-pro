@@ -77,6 +77,7 @@ final class Backend {
     volatile int mode = Engine.OFF;
     volatile String lastLog = "";
     volatile String serverWho = "";
+    volatile int mice, keyboards;
     volatile CursorListener cursorListener;
     volatile Learner learner;
 
@@ -213,6 +214,12 @@ final class Backend {
         });
     }
 
+    void evDevices(int m, int k) {
+        mice = m;
+        keyboards = k;
+        postChanged();
+    }
+
     void evLog(String line) {
         lastLog = line;
         postChanged();
@@ -222,6 +229,8 @@ final class Backend {
         if (link == l) {
             link = null;
             mode = Engine.OFF;
+            mice = 0;
+            keyboards = 0;
             lastLog = T.s("The connection to the server was lost");
             postChanged();
         }
@@ -231,6 +240,8 @@ final class Backend {
         Link l = link;
         link = null;
         mode = Engine.OFF;
+        mice = 0;
+        keyboards = 0;
         if (l != null) l.close();
     }
 
@@ -255,6 +266,11 @@ final class Backend {
         @Override
         public void onLog(String line) {
             evLog(line);
+        }
+
+        @Override
+        public void onDevices(int m, int k) {
+            evDevices(m, k);
         }
     };
 
@@ -309,6 +325,38 @@ final class Backend {
         public void testTap(float x, float y) {
             try {
                 s.testTap(x, y);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void setTyping(boolean on) {
+            try {
+                s.setTyping(on);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void forceStop(String pkg) {
+            try {
+                s.forceStop(pkg);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void showTouches(boolean on) {
+            try {
+                s.showTouches(on);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void pressKey(int androidKey) {
+            try {
+                s.pressKey(androidKey);
             } catch (Throwable ignore) {
             }
         }
@@ -593,6 +641,34 @@ final class Backend {
     void testTap(float x, float y) {
         Link l = link;
         if (l != null) l.testTap(x, y);
+    }
+
+    void setTyping(boolean on) {
+        Link l = link;
+        if (l != null) l.setTyping(on);
+    }
+
+    void forceStop(String pkg) {
+        Link l = link;
+        if (l != null) l.forceStop(pkg);
+    }
+
+    /** True while this app has switched Android's "show touches" on (it is switched off again when the mapping stops). */
+    volatile boolean touchesOn;
+
+    void showTouches(boolean on) {
+        Link l = link;
+        if (l == null) return;
+        l.showTouches(on);
+        touchesOn = on;
+    }
+
+    /** One key press by the server (Android key number). False when there is no server. */
+    boolean pressKey(int androidKey) {
+        Link l = link;
+        if (l == null) return false;
+        l.pressKey(androidKey);
+        return true;
     }
 
     /** Blocks for a moment: call from a thread, not from the screen thread. */

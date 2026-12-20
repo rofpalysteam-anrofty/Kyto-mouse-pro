@@ -47,7 +47,9 @@ public class EngineTest {
         float cx, cy;
         int cursorCalls;
         final List<String> logs = new ArrayList<String>();
+        final List<String> keys = new ArrayList<String>();
 
+        public void sendKey(int k, boolean down) { keys.add(k + (down ? "v" : "^")); }
         public void cursor(float x, float y, boolean v) { cx = x; cy = y; curVisible = v; cursorCalls++; }
         public void mode(int m) { mode = m; }
         public void learned(int c) { learned = c; }
@@ -346,6 +348,8 @@ public class EngineTest {
         eq(mm.steps.get(0).x1, 1.0, "macro parser: x clamped");
         eq(mm.steps.get(0).ms, 40, "macro parser: default tap ms");
         eq(mm.steps.get(2).ms, 60000, "macro parser: wait clamped");
+
+        ControlsTest.run();
 
         System.out.println(checks + " checks, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);

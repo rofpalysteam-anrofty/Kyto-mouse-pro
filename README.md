@@ -14,7 +14,7 @@
 
 Kyto Mouse Pro turns the keys and mouse of a wired keyboard and mouse into touches on the screen: WASD moves a virtual stick, the mouse turns the camera, mouse buttons fire, keys press the on-screen buttons. You draw the layout once over your game and keep it as a profile.
 
-> **Status: version 0.1.0, first build.** The code is checked with automatic tests of the mapping engine and is built on GitHub, but it has **not been tried on a real phone by the author yet**. If something does not work, open *Diagnostics* in the app, copy the text and open an issue.
+> **Status: version 0.3.0.** The code is checked with automatic tests of the mapping engine and is built on GitHub, but it has **not been tried on a real phone by the author yet**. If something does not work, open *Diagnostics* in the app, copy the text and open an issue.
 
 This is an independent, original app. It is not related to, and does not copy, any other mouse-mapping app.
 
@@ -22,12 +22,23 @@ This is an independent, original app. It is not related to, and does not copy, a
 
 | | |
 |---|---|
-| Move stick | WASD (or any 4 keys) move a finger on the screen |
-| Look | mouse movement turns the camera (adjustable sensitivity, lifts when the mouse stops) |
-| Buttons | any key, mouse button (left, right, middle, side) or wheel → tap, hold or toggle |
-| Pointer mode | hold a key to get a pointer, click and drag on the screen |
-| Pointer style | arrow / dot / cross / ring, colour, size, opacity |
-| Macros | `tap`, `swipe`, `down`, `up`, `wait` scripts on a key |
+| Tap | any key, mouse button (left, right, middle, side) or wheel → tap, hold or toggle |
+| Swipe | a key slides a finger from A to B (you drag both ends in the editor) |
+| Mouse wheel | the wheel scrolls at a spot (zoom, lists), can be reversed |
+| Joystick | WASD (or any 4 keys) move a finger on the screen |
+| FPS view | mouse movement turns the camera (adjustable sensitivity, lifts when the mouse stops) |
+| Free look | hold a key: a second finger looks around while the normal camera waits |
+| Skill aim | hold a key, aim with the mouse inside a circle, release to cast |
+| Auto tap | taps again and again while the key is held (or toggled) |
+| Action | a key for play / pause, next, previous, volume, mute, Home, Back, recent apps |
+| Recoil control | pulls the camera down (and sideways) while you fire |
+| Macros | `tap`, `swipe`, `down`, `up`, `wait` scripts; start on press, hold, loop, toggle, release or both; stop key |
+| Type with the keyboard | keys go to the game for chat; ESC leaves |
+| Pointer mode | hold a key to get a pointer, click and drag on the screen; arrow / dot / cross / ring / your own picture |
+| In-game menu | the round **K** button: profile, keymap, settings, typing, music, task manager, system keys |
+| Game library | add your games, a profile for each, PLAY starts everything |
+| Music | control the song (Rofpalys or any player with a media notification) from the app, the menu and keyboard keys |
+| Settings | highest mouse polling rate (125 / 250 / 500 / no limit), show touch points, indicator colour, pointer size |
 | Profiles | many layouts, duplicate, rename, export and import |
 | Pause key | one key hands the mouse and keyboard back to Android |
 | Themes | Black / Red and Black / Blue |
@@ -50,10 +61,14 @@ Android does not let a normal app read a mouse or fake touches. Kyto Mouse Pro s
 2. Open the app, press **Change method**, and finish the steps of the method you chose until the dot is green.
 3. Allow **Display over other apps**.
 4. Plug in the mouse and keyboard (OTG adapter or a USB-C hub).
-5. Press **Start**, open your game, pull down the notification and press **Edit layout**. Put the buttons where they are in your game, press **Save**.
+5. Add your game in the **Game** tab and press **Play** (or press **Start** and open the game yourself). Tap the round **K** button over the game, choose **Edit keymap**, press **+ Add component** and put the buttons where they are in your game, press **Save**.
 6. Press the pause key (`` ` `` by default) to give the mouse back to Android, press it again to continue.
 
 The APK is signed with a throw-away key until the owner of the repository adds a signing key (`tools/make_keystore.py`): to update, uninstall the old version first.
+
+## Music
+
+The **Music** tab (and the **K** menu) send the media keys that headphones send, so the song that is playing answers: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (its media notification, version 5.19 and newer) or any other player. Keys such as F7 - F12 can be bound to play / pause, next, previous and volume while you play. The app cannot show the song title.
 
 ## Please read
 

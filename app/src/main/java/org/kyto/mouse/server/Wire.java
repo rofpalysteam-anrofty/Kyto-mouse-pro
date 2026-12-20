@@ -11,7 +11,7 @@ import java.io.IOException;
  */
 public final class Wire {
     public static final String SOCKET = "kyto_mouse_server";   // abstract local socket
-    public static final int PROTOCOL = 1;
+    public static final int PROTOCOL = 2;
 
     // app -> server
     public static final int HELLO = 1;       // int protocol
@@ -24,6 +24,10 @@ public final class Wire {
     public static final int TESTTAP = 8;     // float x, float y
     public static final int STATUS = 9;      //
     public static final int QUIT = 10;       //
+    public static final int TYPING = 11;     // boolean
+    public static final int FORCESTOP = 12;  // string package
+    public static final int SHOWTOUCH = 13;  // boolean
+    public static final int PRESSKEY = 14;   // int android key
 
     // server -> app
     public static final int HELLO_OK = 16;   // int protocol, string who (uid)
@@ -32,6 +36,7 @@ public final class Wire {
     public static final int LEARNED = 19;    // int
     public static final int LOG = 20;        // string
     public static final int STATUS_TEXT = 21;// string
+    public static final int DEVICES = 22;    // int mice, int keyboards
 
     private static final int MAX = 4 * 1024 * 1024;
 

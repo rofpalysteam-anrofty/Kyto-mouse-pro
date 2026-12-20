@@ -27,28 +27,112 @@ public final class Profile {
         public boolean hints = true;                    // draw the labels of the layout on the game
         public boolean grabMouse = true;                // take the mouse away from Android while mapping
         public boolean grabKeyboard = true;
+        public int pollHz = 0;                          // highest mouse polling rate: 125 | 250 | 500 | 0 = no limit
+        public String hintColor = "#FFFFFF";            // colour of the labels over the game
+        public int hintAlpha = 150;                     // 0..255
+        public String typeKey = "";                     // starts "type with the keyboard" ("" = only from the menu)
+        public boolean showTouches = false;             // Android's "show touches" while mapping
     }
 
     public static final class Item {
-        public String type = "tap";                     // tap | stick | look | macro
-        public String key = "";                         // tap, macro
-        public String mode = "hold";                    // tap: hold | tap | toggle
+        public String type = "tap";                     // tap | stick | look | macro | swipe | wheel | aim | freelook | turbo | act | recoil
+        public String key = "";                         // tap, macro, swipe, aim, freelook, turbo, act, recoil
+        public String mode = "hold";                    // tap: hold | tap | toggle; swipe: hold | tap; turbo: hold | toggle; wheel: "invert" turns it around
         public String up = "W", left = "A", down = "S", right = "D";   // stick
-        public String trigger = "press";                // macro: press | hold | toggle
+        public String trigger = "press";                // macro: press | hold | loop | toggle | release | both
         public String script = "";                      // macro
+        public String stopKey = "";                     // macro: ends a running macro
+        public String action = "play_pause";            // act: see AndroidKeys.ACTIONS
         public double x = 0.5, y = 0.5, r = 0.06;
+        public double x2 = 0.6, y2 = 0.5;               // swipe: where it ends
+        public int ms = 0;                              // swipe / wheel: time of the move, turbo: time between taps (0 = the default of the type)
+        public double scale = 1.0;                      // aim, freelook: how fast the mouse moves the finger
+        public double vx = 0, vy = 0;                   // recoil: pixels per second the camera is pulled
 
         public Item copy() {
             return fromMap(toMap());
         }
 
+        /** The size a new item of this type starts with (a fraction of the short side of the screen). */
+        public static double defaultRadius(String type) {
+            switch (type) {
+                case "tap":
+                case "turbo":
+                case "swipe":
+                    return 0.045;
+                case "look":
+                case "freelook":
+                    return 0.2;
+                case "wheel":
+                    return 0.08;
+                default:
+                    return 0.1;
+            }
+        }
+
+        /** Items that sit at a place on the screen (macro, act and recoil only have a key). */
+        public static boolean placed(String type) {
+            return !(type.equals("macro") || type.equals("act") || type.equals("recoil"));
+        }
+
         public Map<String, Object> toMap() {
             Map<String, Object> m = new LinkedHashMap<String, Object>();
             m.put("type", type);
-            if (type.equals("tap")) { m.put("key", key); m.put("mode", mode); }
-            if (type.equals("stick")) { m.put("up", up); m.put("left", left); m.put("down", down); m.put("right", right); }
-            if (type.equals("macro")) { m.put("key", key); m.put("trigger", trigger); m.put("script", script); }
-            if (!type.equals("macro")) { m.put("x", x); m.put("y", y); m.put("r", r); }
+            switch (type) {
+                case "tap":
+                    m.put("key", key);
+                    m.put("mode", mode);
+                    break;
+                case "turbo":
+                    m.put("key", key);
+                    m.put("mode", mode);
+                    m.put("ms", ms);
+                    break;
+                case "swipe":
+                    m.put("key", key);
+                    m.put("mode", mode);
+                    m.put("x2", x2);
+                    m.put("y2", y2);
+                    m.put("ms", ms);
+                    break;
+                case "wheel":
+                    m.put("mode", mode);
+                    m.put("ms", ms);
+                    break;
+                case "aim":
+                case "freelook":
+                    m.put("key", key);
+                    m.put("scale", scale);
+                    break;
+                case "stick":
+                    m.put("up", up);
+                    m.put("left", left);
+                    m.put("down", down);
+                    m.put("right", right);
+                    break;
+                case "act":
+                    m.put("key", key);
+                    m.put("action", action);
+                    break;
+                case "recoil":
+                    m.put("key", key);
+                    m.put("vx", vx);
+                    m.put("vy", vy);
+                    break;
+                case "macro":
+                    m.put("key", key);
+                    m.put("trigger", trigger);
+                    m.put("script", script);
+                    m.put("stopKey", stopKey);
+                    break;
+                default:
+                    break;
+            }
+            if (placed(type)) {
+                m.put("x", x);
+                m.put("y", y);
+                m.put("r", r);
+            }
             return m;
         }
 
@@ -63,17 +147,34 @@ public final class Profile {
             it.right = Json.str(m, "right", "D");
             it.trigger = Json.str(m, "trigger", "press");
             it.script = Json.str(m, "script", "");
+            it.stopKey = Json.str(m, "stopKey", "");
+            it.action = Json.str(m, "action", "play_pause");
             it.x = clamp(Json.num(m, "x", 0.5), 0, 1);
             it.y = clamp(Json.num(m, "y", 0.5), 0, 1);
-            it.r = clamp(Json.num(m, "r", it.type.equals("tap") ? 0.045 : 0.1), 0.01, 0.6);
+            it.r = clamp(Json.num(m, "r", defaultRadius(it.type)), 0.01, 0.6);
+            it.x2 = clamp(Json.num(m, "x2", 0.6), 0, 1);
+            it.y2 = clamp(Json.num(m, "y2", 0.5), 0, 1);
+            it.ms = (int) clamp(Json.num(m, "ms", 0), 0, 60000);
+            it.scale = clamp(Json.num(m, "scale", 1.0), 0.05, 10);
+            it.vx = clamp(Json.num(m, "vx", 0), -5000, 5000);
+            it.vy = clamp(Json.num(m, "vy", 0), -5000, 5000);
             return it;
         }
 
         public String label() {
-            if (type.equals("stick")) return up + left + down + right;
-            if (type.equals("look")) return "LOOK";
-            if (type.equals("macro")) return "M " + key;
-            return key;
+            switch (type) {
+                case "stick": return up + left + down + right;
+                case "look": return "LOOK";
+                case "macro": return "M " + key;
+                case "act": return key + " > " + action;
+                case "recoil": return "RECOIL " + key;
+                case "wheel": return "WHEEL";
+                case "freelook": return "FREE " + key;
+                case "aim": return "AIM " + key;
+                case "swipe": return key + " >>";
+                case "turbo": return "AUTO " + key;
+                default: return key;
+            }
         }
     }
 
@@ -105,6 +206,11 @@ public final class Profile {
         s.put("hints", settings.hints);
         s.put("grabMouse", settings.grabMouse);
         s.put("grabKeyboard", settings.grabKeyboard);
+        s.put("pollHz", settings.pollHz);
+        s.put("hintColor", settings.hintColor);
+        s.put("hintAlpha", settings.hintAlpha);
+        s.put("typeKey", settings.typeKey);
+        s.put("showTouches", settings.showTouches);
         m.put("settings", s);
         List<Object> a = new ArrayList<Object>();
         for (Item it : items) a.add(it.toMap());
@@ -133,6 +239,11 @@ public final class Profile {
         t.hints = Json.bool(s, "hints", d.hints);
         t.grabMouse = Json.bool(s, "grabMouse", d.grabMouse);
         t.grabKeyboard = Json.bool(s, "grabKeyboard", d.grabKeyboard);
+        t.pollHz = (int) clamp(Json.num(s, "pollHz", d.pollHz), 0, 8000);
+        t.hintColor = Json.str(s, "hintColor", d.hintColor);
+        t.hintAlpha = (int) clamp(Json.num(s, "hintAlpha", d.hintAlpha), 20, 255);
+        t.typeKey = Json.str(s, "typeKey", d.typeKey);
+        t.showTouches = Json.bool(s, "showTouches", d.showTouches);
         for (Object o : Json.arr(m.get("items"))) p.items.add(Item.fromMap(Json.obj(o)));
         return p;
     }

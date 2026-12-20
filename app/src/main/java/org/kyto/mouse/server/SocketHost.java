@@ -113,6 +113,19 @@ final class SocketHost {
                     }
                 }
             }
+
+            @Override
+            public void devices(int mice, int keyboards) {
+                synchronized (out) {
+                    try {
+                        out.writeByte(Wire.DEVICES);
+                        out.writeInt(mice);
+                        out.writeInt(keyboards);
+                        out.flush();
+                    } catch (IOException ignore) {
+                    }
+                }
+            }
         };
 
         while (true) {
@@ -165,6 +178,18 @@ final class SocketHost {
                     }
                     break;
                 }
+                case Wire.TYPING:
+                    core.setTyping(in.readBoolean());
+                    break;
+                case Wire.FORCESTOP:
+                    core.forceStop(Wire.readString(in));
+                    break;
+                case Wire.SHOWTOUCH:
+                    core.showTouches(in.readBoolean());
+                    break;
+                case Wire.PRESSKEY:
+                    core.pressKey(in.readInt());
+                    break;
                 case Wire.QUIT:
                     core.destroy();
                     return;

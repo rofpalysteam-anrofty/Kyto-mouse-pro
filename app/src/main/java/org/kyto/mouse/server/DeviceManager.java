@@ -19,14 +19,35 @@ import java.util.Map;
  */
 final class DeviceManager {
     private final Engine engine;
+    private final Runnable onChange;
     private final boolean is64 = android.os.Process.is64Bit();
     private final Map<String, Reader> readers = new HashMap<String, Reader>();
     private volatile boolean alive = true;
     private boolean grabOn, grabMouse = true, grabKeys = true;
     private String lastError = "";
 
-    DeviceManager(Engine engine) {
+    DeviceManager(Engine engine, Runnable onChange) {
         this.engine = engine;
+        this.onChange = onChange;
+    }
+
+    synchronized int mice() {
+        int n = 0;
+        for (Reader r : readers.values()) if (r.dev.mouse) n++;
+        return n;
+    }
+
+    synchronized int keyboards() {
+        int n = 0;
+        for (Reader r : readers.values()) if (!r.dev.mouse && r.dev.letters) n++;
+        return n;
+    }
+
+    private void changed() {
+        try {
+            if (onChange != null) onChange.run();
+        } catch (Throwable ignore) {
+        }
     }
 
     void start() {
@@ -73,14 +94,17 @@ final class DeviceManager {
 
     private void scan() throws Exception {
         List<DeviceList.Dev> devs = DeviceList.parse(readAll("/proc/bus/input/devices"));
+        boolean added = false;
         synchronized (this) {
             for (DeviceList.Dev d : devs) {
                 if (!d.wanted() || readers.containsKey(d.id())) continue;
                 Reader r = new Reader(d);
                 readers.put(d.id(), r);
                 r.start();
+                added = true;
             }
         }
+        if (added) changed();
     }
 
     synchronized void setGrab(boolean on, boolean mouse, boolean keys) {
@@ -172,6 +196,7 @@ final class DeviceManager {
                 synchronized (DeviceManager.this) {
                     readers.remove(dev.id());
                 }
+                changed();
             }
         }
     }

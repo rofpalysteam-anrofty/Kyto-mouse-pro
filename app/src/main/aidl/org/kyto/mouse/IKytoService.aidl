@@ -14,4 +14,8 @@ interface IKytoService {
     void learn(boolean on) = 6;
     String status() = 7;
     void testTap(float x, float y) = 8;
+    void setTyping(boolean on) = 9;                                 // "type with the keyboard": keys go to the app in front
+    void forceStop(String pkg) = 10;                                // task manager: stop an app
+    void showTouches(boolean on) = 11;                              // Android's own "show touches" developer option
+    void pressKey(int androidKey) = 12;                             // one key press (media keys, Home, Back ...)
 }

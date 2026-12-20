@@ -83,6 +83,11 @@ final class SocketLink implements Link {
                             case Wire.LOG:
                                 backend.evLog(Wire.readString(in));
                                 break;
+                            case Wire.DEVICES: {
+                                int mice = in.readInt(), keys = in.readInt();
+                                backend.evDevices(mice, keys);
+                                break;
+                            }
                             case Wire.STATUS_TEXT:
                                 statusAnswers.offer(Wire.readString(in));
                                 break;
@@ -120,7 +125,15 @@ final class SocketLink implements Link {
                     case Wire.ACTIVE:
                     case Wire.PAUSED:
                     case Wire.LEARN:
+                    case Wire.TYPING:
+                    case Wire.SHOWTOUCH:
                         out.writeBoolean(flag);
+                        break;
+                    case Wire.FORCESTOP:
+                        Wire.writeString(out, text);
+                        break;
+                    case Wire.PRESSKEY:
+                        out.writeInt(a);
                         break;
                     case Wire.TESTTAP:
                         out.writeFloat(f1);
@@ -168,6 +181,26 @@ final class SocketLink implements Link {
     @Override
     public void testTap(float x, float y) {
         send(Wire.TESTTAP, 0, 0, false, null, x, y);
+    }
+
+    @Override
+    public void setTyping(boolean on) {
+        send(Wire.TYPING, 0, 0, on, null, 0, 0);
+    }
+
+    @Override
+    public void forceStop(String pkg) {
+        send(Wire.FORCESTOP, 0, 0, false, pkg, 0, 0);
+    }
+
+    @Override
+    public void showTouches(boolean on) {
+        send(Wire.SHOWTOUCH, 0, 0, on, null, 0, 0);
+    }
+
+    @Override
+    public void pressKey(int androidKey) {
+        send(Wire.PRESSKEY, androidKey, 0, false, null, 0, 0);
     }
 
     @Override

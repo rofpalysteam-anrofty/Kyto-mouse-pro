@@ -7,4 +7,5 @@ oneway interface IKytoCallback {
     void onMode(int mode);
     void onLearned(int code);
     void onLog(String line);
+    void onDevices(int mice, int keyboards);
 }

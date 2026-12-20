@@ -4,8 +4,12 @@ package org.kyto.mouse.server;
 import android.os.IBinder;
 import android.view.InputDevice;
 import android.view.InputEvent;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 
+import android.os.SystemClock;
+
+import org.kyto.mouse.core.AndroidKeys;
 import org.kyto.mouse.core.Touch;
 
 import java.lang.reflect.Method;
@@ -83,17 +87,41 @@ final class Injector implements Touch.Sink {
         MotionEvent ev = null;
         try {
             ev = MotionEvent.obtain(downTime, now, act, count, props, coords, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
-            Object r = arity == 2 ? method.invoke(target, ev, 0) : method.invoke(target, ev, 0, -1);
-            if (r instanceof Boolean && !((Boolean) r)) {
-                failed++;
-                lastError = "the system refused an event (returned false)";
-            }
+            inject(ev);
         } catch (Throwable t) {
             failed++;
             Throwable c = t.getCause() != null ? t.getCause() : t;
             lastError = String.valueOf(c);
         } finally {
             if (ev != null) ev.recycle();
+        }
+    }
+
+    private void inject(InputEvent ev) throws Exception {
+        Object r = arity == 2 ? method.invoke(target, ev, 0) : method.invoke(target, ev, 0, -1);
+        if (r instanceof Boolean && !((Boolean) r)) {
+            failed++;
+            lastError = "the system refused an event (returned false)";
+        }
+    }
+
+    private int meta;
+
+    /** A key (Android key number) goes down or up, in the app that is in front. Shift / Alt / Ctrl are remembered so letters come out right. */
+    synchronized void key(int code, boolean down) {
+        int m = AndroidKeys.meta(code);
+        if (m != 0) {
+            if (down) meta |= m;
+            else meta &= ~m;
+        }
+        long now = SystemClock.uptimeMillis();
+        try {
+            // device -1 is the "virtual keyboard", like the "input keyevent" command uses
+            inject(new KeyEvent(now, now, down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP, code, 0, meta, -1, 0, 0, InputDevice.SOURCE_KEYBOARD));
+        } catch (Throwable t) {
+            failed++;
+            Throwable c = t.getCause() != null ? t.getCause() : t;
+            lastError = String.valueOf(c);
         }
     }
 

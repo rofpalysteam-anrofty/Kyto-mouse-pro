@@ -15,6 +15,14 @@ interface Link {
 
     void testTap(float x, float y);
 
+    void setTyping(boolean on);
+
+    void forceStop(String pkg);
+
+    void showTouches(boolean on);
+
+    void pressKey(int androidKey);
+
     /** Waits for the answer: call from a thread. */
     String status();
 

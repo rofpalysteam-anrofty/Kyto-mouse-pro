@@ -45,6 +45,14 @@ public class KytoUserService extends IKytoService.Stub {
                 } catch (Throwable ignore) {
                 }
             }
+
+            @Override
+            public void devices(int mice, int keyboards) {
+                try {
+                    callback.onDevices(mice, keyboards);
+                } catch (Throwable ignore) {
+                }
+            }
         });
     }
 
@@ -81,6 +89,26 @@ public class KytoUserService extends IKytoService.Stub {
     @Override
     public void testTap(float x, float y) {
         core.testTap(x, y);
+    }
+
+    @Override
+    public void setTyping(boolean on) {
+        core.setTyping(on);
+    }
+
+    @Override
+    public void forceStop(String pkg) {
+        core.forceStop(pkg);
+    }
+
+    @Override
+    public void showTouches(boolean on) {
+        core.showTouches(on);
+    }
+
+    @Override
+    public void pressKey(int androidKey) {
+        core.pressKey(androidKey);
     }
 
     @Override

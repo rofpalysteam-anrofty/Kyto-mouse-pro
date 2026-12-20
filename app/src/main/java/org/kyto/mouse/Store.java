@@ -67,6 +67,78 @@ final class Store {
         sp.edit().putString("theme", t).apply();
     }
 
+    // ---- game library (package names of the games added to the Game tab)
+
+    synchronized List<String> games() {
+        List<String> out = new ArrayList<String>();
+        try {
+            for (Object o : Json.arr(Json.parse(sp.getString("games", "[]")))) out.add(String.valueOf(o));
+        } catch (RuntimeException e) {
+            out.clear();
+        }
+        return out;
+    }
+
+    private void putGames(List<String> g) {
+        sp.edit().putString("games", Json.write(new ArrayList<Object>(g))).apply();
+    }
+
+    synchronized void addGame(String pkg) {
+        List<String> g = games();
+        if (!g.contains(pkg)) {
+            g.add(pkg);
+            putGames(g);
+        }
+    }
+
+    synchronized void removeGame(String pkg) {
+        List<String> g = games();
+        if (g.remove(pkg)) putGames(g);
+        sp.edit().remove("gp_" + pkg).apply();
+    }
+
+    /** Name of the profile that this game starts with, "" for whichever is selected. */
+    synchronized String gameProfile(String pkg) {
+        return sp.getString("gp_" + pkg, "");
+    }
+
+    synchronized void setGameProfile(String pkg, String name) {
+        sp.edit().putString("gp_" + pkg, name).apply();
+    }
+
+    /** Selects the profile of a game. Returns true when the selection changed. */
+    synchronized boolean selectProfileOf(String pkg) {
+        String n = gameProfile(pkg);
+        if (n.isEmpty()) return false;
+        for (int i = 0; i < profiles.size(); i++) {
+            if (profiles.get(i).name.equals(n)) {
+                boolean ch = current != i;
+                current = i;
+                if (ch) save();
+                return ch;
+            }
+        }
+        return false;
+    }
+
+    // ---- music app and the floating ball
+
+    synchronized String musicPkg() {
+        return sp.getString("music_pkg", "");
+    }
+
+    synchronized void setMusicPkg(String p) {
+        sp.edit().putString("music_pkg", p).apply();
+    }
+
+    synchronized int[] ball() {
+        return new int[]{sp.getInt("ball_x", -1), sp.getInt("ball_y", -1)};
+    }
+
+    synchronized void setBall(int x, int y) {
+        sp.edit().putInt("ball_x", x).putInt("ball_y", y).apply();
+    }
+
     synchronized String uniqueName(String base) {
         String n = base;
         int k = 2;
