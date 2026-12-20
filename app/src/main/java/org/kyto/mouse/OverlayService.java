@@ -151,6 +151,13 @@ public class OverlayService extends Service {
         backend.setActive(true);
         mapping = true;
         if (Store.get(this).cur().settings.showTouches) backend.showTouches(true);
+        if (Store.get(this).cur().settings.autoLandscape) {
+            // like a game booster: games are played sideways, so the screen turns by itself (and goes back when mapping stops)
+            @SuppressWarnings("deprecation")
+            int rot = wm.getDefaultDisplay().getRotation();
+            backend.forceRotation(rot == 1 || rot == 3 ? rot : 1);
+            rotationForced = true;
+        }
         showFloat();
         toast(T.s("Mapping is on. Press ` to pause."));
         notifyNow();
@@ -162,6 +169,7 @@ public class OverlayService extends Service {
         closeEditor(false);
         hideFloat();
         if (backend.touchesOn) backend.showTouches(false);
+        giveRotationBack();
         if (mapping) backend.setActive(false);
         mapping = false;
         running = false;
@@ -182,6 +190,7 @@ public class OverlayService extends Service {
             running = false;
             hideFloat();
             if (backend != null && backend.touchesOn) backend.showTouches(false);
+            giveRotationBack();
             if (mapping) backend.setActive(false);
             mapping = false;
             hideHud();
@@ -191,6 +200,20 @@ public class OverlayService extends Service {
             backend.postChanged();
         }
         super.onDestroy();
+    }
+
+    private boolean rotationForced;
+
+    private void giveRotationBack() {
+        if (rotationForced && backend != null) backend.forceRotation(-1);
+        rotationForced = false;
+    }
+
+    /** The screen turned: the ball must not stay outside of it. */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration cfg) {
+        super.onConfigurationChanged(cfg);
+        if (floatMenu != null) floatMenu.keepInside();
     }
 
     // ---------------------------------------------------------------- the layer over the game
@@ -249,10 +272,23 @@ public class OverlayService extends Service {
         }
         if (floatMenu != null) floatMenu.hide();
         if (mapping) backend.setPaused(true);   // the mouse must not touch the editor while you place buttons
+        final WindowManager.LayoutParams[] holder = new WindowManager.LayoutParams[1];
         final EditorView ev = new EditorView(this, backend, new EditorView.Done() {
             @Override
             public void done(boolean saved) {
                 closeEditor(saved);
+            }
+
+            @Override
+            public void focusable(boolean on) {
+                WindowManager.LayoutParams p = holder[0];
+                if (p == null || editor == null) return;
+                if (on) p.flags &= ~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+                else p.flags |= WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+                try {
+                    wm.updateViewLayout(editor, p);
+                } catch (Throwable ignore) {
+                }
             }
         });
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
@@ -263,6 +299,7 @@ public class OverlayService extends Service {
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
         if (Build.VERSION.SDK_INT >= 28) lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        holder[0] = lp;
         try {
             wm.addView(ev, lp);
             editor = ev;
@@ -332,6 +369,7 @@ public class OverlayService extends Service {
         if (!mapping) return T.s("Connecting ...");
         switch (backend.mode) {
             case Engine.GAME: return T.s("Status: mapping (game mode)");
+            case Engine.LOBBY: return T.s("Status: lobby (pointer)");
             case Engine.CURSOR: return T.s("Status: pointer mode");
             case Engine.PAUSED: return T.s("Status: paused");
             case Engine.TYPING: return T.s("Status: typing with the keyboard");

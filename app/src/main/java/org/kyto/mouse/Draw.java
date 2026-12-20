@@ -224,26 +224,52 @@ final class Draw {
 
     static void cursor(Canvas c, Paint p, String style, int color, int alpha, float size, float x, float y, float dp, Bitmap img) {
         p.setPathEffect(null);
-        p.setColor(color);
-        p.setAlpha(alpha);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        int shadow = Math.min(alpha, 255) * 90 / 255;
         if (style.equals("custom") && img != null) {
             float w = size, h = size * img.getHeight() / Math.max(1, img.getWidth());
             p.setStyle(Paint.Style.FILL);
+            p.setColor(color);
+            p.setAlpha(alpha);
             c.drawBitmap(img, null, new RectF(x, y, x + w, y + h), p);
         } else if (style.equals("dot")) {
             p.setStyle(Paint.Style.FILL);
-            c.drawCircle(x, y, size * 0.35f, p);
+            p.setColor(0xFF000000);
+            p.setAlpha(shadow);
+            c.drawCircle(x + dp, y + 1.5f * dp, size * 0.3f, p);
+            p.setColor(color);
+            p.setAlpha(alpha);
+            c.drawCircle(x, y, size * 0.3f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.2f * dp);
+            p.setColor(0xFF000000);
+            p.setAlpha(alpha * 160 / 255);
+            c.drawCircle(x, y, size * 0.3f, p);
         } else if (style.equals("cross")) {
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(2.5f * dp);
-            c.drawLine(x - size / 2, y, x + size / 2, y, p);
-            c.drawLine(x, y - size / 2, x, y + size / 2, p);
+            for (int pass = 0; pass < 2; pass++) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(pass == 0 ? 4f * dp : 2f * dp);
+                p.setColor(pass == 0 ? 0xFF000000 : color);
+                p.setAlpha(pass == 0 ? shadow : alpha);
+                float g = size * 0.14f;
+                c.drawLine(x - size / 2, y, x - g, y, p);
+                c.drawLine(x + g, y, x + size / 2, y, p);
+                c.drawLine(x, y - size / 2, x, y - g, p);
+                c.drawLine(x, y + g, x, y + size / 2, p);
+            }
         } else if (style.equals("ring")) {
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(2.5f * dp);
-            c.drawCircle(x, y, size * 0.45f, p);
+            for (int pass = 0; pass < 2; pass++) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(pass == 0 ? 4f * dp : 2f * dp);
+                p.setColor(pass == 0 ? 0xFF000000 : color);
+                p.setAlpha(pass == 0 ? shadow : alpha);
+                c.drawCircle(x, y, size * 0.42f, p);
+            }
             p.setStyle(Paint.Style.FILL);
-            c.drawCircle(x, y, 2 * dp, p);
+            p.setColor(color);
+            p.setAlpha(alpha);
+            c.drawCircle(x, y, Math.max(1.5f * dp, size * 0.07f), p);
         } else {
             Path a = new Path();
             a.moveTo(x, y);
@@ -254,10 +280,18 @@ final class Draw {
             a.lineTo(x + size * 0.45f, y + size * 0.72f);
             a.lineTo(x + size * 0.78f, y + size * 0.72f);
             a.close();
+            Path sh = new Path();
+            a.offset(0, 0, sh);
+            sh.offset(1.2f * dp, 1.8f * dp);
             p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFF000000);
+            p.setAlpha(shadow);
+            c.drawPath(sh, p);
+            p.setColor(color);
+            p.setAlpha(alpha);
             c.drawPath(a, p);
             p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(1.5f * dp);
+            p.setStrokeWidth(Math.max(1f * dp, size * 0.05f));
             p.setColor(0xFF000000);
             p.setAlpha(alpha);
             c.drawPath(a, p);

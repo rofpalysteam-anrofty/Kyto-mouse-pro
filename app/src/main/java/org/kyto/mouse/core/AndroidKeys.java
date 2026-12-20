@@ -39,6 +39,20 @@ public final class AndroidKeys {
     private AndroidKeys() {
     }
 
+    private static String[] reverse;
+
+    /** The name (see KeyCodes) of the Linux key that has this Android key number; null when we do not know it. */
+    public static synchronized String linuxName(int androidKey) {
+        if (reverse == null) {
+            reverse = new String[400];
+            for (int c = 1; c < 0x100; c++) {
+                int a = map(c);
+                if (a > 0 && a < reverse.length && reverse[a] == null) reverse[a] = KeyCodes.name(c);
+            }
+        }
+        return androidKey > 0 && androidKey < reverse.length ? reverse[androidKey] : null;
+    }
+
     /** The Android key number for a Linux key number, or -1 (mouse buttons and unknown keys). */
     public static int map(int linux) {
         Integer a = MAP.get(linux);

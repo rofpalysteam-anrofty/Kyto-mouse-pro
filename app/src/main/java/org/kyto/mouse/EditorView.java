@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
@@ -28,6 +29,10 @@ import java.util.Locale;
 final class EditorView extends FrameLayout {
     interface Done {
         void done(boolean saved);
+
+        /** While a key is being learned the window must be able to take the keyboard (Android then hands us the keys too). */
+        default void focusable(boolean on) {
+        }
     }
 
     private interface KeyCb {
@@ -36,6 +41,8 @@ final class EditorView extends FrameLayout {
 
     /** type, title, what it does (the texts are looked up in T) */
     private static final String[][] COMPONENTS = {
+            {"keyboard", "Keyboard key", "Tap here, then press a key on your keyboard (for example N): it is used right away"},
+            {"mouse", "Mouse button", "Only the left or the right mouse button"},
             {"tap", "Tap", "A key touches a spot on the screen"},
             {"swipe", "Swipe", "A key slides a finger from one spot to another"},
             {"wheel", "Mouse wheel", "The wheel scrolls at a spot (zoom, lists)"},
@@ -153,29 +160,65 @@ final class EditorView extends FrameLayout {
 
     // ---------------------------------------------------------------- learning keys
 
+    private KeyCb learnCb;
+
     private void cancelLearn() {
         if (!learning) return;
         learning = false;
+        learnCb = null;
         backend.learner = null;
         backend.learn(false);
+        done.focusable(false);
     }
 
+    /**
+     * Waits for one key or mouse button. Two ways in: the server (it reads the USB devices directly) and Android itself (the window takes the
+     * keyboard while we wait), so it also works when the server cannot read the devices. Whoever is first wins.
+     */
     private void learnKey(String prompt, final KeyCb cb) {
         if (!backend.connected()) {
             toast(T.s("The server is not ready: keys cannot be learned"));
             return;
         }
         learning = true;
+        learnCb = cb;
         say(prompt);
-        backend.learner = code -> {
-            backend.learner = null;
-            backend.learn(false);
-            learning = false;
-            dirty = true;
-            cb.key(KeyCodes.name(code));
-            board.invalidate();
-        };
+        backend.learner = code -> finishLearn(KeyCodes.name(code));
         backend.learn(true);
+        done.focusable(true);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        requestFocus();
+    }
+
+    private void finishLearn(String name) {
+        if (!learning) return;
+        KeyCb cb = learnCb;
+        learnCb = null;
+        learning = false;
+        backend.learner = null;
+        backend.learn(false);
+        done.focusable(false);
+        dirty = true;
+        if (cb != null) cb.key(name);
+        board.invalidate();
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        if (!learning) return super.dispatchKeyEvent(e);
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (e.getAction() == KeyEvent.ACTION_UP) {
+                cancelLearn();
+                sayDefault();
+            }
+            return true;
+        }
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+            String n = AndroidKeys.linuxName(e.getKeyCode());
+            if (n != null) finishLearn(n);
+        }
+        return true;
     }
 
     private void learnStick(final Profile.Item it, final int step) {
@@ -341,9 +384,28 @@ final class EditorView extends FrameLayout {
         select(it);
     }
 
+    private static boolean isMouseButton(String key) {
+        return "MOUSE_LEFT".equals(key) || "MOUSE_RIGHT".equals(key);
+    }
+
+    /** "Mouse button": the left or the right button, nothing to learn. */
+    private void addMouse() {
+        choose(T.s("Mouse button"), new String[]{T.s("Left mouse button"), T.s("Right mouse button")}, i -> {
+            Profile.Item it = blank("tap");
+            it.key = i == 0 ? "MOUSE_LEFT" : "MOUSE_RIGHT";
+            place(it);
+            say(T.s("Drag the circle to where the mouse button should touch."));
+        });
+    }
+
     private void add(String type) {
         hideSheet();
         cancelLearn();
+        if (type.equals("mouse")) {
+            addMouse();
+            return;
+        }
+        if (type.equals("keyboard")) type = "tap";                 // a tap on a spot, the key is learned right away
         if ((type.equals("stick") || type.equals("look")) && work.firstOf(type) != null) {
             toast(type.equals("stick") ? T.s("There is only one move stick") : T.s("There is only one look area"));
             return;
@@ -464,6 +526,17 @@ final class EditorView extends FrameLayout {
 
         if (t.equals("stick")) {
             props.addView(pbtn(T.s("Keys"), () -> learnStick(it, 0)));
+        } else if (t.equals("tap") && isMouseButton(it.key)) {
+            final boolean left = "MOUSE_LEFT".equals(it.key);
+            props.addView(pbtn(T.s("Mouse") + ": " + (left ? T.s("Left") : T.s("Right")), () -> {
+                it.key = left ? "MOUSE_RIGHT" : "MOUSE_LEFT";
+                bump();
+            }));
+            props.addView(pbtn(T.s("Use a keyboard key"), () -> learnKey(T.s("Press a key on your keyboard"), n -> {
+                it.key = n;
+                sayDefault();
+                bump();
+            })));
         } else if (hasKey(t)) {
             props.addView(pbtn(T.s("Key") + ": " + Draw.shortName(it.key), () -> learnKey(T.s("Press a key or a mouse button"), n -> {
                 it.key = n;
@@ -656,7 +729,13 @@ final class EditorView extends FrameLayout {
 
         @Override
         public boolean onTouchEvent(MotionEvent e) {
-            if (learning) return true;
+            if (learning) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN && e.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE) {
+                    int b = e.getButtonState();
+                    finishLearn((b & MotionEvent.BUTTON_SECONDARY) != 0 ? "MOUSE_RIGHT" : (b & MotionEvent.BUTTON_TERTIARY) != 0 ? "MOUSE_MIDDLE" : "MOUSE_LEFT");
+                }
+                return true;
+            }
             int[] sz = Backend.realSize(getContext());
             float rx = e.getRawX(), ry = e.getRawY();
             switch (e.getActionMasked()) {

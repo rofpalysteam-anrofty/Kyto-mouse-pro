@@ -11,7 +11,7 @@ import java.io.IOException;
  */
 public final class Wire {
     public static final String SOCKET = "kyto_mouse_server";   // abstract local socket
-    public static final int PROTOCOL = 2;
+    public static final int PROTOCOL = 3;
 
     // app -> server
     public static final int HELLO = 1;       // int protocol
@@ -28,6 +28,8 @@ public final class Wire {
     public static final int FORCESTOP = 12;  // string package
     public static final int SHOWTOUCH = 13;  // boolean
     public static final int PRESSKEY = 14;   // int android key
+    public static final int LOBBY = 15;      // boolean (true: lobby, false: match)
+    public static final int ROTATION = 23;   // int (1 or 3: force landscape, -1: give the old setting back)  [app -> server]
 
     // server -> app
     public static final int HELLO_OK = 16;   // int protocol, string who (uid)

@@ -179,6 +179,17 @@ final class PageKeymap extends Page {
             a.rebuild();
         }), new LinearLayout.LayoutParams(-1, -2));
         p.addView(ui.gap(6));
+        p.addView(ui.toggle(T.s("Lobby first: pointer in the lobby, camera in the match"), st.autoLobby, (b, on) -> {
+            st.autoLobby = on;
+            a.saveSoon();
+        }));
+        p.addView(ui.button(T.s("Lobby / match key") + ": " + (st.modeKey.isEmpty() ? "-" : st.modeKey), false, v -> a.pickKey(T.s("Lobby / match key"), n -> {
+            st.modeKey = n;
+            a.saveSoon();
+            a.rebuild();
+        })), new LinearLayout.LayoutParams(-1, -2));
+        p.addView(ui.dim(T.s("In the lobby the mouse moves a pointer and clicks. Walking (W A S D) or this key starts the match: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too.")));
+        p.addView(ui.gap(6));
         p.addView(ui.button(T.s("Type with keyboard key") + ": " + (st.typeKey.isEmpty() ? "-" : st.typeKey), false, v -> a.pickKey(T.s("Type with keyboard key"), n -> {
             st.typeKey = n;
             a.saveSoon();

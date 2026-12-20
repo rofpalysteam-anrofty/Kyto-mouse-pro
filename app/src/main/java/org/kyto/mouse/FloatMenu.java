@@ -4,6 +4,8 @@ package org.kyto.mouse;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 import android.graphics.PixelFormat;
 import android.os.Build;
 import android.os.Handler;
@@ -77,9 +79,23 @@ final class FloatMenu {
         private int startX, startY;
         private boolean moved;
         private final int slop = ViewConfiguration.get(c).getScaledTouchSlop();
+        private Drawable logo;
+        private boolean logoTried;
 
         BallView(Context ctx) {
             super(ctx);
+        }
+
+        /** The icon of this app: the ball shows the same picture as the launcher. */
+        private Drawable logo() {
+            if (!logoTried) {
+                logoTried = true;
+                try {
+                    logo = c.getPackageManager().getApplicationIcon(c.getPackageName());
+                } catch (Throwable ignore) {
+                }
+            }
+            return logo;
         }
 
         @Override
@@ -93,11 +109,23 @@ final class FloatMenu {
             p.setStrokeWidth(2.5f * ui.s.dp);
             p.setColor(ui.s.accent);
             cv.drawCircle(x, y, r, p);
-            p.setStyle(Paint.Style.FILL);
-            p.setTextAlign(Paint.Align.CENTER);
-            p.setTextSize(r * 0.95f);
-            p.setTypeface(ui.s.head);
-            cv.drawText("K", x, y + r * 0.33f, p);
+            Drawable d = logo();
+            if (d != null) {
+                float side = r * 2f * 1.46f;                    // an adaptive icon only shows the middle two thirds of its picture
+                Path clip = new Path();
+                clip.addCircle(x, y, r - 2 * ui.s.dp, Path.Direction.CW);
+                cv.save();
+                cv.clipPath(clip);
+                d.setBounds(Math.round(x - side / 2), Math.round(y - side / 2), Math.round(x + side / 2), Math.round(y + side / 2));
+                d.draw(cv);
+                cv.restore();
+            } else {
+                p.setStyle(Paint.Style.FILL);
+                p.setTextAlign(Paint.Align.CENTER);
+                p.setTextSize(r * 0.95f);
+                p.setTypeface(ui.s.head);
+                cv.drawText("K", x, y + r * 0.33f, p);
+            }
         }
 
         @Override
@@ -141,7 +169,7 @@ final class FloatMenu {
         ballLp = new WindowManager.LayoutParams(size, size, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
         ballLp.gravity = Gravity.TOP | Gravity.START;
-        ballLp.alpha = 0.78f;
+        ballLp.alpha = 0.95f;                              // the ball is the one thing that stays clearly visible during the match
         int[] sz = Backend.realSize(c);
         int[] saved = Store.get(c).ball();
         ballLp.x = saved[0] >= 0 ? Math.min(saved[0], sz[0] - size) : sz[0] - size - ui.dp(16);
@@ -151,6 +179,19 @@ final class FloatMenu {
             shown = true;
         } catch (Throwable t) {
             ball = null;
+        }
+    }
+
+    /** After the screen turned: move the ball back inside. */
+    void keepInside() {
+        if (ball == null || ballLp == null) return;
+        int[] sz = Backend.realSize(c);
+        int size = ballLp.width;
+        ballLp.x = Math.max(0, Math.min(ballLp.x, sz[0] - size));
+        ballLp.y = Math.max(0, Math.min(ballLp.y, sz[1] - size));
+        try {
+            wm.updateViewLayout(ball, ballLp);
+        } catch (Throwable ignore) {
         }
     }
 
@@ -195,7 +236,7 @@ final class FloatMenu {
         if (open) return;
         ui = new Ui(c);
         int[] sz = Backend.realSize(c);
-        if (backend.mode == Engine.GAME || backend.mode == Engine.CURSOR || backend.mode == Engine.TYPING) {
+        if (backend.mode == Engine.GAME || backend.mode == Engine.CURSOR || backend.mode == Engine.LOBBY || backend.mode == Engine.TYPING) {
             backend.setPaused(true);
             pausedByMe = true;
         }
@@ -289,6 +330,11 @@ final class FloatMenu {
         }));
         box.addView(item(T.s("Keymap settings"), () -> page("keymap")));
         box.addView(item(T.s("Basic settings"), () -> page("basic")));
+        final boolean inLobby = backend.mode == Engine.LOBBY || backend.mode == Engine.CURSOR;
+        box.addView(item(inLobby ? T.s("Start match (mouse turns the camera)") : T.s("Back to lobby (pointer)"), () -> {
+            close();
+            backend.setLobby(!inLobby);
+        }));
         box.addView(item(T.s("Type with keyboard"), () -> {
             close();
             backend.setTyping(true);

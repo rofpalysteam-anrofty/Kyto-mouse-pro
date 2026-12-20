@@ -338,6 +338,22 @@ final class Backend {
         }
 
         @Override
+        public void setLobby(boolean on) {
+            try {
+                s.setLobby(on);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
+        public void forceRotation(int rotation) {
+            try {
+                s.forceRotation(rotation);
+            } catch (Throwable ignore) {
+            }
+        }
+
+        @Override
         public void forceStop(String pkg) {
             try {
                 s.forceStop(pkg);
@@ -646,6 +662,16 @@ final class Backend {
     void setTyping(boolean on) {
         Link l = link;
         if (l != null) l.setTyping(on);
+    }
+
+    void setLobby(boolean on) {
+        Link l = link;
+        if (l != null) l.setLobby(on);
+    }
+
+    void forceRotation(int rotation) {
+        Link l = link;
+        if (l != null) l.forceRotation(rotation);
     }
 
     void forceStop(String pkg) {

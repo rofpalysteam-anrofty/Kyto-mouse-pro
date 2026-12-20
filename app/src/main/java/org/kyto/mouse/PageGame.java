@@ -270,6 +270,7 @@ final class PageGame extends Page {
         String stt;
         if (!run) stt = T.s("Status: off");
         else if (backend.mode == Engine.GAME) stt = T.s("Status: mapping (game mode)");
+        else if (backend.mode == Engine.LOBBY) stt = T.s("Status: lobby (pointer)");
         else if (backend.mode == Engine.CURSOR) stt = T.s("Status: pointer mode");
         else if (backend.mode == Engine.TYPING) stt = T.s("Status: typing with the keyboard");
         else if (paused) stt = T.s("Status: paused");

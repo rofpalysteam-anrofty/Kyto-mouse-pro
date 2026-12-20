@@ -129,6 +129,10 @@ final class PageSettings extends Page {
             st.hints = on;
             a.saveSoon();
         }));
+        p.addView(ui.toggle(T.s("Keep the indicators during the match (otherwise they fade away)"), st.hintsInMatch, (b, on) -> {
+            st.hintsInMatch = on;
+            a.saveSoon();
+        }));
         p.addView(ui.dim(T.s("Indicator colour")));
         final PreviewView pv = new PreviewView(a, st, s.bg);
         p.addView(ui.swatches(Draw.SWATCHES, st.hintColor, i -> {
@@ -168,6 +172,10 @@ final class PageSettings extends Page {
             st.cursorColor = Draw.SWATCHES[i];
             a.saveSoon();
         }));
+        p.addView(ui.toggle(T.s("Pointer size follows the screen"), st.cursorAuto, (b, on) -> {
+            st.cursorAuto = on;
+            a.saveSoon();
+        }));
         p.addView(ui.slider(T.s("Size"), 12, 70, st.cursorSize, 0, v -> {
             st.cursorSize = (int) v;
             a.saveSoon();
@@ -192,6 +200,10 @@ final class PageSettings extends Page {
     private View optionsPanel() {
         final Profile.Settings st = store.cur().settings;
         LinearLayout p = ui.panel(T.s("Options"));
+        p.addView(ui.toggle(T.s("Turn the screen to landscape while mapping (like a game booster)"), st.autoLandscape, (b, on) -> {
+            st.autoLandscape = on;
+            a.saveSoon();
+        }));
         p.addView(ui.toggle(T.s("Take the mouse away from Android while mapping"), st.grabMouse, (b, on) -> {
             st.grabMouse = on;
             a.saveSoon();

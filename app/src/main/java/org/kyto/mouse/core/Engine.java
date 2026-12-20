@@ -12,13 +12,14 @@ import java.util.Set;
  * The brain: turns keyboard / mouse events into fingers on the screen (through Touch).
  * No Android classes in here, so it can be tested on a computer. All methods are safe to call from several threads.
  *
- * Modes: OFF (not mapping), GAME (keys and mouse look work), CURSOR (the mouse moves a pointer, left click = tap),
+ * Modes: OFF (not mapping), GAME (keys and mouse look work: the match), CURSOR (the mouse moves a pointer while you hold the pointer key),
+ * LOBBY (the pointer stays: menus and lobby, left click = tap; W/A/S/D or the mode key start the match),
  * PAUSED (the devices go back to Android), TYPING (the keyboard types into the game, like on a PC).
  *
  * Components (Profile.Item.type): tap, stick, look, macro, swipe, wheel, aim, freelook, turbo, act, recoil.
  */
 public final class Engine {
-    public static final int OFF = 0, GAME = 1, CURSOR = 2, PAUSED = 3, TYPING = 4;
+    public static final int OFF = 0, GAME = 1, CURSOR = 2, PAUSED = 3, TYPING = 4, LOBBY = 5;
 
     public interface Host {
         void cursor(float x, float y, boolean visible);
@@ -46,8 +47,8 @@ public final class Engine {
 
     private Profile profile = Profile.defaultProfile();
     private int w = 1920, h = 1080;
-    private boolean active, paused, cursorOn, learning, grabbed, typing;
-    private int pauseCode = KeyCodes.code("GRAVE"), cursorCode = KeyCodes.code("LEFTALT"), typeCode = -1;
+    private boolean active, paused, cursorOn, learning, grabbed, typing, lobby;
+    private int pauseCode = KeyCodes.code("GRAVE"), cursorCode = KeyCodes.code("LEFTALT"), typeCode = -1, modeCode = -1;
     private boolean cursorHold = true;
     private final boolean[] down = new boolean[KeyCodes.MAX];
     private final Set<Integer> heldAndroid = new HashSet<Integer>();
@@ -161,6 +162,7 @@ public final class Engine {
         profile = p == null ? Profile.defaultProfile() : p;
         compile();
         applyState();
+        if (active && !paused && lobby) enterCursor();       // a changed profile must not throw you out of the lobby
     }
 
     public synchronized void setScreen(int width, int height) {
@@ -179,11 +181,13 @@ public final class Engine {
             typing = false;
             paused = false;
             cursorOn = false;
+            lobby = false;
         } else {
             curX = w / 2.0;
             curY = h / 2.0;
         }
         applyState();
+        if (on && profile.settings.autoLobby) enterLobby();
     }
 
     public synchronized void setPaused(boolean p) {
@@ -194,6 +198,7 @@ public final class Engine {
             typing = false;
         }
         applyState();
+        if (!p && active && lobby) enterCursor();
     }
 
     public synchronized void learn(boolean on) {
@@ -207,10 +212,18 @@ public final class Engine {
         else exitTyping();
     }
 
+    /** Lobby (true): the pointer stays and the mouse clicks. Match (false): the mouse turns the camera. */
+    public synchronized void setLobby(boolean on) {
+        if (!active || paused || typing) return;
+        if (on) enterLobby();
+        else exitLobby();
+    }
+
     public synchronized int mode() {
         if (!active) return OFF;
         if (paused) return PAUSED;
         if (typing) return TYPING;
+        if (lobby) return LOBBY;
         return cursorOn ? CURSOR : GAME;
     }
 
@@ -237,6 +250,7 @@ public final class Engine {
         pauseCode = KeyCodes.code(s.pauseKey);
         cursorCode = KeyCodes.code(s.cursorKey);
         typeCode = KeyCodes.code(s.typeKey);
+        modeCode = KeyCodes.code(s.modeKey);
         cursorHold = !"toggle".equals(s.cursorMode);
         for (Profile.Item it : profile.items) {
             if (it.type.equals("look")) {
@@ -357,6 +371,18 @@ public final class Engine {
         if (typeCode >= 0 && code == typeCode) {
             if (value == 1) enterTyping();
             return;
+        }
+
+        if (modeCode >= 0 && code == modeCode) {
+            if (value == 1) {
+                if (lobby) exitLobby();
+                else enterLobby();
+            }
+            return;
+        }
+        if (lobby) {
+            if (code == cursorCode) return;                                    // in the lobby the pointer is always there
+            if (value == 1 && startsMatch(code)) exitLobby();                  // then the key goes on to the game
         }
 
         if (code == cursorCode) {
@@ -703,6 +729,28 @@ public final class Engine {
 
     // ---------------------------------------------------------------- the pointer
 
+    /** Walking (W / A / S / D or whatever your joystick uses) means the match has started. */
+    private boolean startsMatch(int code) {
+        if (!profile.settings.autoLobby) return false;
+        for (Run r : runs) {
+            if (r.kind == K_STICK && (code == r.up || code == r.left || code == r.dn || code == r.right)) return true;
+        }
+        return false;
+    }
+
+    private void enterLobby() {
+        if (lobby && cursorOn) return;
+        releaseAll();
+        lobby = true;
+        enterCursor();
+    }
+
+    private void exitLobby() {
+        if (!lobby) return;
+        lobby = false;
+        exitCursor();
+    }
+
     private void enterCursor() {
         if (cursorOn) return;
         cursorOn = true;
@@ -711,7 +759,7 @@ public final class Engine {
             if (r.cam != null) r.cam.lift();
         }
         host.cursor((float) curX, (float) curY, true);
-        host.mode(CURSOR);
+        host.mode(mode());
     }
 
     private void exitCursor() {
@@ -722,7 +770,7 @@ public final class Engine {
             curSlot = -1;
         }
         host.cursor((float) curX, (float) curY, false);
-        host.mode(GAME);
+        host.mode(mode());
     }
 
     // ---------------------------------------------------------------- typing
@@ -739,6 +787,7 @@ public final class Engine {
         stopTypingKeys();
         typing = false;
         applyState();
+        if (lobby) enterCursor();
     }
 
     private void stopTypingKeys() {

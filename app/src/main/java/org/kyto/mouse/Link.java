@@ -17,6 +17,10 @@ interface Link {
 
     void setTyping(boolean on);
 
+    void setLobby(boolean on);
+
+    void forceRotation(int rotation);
+
     void forceStop(String pkg);
 
     void showTouches(boolean on);

@@ -67,7 +67,10 @@ public class EngineTest {
     static Clk clk;
     static Engine eng;
 
+    static boolean lobbyOn;      // the tests of the lobby switch it on; every other test starts straight in the match
+
     static void setup(Profile p) {
+        if (!lobbyOn) p.settings.autoLobby = false;
         rec = new Rec();
         host = new Host();
         clk = new Clk();
@@ -307,6 +310,12 @@ public class EngineTest {
         check(devs.get(2).wanted() && devs.get(2).letters && devs.get(2).keys, "devices: USB keyboard with letters");
         check(devs.get(3).wanted() && !devs.get(3).letters, "devices: consumer control is read, not a keyboard");
         eq(devs.get(1).path(), "/dev/input/event4", "devices: path");
+        List<DeviceList.Dev> odd = DeviceList.parse("I: Bus=0006 Vendor=1 Product=2 Version=3\nN: Name=\"Odd Hub Mouse\"\nH: Handlers=mouse3 event9\nB: EV=17\nB: KEY=1f0000 0 0 0 0\n\n"
+                + "I: Bus=0019 Vendor=1 Product=2 Version=3\nN: Name=\"Phone keys\"\nH: Handlers=kbd event1\nB: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe\n\n"
+                + "I: Bus=0006 Vendor=1 Product=2 Version=3\nN: Name=\"uinput fingerprint\"\nH: Handlers=kbd event2\nB: KEY=3000000000000 0\n");
+        check(odd.get(0).wanted(), "devices: a mouse on an unusual connection is still found");
+        check(!odd.get(1).wanted(), "devices: the phone's own keys (even with letters) are left alone");
+        check(!odd.get(2).wanted(), "devices: a virtual device without letters is left alone");
 
         // ---------- evdev bytes (64-bit and 32-bit), split in pieces
         for (int bits = 0; bits < 2; bits++) {
@@ -350,6 +359,7 @@ public class EngineTest {
         eq(mm.steps.get(2).ms, 60000, "macro parser: wait clamped");
 
         ControlsTest.run();
+        LobbyTest.run();
 
         System.out.println(checks + " checks, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);

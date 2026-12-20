@@ -18,4 +18,6 @@ interface IKytoService {
     void forceStop(String pkg) = 10;                                // task manager: stop an app
     void showTouches(boolean on) = 11;                              // Android's own "show touches" developer option
     void pressKey(int androidKey) = 12;                             // one key press (media keys, Home, Back ...)
+    void forceRotation(int rotation) = 14;                          // turn the screen (1 or 3 = landscape), -1 = give the old setting back
+    void setLobby(boolean on) = 13;                                 // lobby (pointer, mouse clicks) or match (mouse turns the camera)
 }

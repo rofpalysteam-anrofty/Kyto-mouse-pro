@@ -10,7 +10,7 @@
 
 Kyto Mouse Pro mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
 
-> **Status: versi 0.3.0.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
+> **Status: versi 0.4.0.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
 
 Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi pemeta mouse lain.
 
@@ -28,8 +28,10 @@ Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi 
 - **Kontrol recoil**: menarik kamera ke bawah (dan ke samping) saat menembak
 - **Makro** (`tap`, `swipe`, `down`, `up`, `wait`): mulai saat ditekan, ditahan, diulang, sakelar, dilepas atau keduanya; ada tombol berhenti
 - **Mengetik dengan keyboard**: tombol masuk ke game untuk chat; ESC untuk keluar
-- Mode pointer: tahan tombol untuk memunculkan pointer; gaya panah / titik / silang / cincin / gambarmu sendiri
-- **Tombol bulat K di dalam game**: menu samping (profil, keymap, pengaturan, mengetik, musik, pengelola tugas, tombol sistem)
+- **Lobi dan match**: mulai di **lobi** (pointer kecil, klik = ketuk); W A S D atau tombol lobi/match (F2) memulai **match**: pointer hilang, mouse memutar kamera seperti jari di layar, label tombol memudar dan hanya tombol bulat berlogo yang tetap terlihat
+- Pointer: tahan tombol untuk memunculkan pointer saat match; gaya panah / titik / silang / cincin / gambarmu sendiri, ukurannya mengikuti layar
+- **Landscape otomatis** seperti game booster saat pemetaan berjalan
+- **Tombol bulat berlogo di dalam game**: menu samping (profil, keymap, pengaturan, mengetik, musik, pengelola tugas, tombol sistem)
 - **Daftar game**: tambahkan gamemu, satu profil untuk tiap game, MAIN menjalankan semuanya
 - **Musik**: kontrol lagu (Rofpalys atau pemutar lain yang punya notifikasi media) dari aplikasi, menu K dan tombol keyboard
 - Pengaturan: polling rate mouse tertinggi (125 / 250 / 500 / tanpa batas), titik sentuh, warna indikator, ukuran pointer

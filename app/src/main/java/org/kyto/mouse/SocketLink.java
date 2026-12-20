@@ -122,10 +122,14 @@ final class SocketLink implements Link {
                         out.writeInt(a);
                         out.writeInt(b);
                         break;
+                    case Wire.ROTATION:
+                        out.writeInt(a);
+                        break;
                     case Wire.ACTIVE:
                     case Wire.PAUSED:
                     case Wire.LEARN:
                     case Wire.TYPING:
+                    case Wire.LOBBY:
                     case Wire.SHOWTOUCH:
                         out.writeBoolean(flag);
                         break;
@@ -186,6 +190,16 @@ final class SocketLink implements Link {
     @Override
     public void setTyping(boolean on) {
         send(Wire.TYPING, 0, 0, on, null, 0, 0);
+    }
+
+    @Override
+    public void setLobby(boolean on) {
+        send(Wire.LOBBY, 0, 0, on, null, 0, 0);
+    }
+
+    @Override
+    public void forceRotation(int rotation) {
+        send(Wire.ROTATION, rotation, 0, false, null, 0, 0);
     }
 
     @Override

@@ -291,6 +291,29 @@ final class T {
         IDN.put("release", "lepas");
         IDN.put("selected one", "yang terpilih");
         IDN.put("tap", "ketuk");
+        IDN.put("Back to lobby (pointer)", "Kembali ke lobi (pointer)");
+        IDN.put("Drag the circle to where the mouse button should touch.", "Geser lingkaran ke tempat yang harus disentuh tombol mouse.");
+        IDN.put("In the lobby the mouse moves a pointer and clicks. Walking (W A S D) or this key starts the match: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too.", "Di lobi mouse menggerakkan pointer dan mengklik. Berjalan (W A S D) atau tombol ini memulai match: pointer hilang dan mouse memutar kamera seperti jari di layar. Menu bola juga bisa memindahkan.");
+        IDN.put("Keep the indicators during the match (otherwise they fade away)", "Tetap tampilkan indikator saat match (kalau mati, indikator memudar)");
+        IDN.put("Keyboard key", "Tombol keyboard");
+        IDN.put("Keyboard: Android sees it, but the server cannot read it yet", "Keyboard: terlihat oleh Android, tapi server belum bisa membacanya");
+        IDN.put("Left", "Kiri");
+        IDN.put("Left mouse button", "Mouse kiri");
+        IDN.put("Lobby / match key", "Tombol lobi / match");
+        IDN.put("Lobby first: pointer in the lobby, camera in the match", "Lobi dulu: pointer di lobi, kamera di match");
+        IDN.put("Mouse button", "Tombol mouse");
+        IDN.put("Mouse: Android sees it, but the server cannot read it yet", "Mouse: terlihat oleh Android, tapi server belum bisa membacanya");
+        IDN.put("Only the left or the right mouse button", "Hanya tombol mouse kiri atau kanan");
+        IDN.put("Open Diagnostics in Tools.", "Buka Diagnosis di Alat.");
+        IDN.put("Pointer size follows the screen", "Ukuran pointer mengikuti layar");
+        IDN.put("Press a key on your keyboard", "Tekan tombol di keyboard");
+        IDN.put("Right", "Kanan");
+        IDN.put("Right mouse button", "Mouse kanan");
+        IDN.put("Start match (mouse turns the camera)", "Mulai match (mouse memutar kamera)");
+        IDN.put("Status: lobby (pointer)", "Status: lobi (pointer)");
+        IDN.put("Tap here, then press a key on your keyboard (for example N): it is used right away", "Ketuk ini, lalu tekan tombol di keyboard (misalnya N): langsung dipakai");
+        IDN.put("Turn the screen to landscape while mapping (like a game booster)", "Putar layar ke landscape saat pemetaan (seperti game booster)");
+        IDN.put("Use a keyboard key", "Pakai tombol keyboard");
     }
 
     private T() {

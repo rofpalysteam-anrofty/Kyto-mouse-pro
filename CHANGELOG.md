@@ -2,6 +2,26 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.4.0] - 2026-12-20 - Lobby and match, better device detection, key learning that works
+
+Still **not tested on a real phone by the author** - please send the text of *Diagnostics* if something does not work.
+
+### Fixed
+- **Mouse / keyboard "not found" even though they were plugged in.** The helper used to give up quietly when it could not open a device. Now it keeps the reason (for example *EACCES* = no permission), tries again every few seconds, and only counts a device once it was really opened. Devices on unusual connections (some OTG hubs) are found too.
+- The Game tab now also asks **Android itself** what is plugged in. If Android sees your mouse or keyboard but the helper cannot read it, it says so (with the device name) instead of "not found". Diagnostics lists every device, why it was ignored or why it could not be opened.
+- **Learning a key** (the "press a key" step in the editor and in the key pickers) now also works through Android's own key events, so it works even when the helper cannot read the keyboard. Mouse buttons are learned the same way in the editor.
+
+### Added
+- **Lobby and match.** Mapping starts in the **lobby**: a small pointer, the mouse moves it and a left click taps. Walking (W A S D, or the keys of your joystick) or the **lobby / match key** (default F2) starts the **match**: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too. Can be turned off (*Lobby first*).
+- The key labels over the game **fade away in the match** (only the ball stays); they come back in the lobby. Option to keep them.
+- The **round button uses the logo of the app** (no more letter K).
+- Two new components in **+ Add component**: **Keyboard key** (tap it, press e.g. N on the keyboard, it is used right away) and **Mouse button** (only the left or the right button, nothing to learn).
+- **Landscape like a game booster**: the screen turns to landscape when mapping starts and goes back to your old setting when it stops (can be turned off). The ball stays inside the screen when it turns.
+- Pointer: nicer look (soft shadow, outline), and it can follow the size of the screen (*Pointer size follows the screen*).
+
+### Changed
+- The helper speaks protocol 3: if an older helper is still running from before, stop it and start it again.
+
 ## [0.3.0] - 2026-12-20 - Many more controls, in-game menu, music keys
 
 Still **not tested on a real phone by the author** - please send the text of *Diagnostics* if something does not work.

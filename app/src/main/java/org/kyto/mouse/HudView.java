@@ -4,6 +4,7 @@ package org.kyto.mouse;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.os.SystemClock;
 import android.view.View;
 
 import org.kyto.mouse.core.Engine;
@@ -22,6 +23,8 @@ final class HudView extends View {
     private float cx, cy;
     private boolean cursorVisible;
     private int mode = Engine.OFF;
+    private float fade;                 // 0 = key labels gone, 1 = fully there (they melt away when the match starts)
+    private long fadeAt;
     SizeListener sizeListener;
 
     HudView(Context c) {
@@ -58,9 +61,20 @@ final class HudView extends View {
         if (p == null) return;
         getLocationOnScreen(loc);
         int[] sz = Backend.realSize(getContext());
-        if (p.settings.hints && mode == Engine.GAME) {
+        // The labels show in the lobby (and while the pointer is out); in the match they fade away so only the ball is left.
+        boolean labels = p.settings.hints && (mode == Engine.LOBBY || mode == Engine.CURSOR || (mode == Engine.GAME && p.settings.hintsInMatch));
+        long now = SystemClock.uptimeMillis();
+        float target = labels ? 1f : 0f;
+        if (fade != target) {
+            float step = Math.min(1f, (now - fadeAt) / 350f);
+            fade = target > fade ? Math.min(target, fade + step) : Math.max(target, fade - step);
+            postInvalidateOnAnimation();
+        }
+        fadeAt = now;
+        int labelAlpha = (int) (p.settings.hintAlpha * fade);
+        if (labelAlpha > 3) {
             int base = Draw.color(p.settings.hintColor, 0xFFFFFFFF);
-            for (Profile.Item it : p.items) Draw.item(c, paint, it, sz[0], sz[1], loc[0], loc[1], dp, false, p.settings.hintAlpha, base);
+            for (Profile.Item it : p.items) Draw.item(c, paint, it, sz[0], sz[1], loc[0], loc[1], dp, false, labelAlpha, base);
         }
         if (mode == Engine.TYPING) {
             String t = T.s("Typing: keys go to the game. ESC to leave.");
@@ -79,7 +93,9 @@ final class HudView extends View {
         }
         if (cursorVisible && mode != Engine.PAUSED) {
             int color = Draw.color(p.settings.cursorColor, 0xFFFFFFFF);
-            Draw.cursor(c, paint, p.settings.cursorStyle, color, p.settings.cursorAlpha, p.settings.cursorSize * dp, cx - loc[0], cy - loc[1], dp,
+            float size = p.settings.cursorSize * dp;
+            if (p.settings.cursorAuto) size = Math.min(sz[0], sz[1]) * 0.034f * p.settings.cursorSize / 22f;   // follows the size of the screen
+            Draw.cursor(c, paint, p.settings.cursorStyle, color, p.settings.cursorAlpha, size, cx - loc[0], cy - loc[1], dp,
                     p.settings.cursorStyle.equals("custom") ? Draw.customPointer(getContext()) : null);
         }
     }

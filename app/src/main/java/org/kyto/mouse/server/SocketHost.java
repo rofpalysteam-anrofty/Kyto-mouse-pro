@@ -190,6 +190,12 @@ final class SocketHost {
                 case Wire.PRESSKEY:
                     core.pressKey(in.readInt());
                     break;
+                case Wire.LOBBY:
+                    core.setLobby(in.readBoolean());
+                    break;
+                case Wire.ROTATION:
+                    core.forceRotation(in.readInt());
+                    break;
                 case Wire.QUIT:
                     core.destroy();
                     return;

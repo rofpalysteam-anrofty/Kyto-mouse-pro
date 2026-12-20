@@ -107,6 +107,16 @@ public class KytoUserService extends IKytoService.Stub {
     }
 
     @Override
+    public void forceRotation(int rotation) {
+        core.forceRotation(rotation);
+    }
+
+    @Override
+    public void setLobby(boolean on) {
+        core.setLobby(on);
+    }
+
+    @Override
     public void pressKey(int androidKey) {
         core.pressKey(androidKey);
     }

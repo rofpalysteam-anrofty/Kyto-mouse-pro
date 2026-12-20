@@ -180,7 +180,7 @@ public final class KytoCore {
             profile = Profile.fromJson(json);
             if (engine != null) engine.setProfile(profile);
             DeviceManager d = devices;
-            if (d != null && engine != null) d.setGrab(engine.mode() == Engine.GAME || engine.mode() == Engine.CURSOR, profile.settings.grabMouse, profile.settings.grabKeyboard);
+            if (d != null && engine != null) d.setGrab(engine.mode() == Engine.GAME || engine.mode() == Engine.CURSOR || engine.mode() == Engine.LOBBY, profile.settings.grabMouse, profile.settings.grabKeyboard);
         } catch (Throwable t) {
             log("profile: " + t);
         }
@@ -204,6 +204,55 @@ public final class KytoCore {
 
     public void setTyping(boolean on) {
         if (engine != null) engine.setTyping(on);
+    }
+
+    public void setLobby(boolean on) {
+        if (engine != null) engine.setLobby(on);
+    }
+
+    private final Object rotLock = new Object();
+    private boolean rotForced;
+    private String savedAuto = "1", savedRot = "0";
+
+    /** First line of what a command prints ("" when it fails). */
+    private String capture(String... cmd) {
+        try {
+            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+            java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(p.getInputStream(), "UTF-8"));
+            String line = r.readLine();
+            p.waitFor();
+            return line == null ? "" : line.trim();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    /** Game-booster style: lock the screen to landscape (rotation 1 or 3) while mapping, or give the old setting back (-1). */
+    public void forceRotation(final int rotation) {
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                synchronized (rotLock) {
+                    if (rotation == 1 || rotation == 3) {
+                        if (!rotForced) {
+                            String a = capture("settings", "get", "system", "accelerometer_rotation");
+                            String r = capture("settings", "get", "system", "user_rotation");
+                            savedAuto = a.matches("[01]") ? a : "1";
+                            savedRot = r.matches("[0-3]") ? r : "0";
+                            rotForced = true;
+                        }
+                        capture("settings", "put", "system", "accelerometer_rotation", "0");
+                        capture("settings", "put", "system", "user_rotation", String.valueOf(rotation));
+                    } else if (rotForced) {
+                        capture("settings", "put", "system", "user_rotation", savedRot);
+                        capture("settings", "put", "system", "accelerometer_rotation", savedAuto);
+                        rotForced = false;
+                    }
+                }
+            }
+        }, "kyto-rotation");
+        t.setDaemon(true);
+        t.start();
     }
 
     /** One key press (Android key number): music keys, volume, Home, Back, recents. */
@@ -287,6 +336,7 @@ public final class KytoCore {
     /** The app went away: give the mouse and keyboard back to Android, keep the process for the next connection. */
     public void detach() {
         cb = null;
+        if (rotForced) forceRotation(-1);
         try {
             if (engine != null) engine.setActive(false);
         } catch (Throwable ignore) {

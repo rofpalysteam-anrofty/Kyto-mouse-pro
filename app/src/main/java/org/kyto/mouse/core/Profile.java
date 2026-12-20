@@ -22,7 +22,7 @@ public final class Profile {
         public double cursorSpeed = 1.5;
         public String cursorStyle = "arrow";            // arrow | dot | cross | ring
         public String cursorColor = "#FFFFFF";
-        public int cursorSize = 26;                     // dp
+        public int cursorSize = 22;                     // dp (with cursorAuto: 22 is the normal size, the screen decides the rest)
         public int cursorAlpha = 230;                   // 0..255
         public boolean hints = true;                    // draw the labels of the layout on the game
         public boolean grabMouse = true;                // take the mouse away from Android while mapping
@@ -32,6 +32,11 @@ public final class Profile {
         public int hintAlpha = 150;                     // 0..255
         public String typeKey = "";                     // starts "type with the keyboard" ("" = only from the menu)
         public boolean showTouches = false;             // Android's "show touches" while mapping
+        public boolean autoLobby = true;                // start in the lobby: a pointer, the mouse clicks. WASD (or the mode key) starts the match: the mouse turns the camera
+        public String modeKey = "F2";                   // switches between lobby and match ("" = only from the menu)
+        public boolean hintsInMatch = false;            // show the key labels during the match (default: they fade away, only the ball stays)
+        public boolean autoLandscape = true;            // lock the screen to landscape while mapping, give it back after
+        public boolean cursorAuto = true;               // the size of the pointer follows the size of the screen
     }
 
     public static final class Item {
@@ -211,6 +216,11 @@ public final class Profile {
         s.put("hintAlpha", settings.hintAlpha);
         s.put("typeKey", settings.typeKey);
         s.put("showTouches", settings.showTouches);
+        s.put("autoLobby", settings.autoLobby);
+        s.put("modeKey", settings.modeKey);
+        s.put("hintsInMatch", settings.hintsInMatch);
+        s.put("cursorAuto", settings.cursorAuto);
+        s.put("autoLandscape", settings.autoLandscape);
         m.put("settings", s);
         List<Object> a = new ArrayList<Object>();
         for (Item it : items) a.add(it.toMap());
@@ -244,6 +254,11 @@ public final class Profile {
         t.hintAlpha = (int) clamp(Json.num(s, "hintAlpha", d.hintAlpha), 20, 255);
         t.typeKey = Json.str(s, "typeKey", d.typeKey);
         t.showTouches = Json.bool(s, "showTouches", d.showTouches);
+        t.autoLobby = Json.bool(s, "autoLobby", d.autoLobby);
+        t.modeKey = Json.str(s, "modeKey", d.modeKey);
+        t.hintsInMatch = Json.bool(s, "hintsInMatch", d.hintsInMatch);
+        t.cursorAuto = Json.bool(s, "cursorAuto", d.cursorAuto);
+        t.autoLandscape = Json.bool(s, "autoLandscape", d.autoLandscape);
         for (Object o : Json.arr(m.get("items"))) p.items.add(Item.fromMap(Json.obj(o)));
         return p;
     }

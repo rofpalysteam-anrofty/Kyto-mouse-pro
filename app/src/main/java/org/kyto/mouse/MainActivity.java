@@ -22,6 +22,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.kyto.mouse.core.AndroidKeys;
 import org.kyto.mouse.core.KeyCodes;
 
 import java.util.List;
@@ -294,6 +295,19 @@ public class MainActivity extends Activity {
             ui.pick(title, names, -1, i -> cb.key(names[i]));
         })));
         d[0] = ui.dialog(title, b);
+        // Android hands us the keys of a plugged-in keyboard too: this works even when the server cannot read the keyboard itself
+        d[0].setOnKeyListener((dlg, keyCode, ev) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_BACK) return false;
+            if (ev.getAction() == android.view.KeyEvent.ACTION_DOWN && ev.getRepeatCount() == 0) {
+                String n = AndroidKeys.linuxName(keyCode);
+                if (n != null) {
+                    dlg.dismiss();
+                    cb.key(n);
+                    return true;
+                }
+            }
+            return false;
+        });
         d[0].setOnDismissListener(di -> {
             if (backend.learner == lr) {
                 backend.learner = null;
