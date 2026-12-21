@@ -317,6 +317,20 @@ public class EngineTest {
         check(!odd.get(1).wanted(), "devices: the phone's own keys (even with letters) are left alone");
         check(!odd.get(2).wanted(), "devices: a virtual device without letters is left alone");
 
+        // Android kernels list only "eventN" as handler (no "mouse2", no "kbd"): the mouse is known by its X / Y axes, the keyboard by its letters
+        List<DeviceList.Dev> an = DeviceList.parse("I: Bus=0003 Vendor=1 Product=2 Version=0111\nN: Name=\"Instant USB Optical Mouse\"\nP: Phys=usb-1/input0\nH: Handlers=event5 \nB: PROP=0\nB: EV=17\nB: KEY=1f0000 0 0 0 0\nB: REL=903\nB: MSC=10\n\n"
+                + "I: Bus=0003 Vendor=3 Product=4 Version=0110\nN: Name=\"SEMICO USB Keyboard\"\nH: Handlers=event6 \nB: EV=120013\nB: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe\nB: LED=7\n\n"
+                + "I: Bus=0003 Vendor=3 Product=4 Version=0110\nN: Name=\"SEMICO USB Keyboard System Control\"\nH: Handlers=event7 \nB: EV=13\nB: KEY=c000 100000 0 0 0\n\n"
+                + "I: Bus=0000 Vendor=0 Product=0 Version=0\nN: Name=\"sec_touchscreen\"\nH: Handlers=event2 \nB: EV=b\nB: KEY=400 0 0 0 0\nB: ABS=6618000 0\n");
+        eq(an.size(), 4, "devices (android style): four blocks");
+        check(an.get(0).wanted() && an.get(0).mouse && !an.get(0).letters, "devices (android style): the mouse is found by its X / Y axes");
+        check(an.get(1).wanted() && an.get(1).letters && !an.get(1).mouse, "devices (android style): the keyboard is found by its letters");
+        check(!an.get(2).letters && !an.get(2).mouse, "devices (android style): the keyboard's media keys are not a keyboard");
+        check(!an.get(3).wanted(), "devices (android style): the touch screen is left alone");
+        List<DeviceList.Dev> nm = DeviceList.parse("I: Bus=0003 Vendor=1 Product=2 Version=3\nN: Name=\"Gaming Mouse\"\nH: Handlers=event8\n\nI: Bus=0003 Vendor=1 Product=2 Version=3\nN: Name=\"Mechanical Keyboard\"\nH: Handlers=event9\n");
+        check(nm.get(0).wanted() && nm.get(0).mouse, "devices: no bitmaps at all - a device called Mouse is a mouse");
+        check(nm.get(1).wanted() && nm.get(1).letters, "devices: no bitmaps at all - a device called Keyboard is a keyboard");
+
         // ---------- evdev bytes (64-bit and 32-bit), split in pieces
         for (int bits = 0; bits < 2; bits++) {
             boolean is64 = bits == 0;

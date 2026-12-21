@@ -38,6 +38,7 @@ public final class KytoCore {
     private Touch touch;
     private Injector injector;
     private DeviceManager devices;
+    private PointerHider pointerHider;
     private volatile Profile profile = Profile.defaultProfile();
     private volatile boolean alive = true;
     private String injectError = "";
@@ -119,6 +120,34 @@ public final class KytoCore {
         }
     };
 
+    private final java.util.concurrent.ExecutorService arrowQ = java.util.concurrent.Executors.newSingleThreadExecutor(new java.util.concurrent.ThreadFactory() {
+        @Override
+        public Thread newThread(Runnable r) {
+            Thread t = new Thread(r, "kyto-arrow");
+            t.setDaemon(true);
+            return t;
+        }
+    });
+
+    /** Android's own mouse arrow is hidden while a mouse is grabbed (it would only stand still on the screen), and comes back when it is given back. */
+    private void arrowChanged() {
+        DeviceManager d = devices;
+        final boolean on = d != null && d.mouseGrabbed();
+        try {
+            arrowQ.execute(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (pointerHider == null) pointerHider = PointerHider.create();
+                        pointerHider.hide(on);
+                    } catch (Throwable ignore) {
+                    }
+                }
+            });
+        } catch (Throwable ignore) {
+        }
+    }
+
     private void sendDevices() {
         Events c = cb;
         DeviceManager d = devices;
@@ -150,6 +179,12 @@ public final class KytoCore {
             @Override
             public void run() {
                 sendDevices();
+            }
+        });
+        devices.setOnGrabChange(new Runnable() {
+            @Override
+            public void run() {
+                arrowChanged();
             }
         });
         devices.start();
@@ -310,6 +345,7 @@ public final class KytoCore {
         }
         b.append('\n');
         b.append("grab: ").append(Native.loaded ? "ok" : "not available (" + Native.error + ")").append('\n');
+        b.append("system arrow: ").append(pointerHider != null ? pointerHider.describe() : "not used yet").append('\n');
         b.append("devices:\n").append(devices != null ? devices.summary() : "  -\n");
         if (!lastLog.isEmpty()) b.append("last message: ").append(lastLog).append('\n');
         return b.toString();

@@ -248,14 +248,15 @@ final class PageGame extends Page {
             if (backend.mice > 0) {
                 stMouse.set(2, T.s("Mouse: connected") + (ai.mice.isEmpty() ? "" : " (" + AndroidInput.first(ai.mice) + ")"));
             } else if (!ai.mice.isEmpty()) {
-                stMouse.set(1, T.s("Mouse: Android sees it, but the server cannot read it yet") + " (" + AndroidInput.first(ai.mice) + "). " + T.s("Open Diagnostics in Tools."));
+                String why = backend.deviceNote();
+                stMouse.set(1, T.s("Mouse: Android sees it, but the server cannot read it yet") + " (" + AndroidInput.first(ai.mice) + ")." + (why.isEmpty() ? " " + T.s("Open Diagnostics in Tools.") : "\n" + why));
             } else {
                 stMouse.set(1, T.s("Mouse: not found. Plug it in with an OTG adapter."));
             }
             if (backend.keyboards > 0) {
                 stKeys.set(2, T.s("Keyboard: connected") + (ai.keyboards.isEmpty() ? "" : " (" + AndroidInput.first(ai.keyboards) + ")"));
             } else if (!ai.keyboards.isEmpty()) {
-                stKeys.set(1, T.s("Keyboard: Android sees it, but the server cannot read it yet") + " (" + AndroidInput.first(ai.keyboards) + "). " + T.s("Open Diagnostics in Tools."));
+                stKeys.set(1, T.s("Keyboard: Android sees it, but the server cannot read it yet") + " (" + AndroidInput.first(ai.keyboards) + ")." + (ai.mice.isEmpty() || backend.mice > 0 ? (backend.deviceNote().isEmpty() ? " " + T.s("Open Diagnostics in Tools.") : "\n" + backend.deviceNote()) : ""));
             } else {
                 stKeys.set(1, T.s("Keyboard: not found. Plug it in with an OTG adapter."));
             }

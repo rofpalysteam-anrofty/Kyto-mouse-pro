@@ -2,6 +2,22 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.5.0] - 2026-12-21 - Home and Match buttons, mouse and keyboard found on more phones
+
+Still **not tested on a real phone by the author** - please send a screenshot of the Game tab (it now says why a device cannot be read) or the text of *Diagnostics* if something does not work.
+
+### Fixed
+- **The mouse and keyboard were not read at all on many phones** (Android saw them, the helper said "cannot read": no pointer control, keys and clicks did nothing). Cause: the helper only accepted devices that the kernel marks as `mouse` or `kbd`, and Android kernels usually mark neither. A mouse is now recognised by its relative X / Y movement, a keyboard by its letter keys (and by its name when the kernel tells nothing). Media-key and system-control parts of a keyboard are left alone.
+- The Game tab now shows the helper's own reason below the "Android sees it" line (for example `cannot open /dev/input/event5: EACCES`), so a screenshot is enough to find the cause.
+- The side menu could show the wrong mode (it read the mode while the menu itself had paused the mapping).
+
+### Added
+- **Home and Match buttons** at the top of the round button's menu. **Home** = the normal pointer (menus and lobby, a left click taps). **Match** = the pointer is removed and moving the mouse moves the screen like a finger. The lit button shows the current mode.
+- Android's **own white arrow** is hidden while the mouse is taken over (best effort: it depends on the Android version; Diagnostics shows whether it worked).
+
+### Changed
+- The menu button that sends the Home key of Android is now called **Home screen**, so it cannot be mixed up with **Home** (the pointer mode).
+
 ## [0.4.0] - 2026-12-20 - Lobby and match, better device detection, key learning that works
 
 Still **not tested on a real phone by the author** - please send the text of *Diagnostics* if something does not work.

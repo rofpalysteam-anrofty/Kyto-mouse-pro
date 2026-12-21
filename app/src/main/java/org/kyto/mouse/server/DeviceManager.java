@@ -28,6 +28,7 @@ final class DeviceManager {
 
     private final Engine engine;
     private final Runnable onChange;
+    private Runnable onGrabChange;
     private final boolean is64 = android.os.Process.is64Bit();
     private final Map<String, Reader> readers = new HashMap<String, Reader>();
     private volatile boolean alive = true;
@@ -67,6 +68,25 @@ final class DeviceManager {
             if (onChange != null) onChange.run();
         } catch (Throwable ignore) {
         }
+    }
+
+    void setOnGrabChange(Runnable r) {
+        onGrabChange = r;
+    }
+
+    private void grabChanged() {
+        Runnable r = onGrabChange;
+        if (r == null) return;
+        try {
+            r.run();
+        } catch (Throwable ignore) {
+        }
+    }
+
+    /** Is a mouse taken away from Android right now? */
+    synchronized boolean mouseGrabbed() {
+        for (Reader r : readers.values()) if (r.open && r.grabbed && r.dev.mouse) return true;
+        return false;
     }
 
     /** The app (re)connected: it has not heard the numbers yet. */
@@ -214,6 +234,7 @@ final class DeviceManager {
             if (want == grabbed) return;
             if (Native.grab(fd, want) == 0) grabbed = want;
             else problem = "cannot " + (want ? "grab" : "release") + " the device";
+            grabChanged();
         }
 
         @Override
@@ -261,7 +282,9 @@ final class DeviceManager {
                     Native.close(fd);
                     fd = -1;
                 }
+                boolean was = grabbed;
                 grabbed = false;
+                if (was) grabChanged();
                 if (fis != null) {
                     try {
                         fis.close();

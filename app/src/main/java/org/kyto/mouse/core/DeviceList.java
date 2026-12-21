@@ -10,9 +10,10 @@ public final class DeviceList {
         public String name = "";
         public int bus;
         public String event;            // "event4"
-        public boolean mouse;           // has a mouse handler
+        public boolean mouse;           // moves like a mouse: a mouse handler, or relative X and Y axes (Android kernels often list neither handler)
         public boolean keys;            // has a keyboard handler
         public boolean letters;         // really a keyboard (has the A key)
+        boolean sawBits;                // the /proc text said which keys / axes the device has
 
         public String path() {
             return "/dev/input/" + event;
@@ -29,7 +30,7 @@ public final class DeviceList {
          */
         public boolean wanted() {
             if (event == null) return false;
-            if (bus == 3 || bus == 5) return mouse || keys;
+            if (bus == 3 || bus == 5) return mouse || keys || letters;
             if (bus == 0x19 || bus == 0x18 || bus == 0) return false;
             return mouse || letters;
         }
@@ -51,7 +52,7 @@ public final class DeviceList {
         for (String raw : text.split("\n")) {
             String line = raw.trim();
             if (line.isEmpty()) {
-                if (d != null) out.add(d);
+                if (d != null) out.add(finish(d));
                 d = null;
                 continue;
             }
@@ -74,16 +75,36 @@ public final class DeviceList {
                     else if (t.matches("mouse\\d+")) d.mouse = true;
                     else if (t.equals("kbd")) d.keys = true;
                 }
+            } else if (line.startsWith("B:") && line.contains("REL=")) {
+                // Android kernels usually list only "eventN" as handler, so a mouse is recognised by its relative X and Y axes instead
+                String[] words = line.substring(line.indexOf("REL=") + 4).trim().split("\\s+");
+                try {
+                    long low = Long.parseUnsignedLong(words[words.length - 1], 16);
+                    d.sawBits = true;
+                    if ((low & 3) == 3) d.mouse = true;
+                } catch (NumberFormatException ignore) {
+                }
             } else if (line.startsWith("B:") && line.contains("KEY=")) {
                 String[] words = line.substring(line.indexOf("KEY=") + 4).trim().split("\\s+");
                 try {
                     long low = Long.parseUnsignedLong(words[words.length - 1], 16);   // bits 0..31 (or 0..63) are always in the last word
+                    d.sawBits = true;
                     d.letters = ((low >> 30) & 1) != 0 && ((low >> 16) & 1) != 0;     // KEY_A and KEY_Q
                 } catch (NumberFormatException ignore) {
                 }
             }
         }
-        if (d != null) out.add(d);
+        if (d != null) out.add(finish(d));
         return out;
+    }
+
+    /** A kernel that does not say which keys and axes a device has: go by its name. */
+    private static Dev finish(Dev d) {
+        if (!d.sawBits && d.event != null) {
+            String n = d.name.toLowerCase(java.util.Locale.ROOT);
+            if (n.contains("mouse")) d.mouse = true;
+            else if (n.contains("keyboard") && !n.contains("consumer") && !n.contains("system control")) d.letters = true;
+        }
+        return d;
     }
 }

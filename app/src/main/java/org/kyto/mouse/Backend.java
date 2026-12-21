@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 
@@ -80,6 +81,9 @@ final class Backend {
     volatile int mice, keyboards;
     volatile CursorListener cursorListener;
     volatile Learner learner;
+    private volatile String deviceNote = "";
+    private long noteAt;
+    private boolean noteBusy;
 
     private Backend(Context c) {
         ctx = c;
@@ -695,6 +699,61 @@ final class Backend {
         if (l == null) return false;
         l.pressKey(androidKey);
         return true;
+    }
+
+    /**
+     * Why the server cannot use the mouse / keyboard that Android sees: the problem lines of its device list ("cannot open /dev/input/event5: EACCES" ...).
+     * It asks the server in the background (at most every 5 seconds) and tells the screen when the answer changed.
+     */
+    String deviceNote() {
+        long now = SystemClock.uptimeMillis();
+        boolean go;
+        synchronized (this) {
+            go = link != null && !noteBusy && now - noteAt > 5000;
+            if (go) {
+                noteBusy = true;
+                noteAt = now;
+            }
+        }
+        if (go) {
+            Thread t = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String n = "";
+                    try {
+                        n = noteFrom(status());
+                    } catch (Throwable ignore) {
+                    }
+                    boolean changed = !n.equals(deviceNote);
+                    deviceNote = n;
+                    synchronized (Backend.this) {
+                        noteBusy = false;
+                    }
+                    if (changed) postChanged();
+                }
+            }, "kyto-note");
+            t.setDaemon(true);
+            t.start();
+        }
+        return deviceNote;
+    }
+
+    /** The lines between "devices:" and the next unindented line, at most three, short. */
+    static String noteFrom(String st) {
+        if (st == null) return "";
+        int a = st.indexOf("devices:\n");
+        if (a < 0) return "";
+        StringBuilder b = new StringBuilder();
+        int n = 0;
+        for (String line : st.substring(a + 9).split("\n")) {
+            if (!line.startsWith("  ")) break;
+            String t = line.trim();
+            if (t.isEmpty() || t.startsWith("reading")) continue;
+            if (n++ >= 3) break;
+            if (b.length() > 0) b.append('\n');
+            b.append(t.length() > 140 ? t.substring(0, 140) : t);
+        }
+        return b.toString();
     }
 
     /** Blocks for a moment: call from a thread, not from the screen thread. */

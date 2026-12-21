@@ -232,10 +232,14 @@ final class FloatMenu {
         Toast.makeText(c.getApplicationContext(), t, Toast.LENGTH_SHORT).show();
     }
 
+    /** The mode before the menu paused the mapping (the menu itself must not be what decides which of Home / Match is lit). */
+    private int modeBefore = Engine.OFF;
+
     private void openMenu() {
         if (open) return;
         ui = new Ui(c);
         int[] sz = Backend.realSize(c);
+        modeBefore = backend.mode;
         if (backend.mode == Engine.GAME || backend.mode == Engine.CURSOR || backend.mode == Engine.LOBBY || backend.mode == Engine.TYPING) {
             backend.setPaused(true);
             pausedByMe = true;
@@ -323,6 +327,23 @@ final class FloatMenu {
         TextView st = ui.dim(T.s("Profile") + ": " + p.name);
         st.setPadding(0, 0, 0, ui.dp(6));
         box.addView(st);
+        // Home = the normal pointer (menus, lobby), Match = no pointer, the mouse turns the camera like a finger on the screen
+        final boolean home = modeBefore == Engine.LOBBY;
+        final boolean match = modeBefore == Engine.GAME || modeBefore == Engine.CURSOR;
+        LinearLayout hm = ui.buttons(
+                ui.button("Home", home, v -> {
+                    close();
+                    backend.setLobby(true);
+                }),
+                ui.button("Match", match, v -> {
+                    close();
+                    backend.setLobby(false);
+                }));
+        hm.setLayoutParams(ui.lp(-1, -2, 0, 0, 0, 4));
+        box.addView(hm);
+        TextView hint = ui.dim(home ? T.s("Home: the normal pointer. Left click taps.") : match ? T.s("Match: no pointer. Moving the mouse moves the screen like a finger.") : T.s("Choose Home for the pointer or Match for the camera."));
+        hint.setPadding(0, 0, 0, ui.dp(8));
+        box.addView(hint);
         box.addView(item(T.s("Profile") + "  \u25B8", () -> page("profile")));
         box.addView(item(T.s("Edit keymap"), () -> {
             close();
@@ -330,11 +351,6 @@ final class FloatMenu {
         }));
         box.addView(item(T.s("Keymap settings"), () -> page("keymap")));
         box.addView(item(T.s("Basic settings"), () -> page("basic")));
-        final boolean inLobby = backend.mode == Engine.LOBBY || backend.mode == Engine.CURSOR;
-        box.addView(item(inLobby ? T.s("Start match (mouse turns the camera)") : T.s("Back to lobby (pointer)"), () -> {
-            close();
-            backend.setLobby(!inLobby);
-        }));
         box.addView(item(T.s("Type with keyboard"), () -> {
             close();
             backend.setTyping(true);
@@ -343,7 +359,7 @@ final class FloatMenu {
         box.addView(item(T.s("Task manager"), () -> page("tasks")));
         LinearLayout sys = ui.buttons(
                 ui.button(T.s("Back"), false, v -> sysKey("back")),
-                ui.button(T.s("Home"), false, v -> sysKey("home")),
+                ui.button(T.s("Home screen"), false, v -> sysKey("home")),
                 ui.button(T.s("Recent apps"), false, v -> sysKey("recents")));
         box.addView(sys);
         Button stop = ui.button(T.s("Stop mapping"), true, v -> {

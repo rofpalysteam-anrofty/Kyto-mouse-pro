@@ -10,7 +10,7 @@
 
 Kyto Mouse Pro mengubah tombol dan mouse kabel menjadi sentuhan di layar: WASD menggerakkan stik virtual, mouse memutar kamera, tombol mouse menembak, tombol keyboard menekan tombol di layar. Kamu atur tata letaknya sekali di atas game, lalu disimpan sebagai profil.
 
-> **Status: versi 0.4.0.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
+> **Status: versi 0.5.0.** Mesin pemetaannya diuji otomatis dan APK dibangun di GitHub, tetapi **belum dicoba di HP sungguhan oleh pembuatnya**. Kalau ada yang tidak jalan, buka *Diagnosis* di aplikasi, salin teksnya, lalu buat issue.
 
 Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi pemeta mouse lain.
 
@@ -28,6 +28,7 @@ Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi 
 - **Kontrol recoil**: menarik kamera ke bawah (dan ke samping) saat menembak
 - **Makro** (`tap`, `swipe`, `down`, `up`, `wait`): mulai saat ditekan, ditahan, diulang, sakelar, dilepas atau keduanya; ada tombol berhenti
 - **Mengetik dengan keyboard**: tombol masuk ke game untuk chat; ESC untuk keluar
+- **Tombol Home / Match** di menu tombol bulat: **Home** = pointer biasa, **Match** = pointer dihilangkan dan mouse menggeser layar
 - **Lobi dan match**: mulai di **lobi** (pointer kecil, klik = ketuk); W A S D atau tombol lobi/match (F2) memulai **match**: pointer hilang, mouse memutar kamera seperti jari di layar, label tombol memudar dan hanya tombol bulat berlogo yang tetap terlihat
 - Pointer: tahan tombol untuk memunculkan pointer saat match; gaya panah / titik / silang / cincin / gambarmu sendiri, ukurannya mengikuti layar
 - **Landscape otomatis** seperti game booster saat pemetaan berjalan
