@@ -9,16 +9,21 @@ import org.kyto.mouse.core.EvdevParser;
 import org.kyto.mouse.core.InputRouter;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Finds the USB / Bluetooth keyboards and mice, reads their events (one thread each) and can "grab" them, so that Android does not see them
- * while the mapping is on. New devices are found by looking at /proc/bus/input/devices every second.
+ * while the mapping is on. New devices are found every second. The list comes from /proc/bus/input/devices when the helper may read it;
+ * on many phones it may not (EACCES), then from `getevent -p`, and when that does not work either, by asking each /dev/input/eventN
+ * directly (native `info`). The two last ways only run again when the folder /dev/input changes.
  *
  * A device is only counted once it was really opened. When it cannot be opened (no permission ...) the reason is kept for the diagnostics
  * and the device is tried again every few seconds, without telling the app again and again.
@@ -35,6 +40,11 @@ final class DeviceManager {
     private boolean grabOn, grabMouse = true, grabKeys = true;
     private String lastError = "";
     private String seen = "";
+    private String via = "";                       // how the device list was made, for the diagnostics
+    private String procProblem = "";
+    private String listKey = null;                 // what /dev/input looked like when the list below was made
+    private List<DeviceList.Dev> listed = new ArrayList<DeviceList.Dev>();
+    private long listTried;
     private int lastMice = -1, lastKeys = -1;
 
     DeviceManager(Engine engine, Runnable onChange) {
@@ -137,8 +147,84 @@ final class DeviceManager {
         }
     }
 
+    /** Runs `getevent -p` (at most a few seconds) and returns what it printed, or "" when it cannot be run. */
+    private static String getevent() {
+        Process p = null;
+        try {
+            p = new ProcessBuilder("/system/bin/getevent", "-p").redirectErrorStream(true).start();
+            final InputStream in = p.getInputStream();
+            final ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            Thread t = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        byte[] b = new byte[4096];
+                        int n;
+                        while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+                    } catch (Throwable ignore) {
+                    }
+                }
+            }, "kyto-getevent");
+            t.setDaemon(true);
+            t.start();
+            if (!p.waitFor(4, TimeUnit.SECONDS)) return "";
+            t.join(500);
+            return bo.toString("UTF-8");
+        } catch (Throwable e) {
+            return "";
+        } finally {
+            if (p != null) p.destroy();
+        }
+    }
+
+    /** The devices, however they can be found (see the class comment). Never throws. */
+    private List<DeviceList.Dev> discover() {
+        try {
+            List<DeviceList.Dev> devs = DeviceList.parse(readAll("/proc/bus/input/devices"));
+            via = "/proc/bus/input/devices";
+            procProblem = "";
+            return devs;
+        } catch (Throwable e) {
+            procProblem = String.valueOf(e);
+        }
+        long now = SystemClock.uptimeMillis();
+        String[] names = new File("/dev/input").list();
+        String key;
+        if (names == null) {
+            key = "?" + (now / 3000);                  // the folder cannot be listed: ask again every few seconds
+        } else {
+            Arrays.sort(names);
+            StringBuilder b = new StringBuilder();
+            for (String n : names) b.append(n).append(',');
+            key = b.toString();
+        }
+        if (key.equals(listKey)) return listed;
+        if (listKey == null && now - listTried < 3000 && listTried != 0) return listed;     // nothing found last time: not every second
+        listTried = now;
+        List<DeviceList.Dev> out = DeviceList.parseGetevent(getevent());
+        String how = "getevent";
+        if (out.isEmpty() && names != null && Native.loaded) {
+            how = "/dev/input";
+            for (String n : names) {
+                if (!n.matches("event\\d+")) continue;
+                DeviceList.Dev d = DeviceList.fromProbe(n, Native.info("/dev/input/" + n));
+                if (d != null) out.add(d);
+            }
+        }
+        if (out.isEmpty()) {
+            via = "nothing (/proc: " + procProblem + "; getevent and /dev/input gave no devices)";
+            listKey = null;
+        } else {
+            via = how;
+            listKey = key;
+        }
+        listed = out;
+        return out;
+    }
+
     private void scan() throws Exception {
-        List<DeviceList.Dev> devs = DeviceList.parse(readAll("/proc/bus/input/devices"));
+        List<DeviceList.Dev> devs = discover();
+        lastError = "";
         long now = SystemClock.uptimeMillis();
         StringBuilder ignored = new StringBuilder();
         List<String> present = new ArrayList<String>();
@@ -197,7 +283,7 @@ final class DeviceManager {
             else b.append("opening ...");
             b.append('\n');
         }
-        if (readers.isEmpty()) b.append("  (no USB / Bluetooth mouse or keyboard in /proc/bus/input/devices)\n");
+        if (readers.isEmpty()) b.append("  (no USB / Bluetooth mouse or keyboard found; device list: ").append(via.isEmpty() ? "not made yet" : via).append(")\n");
         b.append(seen);
         if (!lastError.isEmpty()) b.append("  device scan error: ").append(lastError).append('\n');
         return b.toString();

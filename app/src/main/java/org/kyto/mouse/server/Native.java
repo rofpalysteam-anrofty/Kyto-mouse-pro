@@ -1,7 +1,7 @@
 // Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
 package org.kyto.mouse.server;
 
-/** The four functions of native/kytograb.c. When the library cannot be loaded, `loaded` stays false and the app works without "grab". */
+/** The functions of native/kytograb.c. When the library cannot be loaded, `loaded` stays false and the app works without "grab". */
 final class Native {
     static boolean loaded;
     static String error = "not tried";
@@ -31,4 +31,7 @@ final class Native {
     static native int grab(int fd, boolean on);
 
     static native void close(int fd);
+
+    /** "bus|rel|key|name" of one /dev/input/eventN (hex numbers), or "!errno" when it cannot be opened. */
+    static native String info(String path);
 }

@@ -331,6 +331,34 @@ public class EngineTest {
         check(nm.get(0).wanted() && nm.get(0).mouse, "devices: no bitmaps at all - a device called Mouse is a mouse");
         check(nm.get(1).wanted() && nm.get(1).letters, "devices: no bitmaps at all - a device called Keyboard is a keyboard");
 
+        // the helper may not read /proc/bus/input/devices (EACCES): `getevent -p` tells the same
+        String ge = "add device 1: /dev/input/event7\n  bus:      0000\n  vendor    0000\n  product   0000\n  version   0000\n  name:     \"sec_touchscreen\"\n  location: \"\"\n  id:       \"\"\n  version:  1.0.1\n  events:\n    KEY (0001): 0145  014a\n    ABS (0003): 0000  : value 0, min 0, max 1079, fuzz 0, flat 0, resolution 0\n                0001  : value 0, min 0, max 2399, fuzz 0, flat 0, resolution 0\n  input props:\n    INPUT_PROP_DIRECT\n"
+                + "add device 2: /dev/input/event5\n  bus:      0003\n  vendor    093a\n  product   2510\n  version   0111\n  name:     \"Instant USB Optical Mouse\"\n  location: \"usb-xhci-hcd.0.auto-1/input0\"\n  events:\n    KEY (0001): 0110  0111  0112  0113  0114  0115  0116  0117\n                0118\n    REL (0002): 0000  0001  0008\n    MSC (0004): 0004\n  input props:\n    <none>\n"
+                + "add device 3: /dev/input/event6\n  bus:      0003\n  name:     \"SEMICO USB Keyboard\"\n  location: \"usb-xhci-hcd.0.auto-1/input1\"\n  events:\n    KEY (0001): 0001  0002  0003  0004  0005  0006  0007  0008  0009  000a  000b  000c  000d  000e  000f  0010\n                0011  0012  0013  0014  0015  0016  0017  0018  0019  001a  001b  001c  001d  001e  001f  0020\n    MSC (0004): 0004\n    LED (0011): 0000  0001  0002\n"
+                + "add device 4: /dev/input/event8\n  bus:      0003\n  name:     \"SEMICO USB Keyboard System Control\"\n  events:\n    KEY (0001): 0074  0082  0116\n";
+        List<DeviceList.Dev> gd = DeviceList.parseGetevent(ge);
+        eq(gd.size(), 4, "getevent: four devices");
+        check(!gd.get(0).wanted() && "event7".equals(gd.get(0).event), "getevent: the touch screen is left alone");
+        check(gd.get(1).wanted() && gd.get(1).mouse && !gd.get(1).letters && "event5".equals(gd.get(1).event), "getevent: the mouse is found by its X / Y axes");
+        eq(gd.get(1).name, "Instant USB Optical Mouse", "getevent: the name");
+        check(gd.get(2).wanted() && gd.get(2).letters && !gd.get(2).mouse, "getevent: the keyboard is found by its letters (list over two lines)");
+        check(!gd.get(3).letters && !gd.get(3).mouse, "getevent: the keyboard's system control is not a keyboard");
+        List<DeviceList.Dev> go = DeviceList.parseGetevent("add device 1: /dev/input/event3\n  name:     \"Some Mouse\"\n  location: \"usb-xhci/input0\"\n  events:\n    REL (0002): 0000  0001\nadd device 2: /dev/input/event4\n  name:     \"fts_ts\"\n  events:\n    KEY (0001): 0145\n");
+        check(go.get(0).wanted() && go.get(0).bus == 3, "getevent: no bus line - taken from the location (usb)");
+        check(!go.get(1).wanted(), "getevent: unknown connection, but no mouse and no letters - left alone");
+        eq(DeviceList.parseGetevent(null).size(), 0, "getevent: null is fine");
+        eq(DeviceList.parseGetevent("").size(), 0, "getevent: empty is fine");
+        eq(DeviceList.parseGetevent("could not get driver version for /dev/input/mice, Not a typewriter\n").size(), 0, "getevent: noise is fine");
+        // asking the device itself: "bus|rel|key|name"
+        DeviceList.Dev pm = DeviceList.fromProbe("event5", "3|103|1f0000|Instant USB Optical Mouse");
+        check(pm != null && pm.wanted() && pm.mouse && !pm.letters, "probe: a mouse");
+        DeviceList.Dev pk = DeviceList.fromProbe("event6", "3|0|7fffffffffffffff|SEMICO USB Keyboard");
+        check(pk != null && pk.wanted() && pk.letters && !pk.mouse, "probe: a keyboard");
+        DeviceList.Dev pt = DeviceList.fromProbe("event7", "0|0|20000000000|sec_touchscreen");
+        check(pt != null && !pt.wanted(), "probe: the touch screen is left alone");
+        check(DeviceList.fromProbe("event1", "!13") == null, "probe: an error answer is not a device");
+        check(DeviceList.fromProbe("mice", "3|3|0|x") == null, "probe: only eventN");
+
         // ---------- evdev bytes (64-bit and 32-bit), split in pieces
         for (int bits = 0; bits < 2; bits++) {
             boolean is64 = bits == 0;

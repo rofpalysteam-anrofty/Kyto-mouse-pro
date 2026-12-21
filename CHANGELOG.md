@@ -2,6 +2,16 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.5.1] - 2026-12-21 - Mouse and keyboard found even when the helper may not read the device list
+
+### Fixed
+- **"Android sees the mouse, but the helper cannot read it ... /proc/bus/input/devices: open failed: EACCES"**: on many phones the helper (which runs through Shizuku with the rights of the `shell` user) is not allowed to read `/proc/bus/input/devices`, so it never found any device. The helper now takes the list from `getevent -p` when that file is closed, and when that does not work either it asks each `/dev/input/eventN` directly (new native function `info`). The two later ways only run again when the folder `/dev/input` changes (a device is plugged in or out), so they cost nothing while you play.
+- The Game tab no longer shows a "device scan error" when a list was made another way; the line `device list: ...` says which way was used. If a device is found but cannot be opened, the reason (for example `EACCES`) is still shown next to it.
+- The app now opens **in landscape** at once (it used to open in portrait first).
+
+### Tests
+- New checks with real-looking `getevent -p` output (touch screen, mouse, keyboard, system-control part, list over several lines, no `bus:` line) and with the native probe's answers.
+
 ## [0.5.0] - 2026-12-21 - Home and Match buttons, mouse and keyboard found on more phones
 
 Still **not tested on a real phone by the author** - please send a screenshot of the Game tab (it now says why a device cannot be read) or the text of *Diagnostics* if something does not work.
