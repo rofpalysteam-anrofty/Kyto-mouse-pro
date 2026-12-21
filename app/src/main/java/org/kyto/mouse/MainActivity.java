@@ -353,6 +353,15 @@ public class MainActivity extends Activity {
         title.setTypeface(s.head);
         title.setLetterSpacing(0.08f);
         hdr.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView gs = ui.text("GAMESPACE", 12, 0xFFE6CC00);
+        gs.setTypeface(s.head);
+        gs.setLetterSpacing(0.1f);
+        gs.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
+        gs.setBackground(s.plain(s.panel, 0xFFE6CC00));
+        gs.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, GamespaceActivity.class)));
+        LinearLayout.LayoutParams gsp = new LinearLayout.LayoutParams(-2, -2);
+        gsp.setMargins(0, 0, ui.dp(8), 0);
+        hdr.addView(gs, gsp);
         chip = ui.text("", 12, s.text);
         chip.setTypeface(s.head);
         chip.setLetterSpacing(0.1f);

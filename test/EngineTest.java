@@ -317,6 +317,16 @@ public class EngineTest {
         check(!odd.get(1).wanted(), "devices: the phone's own keys (even with letters) are left alone");
         check(!odd.get(2).wanted(), "devices: a virtual device without letters is left alone");
 
+        // the Gamespace commands: only the known forms become a shell line
+        check(GameCmd.argv("kyto:kill-all", 1)[2].equals("am kill-all"), "gamecmd: kill-all");
+        check(GameCmd.argv("kyto:dnd:on", 1)[2].contains("set_dnd priority"), "gamecmd: do not disturb on");
+        check(GameCmd.argv("kyto:bright:200", 1)[2].endsWith("screen_brightness 200"), "gamecmd: brightness");
+        check(GameCmd.argv("kyto:bright:256", 1) == null && GameCmd.argv("kyto:bright:1;reboot", 1) == null, "gamecmd: strange brightness refused");
+        check(GameCmd.argv("kyto:gamemode:performance:com.x.game", 1)[2].equals("cmd game mode performance com.x.game"), "gamecmd: game mode");
+        check(GameCmd.argv("kyto:gamemode:performance:com.x;reboot", 1) == null, "gamecmd: strange package refused");
+        check(GameCmd.argv("kyto:snap", 42)[2].contains("snap_42.png") && GameCmd.argv("kyto:rec:stop", 1)[2].equals("killall -2 screenrecord"), "gamecmd: snap, rec");
+        check(GameCmd.argv("reboot", 1) == null && GameCmd.argv("kyto:rm -rf /", 1) == null && GameCmd.argv("kyto:dnd:maybe", 1) == null, "gamecmd: anything else refused");
+
         // Android kernels list only "eventN" as handler (no "mouse2", no "kbd"): the mouse is known by its X / Y axes, the keyboard by its letters
         List<DeviceList.Dev> an = DeviceList.parse("I: Bus=0003 Vendor=1 Product=2 Version=0111\nN: Name=\"Instant USB Optical Mouse\"\nP: Phys=usb-1/input0\nH: Handlers=event5 \nB: PROP=0\nB: EV=17\nB: KEY=1f0000 0 0 0 0\nB: REL=903\nB: MSC=10\n\n"
                 + "I: Bus=0003 Vendor=3 Product=4 Version=0110\nN: Name=\"SEMICO USB Keyboard\"\nH: Handlers=event6 \nB: EV=120013\nB: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe\nB: LED=7\n\n"

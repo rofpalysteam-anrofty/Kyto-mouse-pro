@@ -2,6 +2,21 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.6.0] - 2026-12-22 - Gamespace, the start screen and six languages
+
+Not tested on a real phone by the author. Everything below was written and checked by the automatic build, not by playing a game. Please say what works and what does not.
+
+### Added
+- **A start screen with two choices**: **Mobile PC** (the mouse and keyboard screen, as before) and **GameSpace**. A box lets the app open the last choice without asking; the home button in Gamespace comes back here. The app opens in **landscape** at once.
+- **Gamespace** (black-hole look with the Rofpalys vortex): a lobby with your games on the left (icon, how often and when you played them), an animated black hole in the middle, a big **Start game** button on the right, tabs **Lobby / Toolbox / Music**, and a **+** button to add games (with search). Long-press a game to choose its profile or remove it. Starting a game starts the mouse mapping (switch) and the side panels (switch), then the game.
+- **Toolbox**: do not disturb, block pop-ups, performance mode, screenshot, screen recording, clean RAM, lock rotation, crosshair, keep screen on, mouse mapping, side panels, floating music; brightness and volume sliders; temperature, network speed, free RAM and battery; a RAM ring you can tap to clean. Screenshot, recording, brightness, performance mode and cleaning go through the helper (Shizuku) because Android does not let normal apps do them; they depend on the phone.
+- **Side panels over the game**: swipe in from the left or right edge (or hold the edge) to open a panel. Right: the numbers, the tool grid, brightness and volume, Gamespace and Back. Left: **Home / Match** pointer mode, pause, edit layout, profile, crosshair style / colour / size, edge-bar switches.
+- **Floating music**: a round bubble that opens into a card with the song, picture, progress, equalizer, previous / play / next and volume. Drag it anywhere. It needs "notification access" once to see the song; without it the buttons still work.
+- **Six languages**: English (default), Bahasa Indonesia, Chinese, Japanese, Korean and German. Pick one with the globe button on the start screen or in Gamespace.
+
+### Changed
+- The app's launcher icon opens the start screen. A second icon, *Kyto Gamespace*, opens Gamespace directly.
+
 ## [0.5.1] - 2026-12-21 - Mouse and keyboard found even when the helper may not read the device list
 
 ### Fixed

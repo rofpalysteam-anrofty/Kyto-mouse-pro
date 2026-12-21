@@ -1,18 +1,29 @@
 // Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
 package org.kyto.mouse;
 
+import android.content.Context;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
-/** Text in the language of the phone: English is the text in the code, Bahasa Indonesia is looked up here. */
+/**
+ * Text in the language the person chose (English until another is picked): English is the text in the code, Bahasa Indonesia is looked up
+ * below, Chinese / Japanese / Korean / German come from assets/lang/xx.tsv (one line per text: English, a tab, the translation; \n = new line).
+ * A text that has no translation shows in English.
+ */
 final class T {
-    private static final boolean ID;
+    /** Code and the name of the language written in that language. */
+    static final String[][] LANGS = {
+            {"en", "English"}, {"id", "Bahasa Indonesia"}, {"zh", "\u4E2D\u6587"}, {"ja", "\u65E5\u672C\u8A9E"}, {"ko", "\uD55C\uAD6D\uC5B4"}, {"de", "Deutsch"}};
+
+    private static volatile String lang = "en";
+    private static volatile Map<String, String> other = new HashMap<String, String>();
     private static final Map<String, String> IDN = new HashMap<String, String>();
 
     static {
-        String l = Locale.getDefault().getLanguage();
-        ID = l.equals("in") || l.equals("id");
         IDN.put("Setup", "Persiapan");
         IDN.put("Shizuku is not installed", "Shizuku belum terpasang");
         IDN.put("Shizuku is installed but not running", "Shizuku terpasang tapi belum berjalan");
@@ -318,18 +329,153 @@ final class T {
         IDN.put("Home: the normal pointer. Left click taps.", "Home: pointer biasa. Klik kiri = ketuk.");
         IDN.put("Match: no pointer. Moving the mouse moves the screen like a finger.", "Match: tanpa pointer. Menggeser mouse menggeser layar seperti jari.");
         IDN.put("Choose Home for the pointer or Match for the camera.", "Pilih Home untuk pointer atau Match untuk kamera.");
+        IDN.put("A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.", "Pemutar kecil yang mengambang di atas gamemu: lagu, gambar, progres, dan tombol. Seret ke mana saja, ketuk untuk membuka.");
+        IDN.put("Add games", "Tambah game");
+        IDN.put("Add games to Gamespace", "Tambahkan game ke Gamespace");
+        IDN.put("Add your first game", "Tambahkan game pertamamu");
+        IDN.put("Allow song info", "Izinkan info lagu");
+        IDN.put("Booster", "Booster");
+        IDN.put("Choose how to activate first (Mobile PC).", "Pilih dulu cara mengaktifkan (Mobile PC).");
+        IDN.put("Choose how to use it", "Pilih cara memakainya");
+        IDN.put("Choose the profile for this game", "Pilih profil untuk game ini");
+        IDN.put("Circle", "Lingkaran");
+        IDN.put("Cleaning ...", "Membersihkan ...");
+        IDN.put("Cross", "Silang");
+        IDN.put("Crosshair", "Crosshair");
+        IDN.put("Done", "Selesai");
+        IDN.put("Dot", "Titik");
+        IDN.put("Edge bars", "Bilah tepi");
+        IDN.put("Floating music", "Musik mengambang");
+        IDN.put("Gamespace", "Gamespace");
+        IDN.put("Gap", "Celah");
+        IDN.put("Hide crosshair", "Sembunyikan crosshair");
+        IDN.put("Hide player", "Sembunyikan pemutar");
+        IDN.put("Language", "Bahasa");
+        IDN.put("Left bar", "Bilah kiri");
+        IDN.put("Lobby", "Lobi");
+        IDN.put("Match", "Match");
+        IDN.put("Mobile PC", "Mobile PC");
+        IDN.put("Mouse Pro", "Mouse Pro");
+        IDN.put("Mouse mapping", "Pemetaan mouse");
+        IDN.put("Mouse mapping is off", "Pemetaan mouse mati");
+        IDN.put("Mouse mapping is ready", "Pemetaan mouse siap");
+        IDN.put("Mouse mode", "Mode mouse");
+        IDN.put("Never played", "Belum pernah dimainkan");
+        IDN.put("No game yet", "Belum ada game");
+        IDN.put("No music playing", "Tidak ada musik diputar");
+        IDN.put("Open the last choice next time without asking", "Buka pilihan terakhir lain kali tanpa bertanya");
+        IDN.put("Performance mode off", "Mode performa mati");
+        IDN.put("Performance mode on (depends on the phone)", "Mode performa nyala (tergantung ponsel)");
+        IDN.put("RAM cleaned", "RAM dibersihkan");
+        IDN.put("Recording (3 minutes at most). Open this tool again to stop.", "Merekam (maksimal 3 menit). Buka alat ini lagi untuk berhenti.");
+        IDN.put("Recording saved in Movies/KytoGamespace", "Rekaman disimpan di Movies/KytoGamespace");
+        IDN.put("Remove from Gamespace", "Hapus dari Gamespace");
+        IDN.put("Right bar", "Bilah kanan");
+        IDN.put("Screenshot saved in Pictures/KytoGamespace", "Tangkapan layar disimpan di Pictures/KytoGamespace");
+        IDN.put("Search", "Cari");
+        IDN.put("Selected game", "Game terpilih");
+        IDN.put("Show crosshair", "Tampilkan crosshair");
+        IDN.put("Show player", "Tampilkan pemutar");
+        IDN.put("Side panels", "Panel samping");
+        IDN.put("Start game", "Mulai game");
+        IDN.put("Start it in Mobile PC (Game tab).", "Mulai di Mobile PC (tab Game).");
+        IDN.put("Start the server, or allow Do not disturb access for this app.", "Jalankan server, atau izinkan akses Jangan ganggu untuk aplikasi ini.");
+        IDN.put("Stop panels", "Hentikan panel");
+        IDN.put("Stop recording", "Hentikan rekaman");
+        IDN.put("Swipe in from the edge of the screen to open the panels", "Geser dari tepi layar ke dalam untuk membuka panel");
+        IDN.put("Tap + to add your games.", "Ketuk + untuk menambah gamemu.");
+        IDN.put("Tap here to allow notification access (to see the song)", "Ketuk di sini untuk mengizinkan akses notifikasi (untuk melihat lagu)");
+        IDN.put("Tap the picture to open the music app", "Ketuk gambar untuk membuka aplikasi musik");
+        IDN.put("Tap the ring to clean the RAM", "Ketuk cincin untuk membersihkan RAM");
+        IDN.put("That did not work", "Itu tidak berhasil");
+        IDN.put("The crosshair shows when you open a game from Gamespace (or switch on Side panels).", "Crosshair muncul saat kamu membuka game dari Gamespace (atau menyalakan Panel samping).");
+        IDN.put("The game lobby with tools, side panels over the game and a floating music player.", "Lobi game dengan alat, panel samping di atas game, dan pemutar musik mengambang.");
+        IDN.put("The list is empty.", "Daftarnya kosong.");
+        IDN.put("The mouse mapping is not running. Start it with the Mouse mapping switch.", "Pemetaan mouse belum berjalan. Mulai dengan sakelar Pemetaan mouse.");
+        IDN.put("The player is hidden", "Pemutar disembunyikan");
+        IDN.put("The player is showing", "Pemutar ditampilkan");
+        IDN.put("The screen stays on while a game is open from Gamespace (or Side panels is on).", "Layar tetap menyala selama game dibuka dari Gamespace (atau Panel samping menyala).");
+        IDN.put("Toolbox", "Kotak alat");
+        IDN.put("Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.", "Pakai mouse dan keyboard di gamemu seperti di komputer: tombol dan klik menjadi sentuhan.");
+        IDN.put("song info is not allowed yet", "info lagu belum diizinkan");
+        IDN.put("starts", "kali main");
+        IDN.put("Do not disturb", "Jangan ganggu");
+        IDN.put("Block pop-ups", "Blokir pop-up");
+        IDN.put("Performance", "Performa");
+        IDN.put("Screenshot", "Tangkapan layar");
+        IDN.put("Record", "Rekam");
+        IDN.put("Clean RAM", "Bersihkan RAM");
+        IDN.put("Lock rotation", "Kunci rotasi");
+        IDN.put("Keep screen on", "Layar tetap nyala");
     }
 
     private T() {
     }
 
+    /** The code of the language in use ("en", "id", "zh", "ja", "ko", "de"). */
+    static String lang() {
+        return lang;
+    }
+
+    /** Loads the saved language. Called once when the app starts (KytoApp). */
+    static void init(Context c) {
+        String l = "en";
+        try {
+            l = c.getApplicationContext().getSharedPreferences("kyto", Context.MODE_PRIVATE).getString("lang", "en");
+        } catch (Throwable ignore) {
+        }
+        use(c, l);
+    }
+
+    /** Switches the language and remembers it. Screens that are open have to be rebuilt (recreate) to show it. */
+    static void set(Context c, String l) {
+        try {
+            c.getApplicationContext().getSharedPreferences("kyto", Context.MODE_PRIVATE).edit().putString("lang", l).apply();
+        } catch (Throwable ignore) {
+        }
+        use(c, l);
+    }
+
+    static String langName(String code) {
+        for (String[] l : LANGS) if (l[0].equals(code)) return l[1];
+        return "English";
+    }
+
+    private static void use(Context c, String l) {
+        boolean known = false;
+        for (String[] x : LANGS) if (x[0].equals(l)) known = true;
+        if (!known) l = "en";
+        Map<String, String> m = new HashMap<String, String>();
+        if (!l.equals("en") && !l.equals("id")) {
+            try {
+                InputStream in = c.getApplicationContext().getAssets().open("lang/" + l + ".tsv");
+                BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+                try {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        int tab = line.indexOf('\t');
+                        if (tab <= 0 || line.startsWith("#")) continue;
+                        m.put(line.substring(0, tab).replace("\\n", "\n"), line.substring(tab + 1).replace("\\n", "\n"));
+                    }
+                } finally {
+                    r.close();
+                }
+            } catch (Throwable ignore) {
+                // no file: everything stays English
+            }
+        }
+        other = m;
+        lang = l;
+    }
+
     static String help() {
-        return ID ? "Cara pakai\n1. Di Pengaturan pilih metode aktivasi dan selesaikan langkahnya (titik jadi hijau).\n2. Colok mouse dan keyboard dengan adaptor OTG.\n3. Di tab Game tambahkan gamemu lalu tekan Main (atau tekan Mulai dan buka gamenya sendiri).\n4. Ketuk tombol bulat K di atas game, pilih Ubah keymap, lalu + Tambah komponen untuk menaruh tombol sesuai posisi di gamemu.\n5. Tekan tombol jeda (` bawaannya) untuk mengembalikan mouse dan keyboard ke Android, tekan lagi untuk lanjut. Tahan tombol pointer (Alt kiri) untuk memunculkan pointer dan mengklik layar.\n\nPerlu diketahui\n- Kalau mouse masih menggerakkan pointer Android saat memetakan, berarti pengambilalihan mouse tidak berhasil di ponselmu (lihat Diagnosis, baris grab).\n- Tombol musik bekerja dengan pemutar yang punya notifikasi media (Rofpalys termasuk).\n- Sebagian game online mem-banned akun yang memakai alat mouse dan keyboard. Pakai hanya di game yang membolehkan. Risikonya kamu tanggung sendiri.\n- Kalau ada yang tidak berfungsi, buka Diagnosis (tab Game), salin teksnya dan kirim ke pembuat." : "How to use\n1. In Settings choose an activation method and finish its steps (the dot turns green).\n2. Plug in your mouse and keyboard with an OTG adapter.\n3. In the Game tab add your game and press Play (or press Start and open the game yourself).\n4. Tap the round K button over the game, choose Edit keymap, then + Add component to put the buttons where they are in your game.\n5. Press the pause key (` by default) to give the mouse and keyboard back to Android, press it again to continue. Hold the pointer key (Left Alt) to get a pointer and click on the screen.\n\nGood to know\n- If the mouse also moves a pointer in Android while mapping, taking the mouse away from Android did not work on your phone (see Diagnostics, line grab).\n- The music buttons work with a player that shows a media notification (Rofpalys included).\n- Some online games ban accounts that use mouse and keyboard tools. Use this only where it is allowed. The risk is yours.\n- If something does nothing, open Diagnostics (Game tab), copy the text and send it to the developer.";
+        return lang.equals("id") ? "Cara pakai\n1. Di Pengaturan pilih metode aktivasi dan selesaikan langkahnya (titik jadi hijau).\n2. Colok mouse dan keyboard dengan adaptor OTG.\n3. Di tab Game tambahkan gamemu lalu tekan Main (atau tekan Mulai dan buka gamenya sendiri).\n4. Ketuk tombol bulat K di atas game, pilih Ubah keymap, lalu + Tambah komponen untuk menaruh tombol sesuai posisi di gamemu.\n5. Tekan tombol jeda (` bawaannya) untuk mengembalikan mouse dan keyboard ke Android, tekan lagi untuk lanjut. Tahan tombol pointer (Alt kiri) untuk memunculkan pointer dan mengklik layar.\n\nPerlu diketahui\n- Kalau mouse masih menggerakkan pointer Android saat memetakan, berarti pengambilalihan mouse tidak berhasil di ponselmu (lihat Diagnosis, baris grab).\n- Tombol musik bekerja dengan pemutar yang punya notifikasi media (Rofpalys termasuk).\n- Sebagian game online mem-banned akun yang memakai alat mouse dan keyboard. Pakai hanya di game yang membolehkan. Risikonya kamu tanggung sendiri.\n- Kalau ada yang tidak berfungsi, buka Diagnosis (tab Game), salin teksnya dan kirim ke pembuat." : "How to use\n1. In Settings choose an activation method and finish its steps (the dot turns green).\n2. Plug in your mouse and keyboard with an OTG adapter.\n3. In the Game tab add your game and press Play (or press Start and open the game yourself).\n4. Tap the round K button over the game, choose Edit keymap, then + Add component to put the buttons where they are in your game.\n5. Press the pause key (` by default) to give the mouse and keyboard back to Android, press it again to continue. Hold the pointer key (Left Alt) to get a pointer and click on the screen.\n\nGood to know\n- If the mouse also moves a pointer in Android while mapping, taking the mouse away from Android did not work on your phone (see Diagnostics, line grab).\n- The music buttons work with a player that shows a media notification (Rofpalys included).\n- Some online games ban accounts that use mouse and keyboard tools. Use this only where it is allowed. The risk is yours.\n- If something does nothing, open Diagnostics (Game tab), copy the text and send it to the developer.";
     }
 
     static String s(String en) {
-        if (!ID) return en;
-        String t = IDN.get(en);
+        String l = lang;
+        if (l.equals("en")) return en;
+        String t = l.equals("id") ? IDN.get(en) : other.get(en);
         return t != null ? t : en;
     }
 }

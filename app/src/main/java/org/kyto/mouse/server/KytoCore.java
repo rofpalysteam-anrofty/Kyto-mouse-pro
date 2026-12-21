@@ -6,6 +6,7 @@ import android.os.SystemClock;
 
 import org.kyto.mouse.core.Clock;
 import org.kyto.mouse.core.Engine;
+import org.kyto.mouse.core.GameCmd;
 import org.kyto.mouse.core.Profile;
 import org.kyto.mouse.core.Touch;
 
@@ -302,6 +303,12 @@ public final class KytoCore {
 
     /** Task manager: stops an app. The name is checked first because it ends up in a shell command. */
     public void forceStop(String pkg) {
+        if (pkg != null && pkg.startsWith("kyto:")) {       // a Gamespace command (screenshot, record, do not disturb ...), see GameCmd
+            String[] argv = GameCmd.argv(pkg, System.currentTimeMillis());
+            if (argv == null) log("refused a strange command");
+            else shell(pkg, argv);
+            return;
+        }
         if (pkg == null || pkg.length() > 200 || !PKG.matcher(pkg).matches()) {
             log("force-stop: refused a strange package name");
             return;

@@ -123,6 +123,45 @@ final class Store {
 
     // ---- music app and the floating ball
 
+    // ---- Gamespace: small settings and how often each game was played
+
+    synchronized boolean flag(String k, boolean def) {
+        return sp.getBoolean("f_" + k, def);
+    }
+
+    synchronized void setFlag(String k, boolean v) {
+        sp.edit().putBoolean("f_" + k, v).apply();
+    }
+
+    synchronized int num(String k, int def) {
+        return sp.getInt("n_" + k, def);
+    }
+
+    synchronized void setNum(String k, int v) {
+        sp.edit().putInt("n_" + k, v).apply();
+    }
+
+    synchronized String str(String k, String def) {
+        return sp.getString("s_" + k, def);
+    }
+
+    synchronized void setStr(String k, String v) {
+        sp.edit().putString("s_" + k, v).apply();
+    }
+
+    /** Counts one start of the game from Gamespace and remembers when. */
+    synchronized void noteLaunch(String pkg) {
+        sp.edit().putInt("pl_" + pkg, sp.getInt("pl_" + pkg, 0) + 1).putLong("pt_" + pkg, System.currentTimeMillis()).apply();
+    }
+
+    synchronized int launches(String pkg) {
+        return sp.getInt("pl_" + pkg, 0);
+    }
+
+    synchronized long lastPlayed(String pkg) {
+        return sp.getLong("pt_" + pkg, 0L);
+    }
+
     synchronized String musicPkg() {
         return sp.getString("music_pkg", "");
     }

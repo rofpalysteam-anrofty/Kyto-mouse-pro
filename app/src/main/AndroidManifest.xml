@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <!-- Gamespace: the network delay number (a short connection to a public server) and the do-not-disturb switch -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
@@ -20,11 +23,20 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:name=".KytoApp"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape" />
+
+        <!-- The first screen: Mobile PC (the mouse and keyboard screen) or Gamespace. It opens in landscape at once. -->
+        <activity
+            android:name=".StartActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="true"
             android:launchMode="singleTask"
@@ -35,6 +47,25 @@
             </intent-filter>
         </activity>
 
+        <!-- Gamespace: the games on one black-hole screen. A second icon in the launcher opens it directly. -->
+        <activity
+            android:name=".GamespaceActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity-alias
+            android:name=".GamespaceLauncher"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/gamespace_name"
+            android:targetActivity=".GamespaceActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".OverlayService"
             android:exported="false"
@@ -42,6 +73,37 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="mouse_keyboard_mapping_overlay" />
+        </service>
+
+        <!-- Gamespace: the edge bars and panels over the game -->
+        <service
+            android:name=".GamespaceService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="gamespace_side_panels_over_games" />
+        </service>
+
+        <!-- The floating music player -->
+        <service
+            android:name=".MusicWidget"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating_music_player" />
+        </service>
+
+        <!-- Lets the floating player see which song plays (the person allows it in the system settings) -->
+        <service
+            android:name=".MusicListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
         </service>
 
         <provider
