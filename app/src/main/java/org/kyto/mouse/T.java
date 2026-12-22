@@ -441,6 +441,10 @@ final class T {
         IDN.put("Auto-boost off", "Auto-boost mati");
         IDN.put("Ping meter on (a short connection to a public server every few seconds)", "Meter ping aktif (koneksi singkat ke server publik tiap beberapa detik)");
         IDN.put("Ping meter off", "Meter ping mati");
+        IDN.put("Rofpalys (built in)", "Rofpalys (bawaan)");
+        IDN.put("Use Rofpalys (built in)", "Pakai Rofpalys (bawaan)");
+        IDN.put("Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.", "Rofpalys sudah ada di dalam app ini: buka, masukkan alamat server Rofpalys-mu sekali, lalu putar. Notifikasinya menjawab tombol-tombol ini, juga saat layar mati.");
+        IDN.put("Your own music server as an app: type its address once, then play your songs, also in the background.", "Server musikmu sendiri sebagai app: masukkan alamatnya sekali, lalu putar lagumu, juga di latar belakang.");
     }
 
     private T() {

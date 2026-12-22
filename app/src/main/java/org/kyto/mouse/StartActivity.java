@@ -19,8 +19,9 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * The first screen: two ways to use the app. "Mobile PC" is the mouse and keyboard screen (keymap, pointer, profiles), "Gamespace" is the
- * game lobby with tools, side panels and floating music. Opens in landscape. The person can let the app skip this screen next time.
+ * The first screen: three ways to use the app. "Mobile PC" is the mouse and keyboard screen (keymap, pointer, profiles), "Gamespace" is the
+ * game lobby with tools, side panels and floating music, "Rofpalys" is the music player of your own Rofpalys server, built in. Opens in
+ * landscape. The person can let the app skip this screen next time (Rofpalys is never the "last choice": it is its own app).
  */
 public class StartActivity extends Activity {
     private Store store;
@@ -108,14 +109,17 @@ public class StartActivity extends Activity {
         right.setOrientation(LinearLayout.VERTICAL);
         right.setGravity(Gravity.CENTER_VERTICAL);
         right.setPadding(dp(26), 0, 0, 0);
-        View pc = card(Hole.Icon.MOUSE, 0xFF3C8DFF, T.s("Mobile PC"), T.s("Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches."), false);
-        View gs = card(Hole.Icon.PAD, Hole.AMBER, "GameSpace", T.s("The game lobby with tools, side panels over the game and a floating music player."), true);
-        LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(-1, dp(104));
-        p1.bottomMargin = dp(12);
-        right.addView(pc, p1);
-        right.addView(gs, new LinearLayout.LayoutParams(-1, dp(104)));
-        for (int i = 0; i < 2; i++) {
-            View v = i == 0 ? pc : gs;
+        View pc = card(Hole.Icon.MOUSE, 0xFF3C8DFF, T.s("Mobile PC"), T.s("Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches."), 0);
+        View gs = card(Hole.Icon.PAD, Hole.AMBER, "GameSpace", T.s("The game lobby with tools, side panels over the game and a floating music player."), 1);
+        View rp = card(Hole.Icon.MUSIC, 0xFF2AD18C, "Rofpalys", T.s("Your own music server as an app: type its address once, then play your songs, also in the background."), 2);
+        View[] cards = {pc, gs, rp};
+        for (int i = 0; i < cards.length; i++) {
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, dp(80));
+            if (i < cards.length - 1) cp.bottomMargin = dp(8);
+            right.addView(cards[i], cp);
+        }
+        for (int i = 0; i < cards.length; i++) {
+            View v = cards[i];
             v.setAlpha(0f);
             v.setTranslationX(dp(60));
             v.animate().alpha(1f).translationX(0).setStartDelay(250L + i * 140L).setDuration(380).start();
@@ -125,7 +129,7 @@ public class StartActivity extends Activity {
         final boolean[] skip = {store.flag("start_skip", false)};
         LinearLayout sk = new LinearLayout(this);
         sk.setGravity(Gravity.CENTER_VERTICAL);
-        sk.setPadding(0, dp(12), 0, 0);
+        sk.setPadding(0, dp(10), 0, 0);
         final View box = new View(this);
         sk.addView(box, new LinearLayout.LayoutParams(dp(20), dp(20)));
         TextView st = label(T.s("Open the last choice next time without asking"), 12.5f, Hole.DIM, false);
@@ -210,10 +214,10 @@ public class StartActivity extends Activity {
     }
 
     /** One big choice: icon in a ring, the title, a line of text and an arrow. */
-    private View card(int iconKind, int accent, String title, String text, final boolean gamespace) {
+    private View card(int iconKind, int accent, String title, String text, final int which) {
         LinearLayout c = new LinearLayout(this);
         c.setGravity(Gravity.CENTER_VERTICAL);
-        c.setPadding(dp(18), dp(10), dp(18), dp(10));
+        c.setPadding(dp(16), dp(6), dp(14), dp(6));
         c.setBackground(new Hole.Shape(Hole.Shape.CARD, 0xFF171022, 0xFF241238, accent, Math.max(1, dp(1.8f)), dp(22)));
 
         FrameLayout ring = new FrameLayout(this);
@@ -224,15 +228,16 @@ public class StartActivity extends Activity {
         ring.setBackground(rg);
         ImageView ic = new ImageView(this);
         ic.setImageDrawable(new Hole.Icon(iconKind, accent));
-        ring.addView(ic, new FrameLayout.LayoutParams(dp(34), dp(34), Gravity.CENTER));
-        c.addView(ring, new LinearLayout.LayoutParams(dp(64), dp(64)));
+        ring.addView(ic, new FrameLayout.LayoutParams(dp(28), dp(28), Gravity.CENTER));
+        c.addView(ring, new LinearLayout.LayoutParams(dp(52), dp(52)));
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(16), 0, dp(8), 0);
-        col.addView(label(title.toUpperCase(Locale.ROOT), 21, Hole.TEXT, true));
-        TextView t = label(text, 12.5f, Hole.DIM, false);
-        t.setMaxLines(3);
+        col.setPadding(dp(14), 0, dp(8), 0);
+        col.addView(label(title.toUpperCase(Locale.ROOT), 18, Hole.TEXT, true));
+        TextView t = label(text, 11.5f, Hole.DIM, false);
+        t.setMaxLines(2);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(t);
         c.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
 
@@ -248,7 +253,8 @@ public class StartActivity extends Activity {
                     @Override
                     public void run() {
                         v.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
-                        go(gamespace, false);
+                        if (which == 2) startActivity(new Intent(StartActivity.this, RofpalysActivity.class));
+                        else go(which == 1, false);
                     }
                 }).start();
             }

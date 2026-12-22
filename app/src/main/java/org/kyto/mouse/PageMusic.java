@@ -1,8 +1,6 @@
 // Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
 package org.kyto.mouse;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -57,32 +55,24 @@ final class PageMusic extends Page {
     private View playerPanel() {
         LinearLayout p = ui.panel(T.s("Music app"));
         String pkg = Music.player(a);
-        if (pkg.isEmpty()) {
-            p.addView(ui.dim(T.s("Rofpalys is not installed and no other music app is chosen.")));
-        } else {
-            TextView t = ui.text(GameLibrary.label(a, pkg), 17, s.text);
-            t.setTypeface(s.head);
-            t.setPadding(0, 0, 0, ui.dp(4));
-            p.addView(t);
-        }
+        TextView t = ui.text(pkg.isEmpty() ? T.s("Rofpalys (built in)") : GameLibrary.label(a, pkg), 17, s.text);
+        t.setTypeface(s.head);
+        t.setPadding(0, 0, 0, ui.dp(4));
+        p.addView(t);
         Button open = ui.button(T.s("Open music app"), true, v -> {
-            if (!Music.openPlayer(a)) a.toast(T.s("No music app chosen. Choose one in the app: Music tab."));
+            if (!Music.openPlayer(a)) a.toast(T.s("That did not work"));
         });
-        open.setEnabled(!pkg.isEmpty());
         p.addView(open, new LinearLayout.LayoutParams(-1, -2));
         p.addView(ui.buttons(
                 ui.button(T.s("Choose music app"), false, v -> a.pickApp(T.s("Choose music app"), null, picked -> {
                     store.setMusicPkg(picked);
                     a.rebuild();
                 })),
-                ui.button(T.s("Get Rofpalys"), false, v -> {
-                    try {
-                        a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Music.ROFPALYS_RELEASES)));
-                    } catch (Throwable t) {
-                        a.toast(String.valueOf(t.getMessage()));
-                    }
+                ui.button(T.s("Use Rofpalys (built in)"), false, v -> {
+                    store.setMusicPkg("");
+                    a.rebuild();
                 })));
-        p.addView(ui.dim(T.s("Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.")));
+        p.addView(ui.dim(T.s("Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.")));
         return p;
     }
 

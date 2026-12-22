@@ -774,7 +774,7 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         buttons.addView(hex(T.s("Open music app"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!Music.openPlayer(GamespaceActivity.this)) toast(T.s("Rofpalys is not installed and no other music app is chosen."));
+                if (!Music.openPlayer(GamespaceActivity.this)) toast(T.s("That did not work"));
             }
         }), second);
         if (!MusicWidget.listenerAllowed(this)) {

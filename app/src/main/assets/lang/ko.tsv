@@ -278,6 +278,8 @@ Reverse	반전
 Right	오른쪽
 Right bar	오른쪽 바
 Right mouse button	마우스 오른쪽 버튼
+Rofpalys (built in)	Rofpalys (내장)
+Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.	Rofpalys가 이 앱에 내장되어 있습니다. 열어서 Rofpalys 서버 주소를 한 번 입력하면 재생할 수 있습니다. 알림이 이 버튼들에 응답하며 화면이 꺼져도 작동합니다.
 Rofpalys is not installed and no other music app is chosen.	Rofpalys가 설치되어 있지 않고 다른 음악 앱도 선택되지 않았습니다.
 Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys는 같은 개발자의 음악 플레이어입니다. 알림(5.19 이상)이 이 버튼에 반응하며, 화면이 꺼져 있어도 작동합니다.
 Root activation	루트 활성화
@@ -389,6 +391,7 @@ Type with keyboard	키보드로 입력
 Type with keyboard key	키보드 입력 키
 Typing: keys go to the game. ESC to leave.	입력 중: 키가 게임으로 전달됩니다. ESC로 나가기.
 Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	입력 중: 키보드로 게임(채팅)에 글자를 입력합니다. ESC로 나갑니다. 사이드 메뉴에서도 시작할 수 있습니다.
+Use Rofpalys (built in)	Rofpalys(내장) 사용
 Use Shizuku	Shizuku 사용
 Use a keyboard key	키보드 키 사용
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	컴퓨터처럼 게임에서 마우스와 키보드를 사용하세요. 키와 클릭이 터치로 바뀝니다.
@@ -399,6 +402,7 @@ Wi-Fi is not available	Wi-Fi를 사용할 수 없습니다
 Wireless activation	무선 활성화
 Works with the music player that shows a media notification, Rofpalys included.	미디어 알림을 표시하는 음악 플레이어에서 작동합니다(Rofpalys 포함).
 Yellow	노란색
+Your own music server as an app: type its address once, then play your songs, also in the background.	나만의 음악 서버를 앱처럼: 주소를 한 번 입력하면 백그라운드에서도 노래를 재생합니다.
 arrow	화살표
 both	둘 다
 cross	십자

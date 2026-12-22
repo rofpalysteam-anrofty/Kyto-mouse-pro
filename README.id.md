@@ -63,6 +63,8 @@ APK ditandatangani dengan kunci sementara sampai pemilik repo memasang kunci tet
 
 ## Musik
 
+**Rofpalys sudah ada di dalam app.** Pilih **Rofpalys** di layar awal (atau tekan-tahan ikon app > Rofpalys). Di layar pertamanya masukkan alamat server Rofpalys-mu (HP yang menjalankan `rofpalys web --tunnel`), masuk seperti di app Rofpalys, lalu putar. Notifikasinya sama seperti app Rofpalys (sampul, progres, sebelumnya / putar / berikutnya, juga di layar kunci) dan musik tetap jalan saat kamu keluar. Ia berjalan di proses dan kartu "aplikasi terbaru" sendiri, jadi tidak mengganggu mouse mapping; menggeser kartu itu (atau Kyto) menghentikan musik. Tombol "Buka di app" di halaman web Rofpalys (`rofpalys://connect?...`) juga membukanya. Karena yang tampil adalah Rofpalys dari server **milikmu**, lagu, akun, dan chat tetap di servermu; app ini hanya menyimpan alamat server dan bahasa.
+
 Tab **Musik** (dan menu **K**) mengirim tombol media seperti yang dikirim headset, jadi lagu yang sedang diputar menjawab: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (notifikasi medianya, versi 5.19 ke atas) atau pemutar lain. Tombol seperti F7 - F12 bisa diikat ke putar / jeda, lagu berikutnya / sebelumnya dan volume saat main. Aplikasi tidak bisa menampilkan judul lagu.
 
 ## Harap dibaca
@@ -73,4 +75,4 @@ Tab **Musik** (dan menu **K**) mengirim tombol media seperti yang dikirim headse
 
 ## Lisensi
 
-[BSL-1.0](LICENSE) (Boost Software License).
+[BSL-1.0](LICENSE) (Boost Software License). Bagian Rofpalys (`RofpalysActivity`, `RofpalysPlayback`, `assets/rofpalys`) berasal dari [Rofpalys App](https://github.com/rofpalysteam-anrofty/Rofpalys-App) milik pembuat yang sama dan ditandai GPL-3.0-or-later di file-nya; APK hasil build yang memuatnya karena itu dibagikan di bawah ketentuan GPL-3.0-or-later secara keseluruhan.

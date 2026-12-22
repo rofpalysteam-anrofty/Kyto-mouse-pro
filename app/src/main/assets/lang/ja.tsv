@@ -278,6 +278,8 @@ Reverse	反転
 Right	右
 Right bar	右バー
 Right mouse button	マウスの右ボタン
+Rofpalys (built in)	Rofpalys（内蔵）
+Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.	Rofpalys はこのアプリに内蔵されています。開いて、Rofpalys サーバーのアドレスを一度入力すれば再生できます。通知がこれらのボタンに応え、画面オフでも使えます。
 Rofpalys is not installed and no other music app is chosen.	Rofpalys がインストールされておらず、他の音楽アプリも選ばれていません。
 Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys は同じ開発者の音楽プレイヤーです。その通知（5.19 以降）がこれらのボタンに応答し、画面オフでも動作します。
 Root activation	root での有効化
@@ -389,6 +391,7 @@ Type with keyboard	キーボードで入力
 Type with keyboard key	キーボード入力キー
 Typing: keys go to the game. ESC to leave.	入力中：キーはゲームに送られます。ESC で終了。
 Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	入力中：キーボードの文字がゲーム（チャット）に入力されます。ESC で終了。サイドメニューからも開始できます。
+Use Rofpalys (built in)	Rofpalys（内蔵）を使う
 Use Shizuku	Shizuku を使う
 Use a keyboard key	キーボードのキーを使う
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	パソコンのように、ゲームでマウスとキーボードを使います。キーとクリックがタッチに変わります。
@@ -399,6 +402,7 @@ Wi-Fi is not available	Wi-Fiを利用できません
 Wireless activation	ワイヤレスでの有効化
 Works with the music player that shows a media notification, Rofpalys included.	メディア通知を表示する音楽プレイヤーで動作します（Rofpalys を含む）。
 Yellow	黄
+Your own music server as an app: type its address once, then play your songs, also in the background.	自分の音楽サーバーをアプリとして使えます。アドレスを一度入力すれば、バックグラウンドでも再生できます。
 arrow	矢印
 both	両方
 cross	十字

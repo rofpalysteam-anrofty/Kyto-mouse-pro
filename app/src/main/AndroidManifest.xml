@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Rofpalys inside the app: the music plays in the background with a notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
     <!-- Gamespace: the network delay number (a short connection to a public server) and the do-not-disturb switch -->
@@ -28,7 +30,8 @@
         android:label="@string/app_name"
         android:name=".KytoApp"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
@@ -59,6 +62,36 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="true"
             android:screenOrientation="sensorLandscape" />
+
+        <!--
+          Rofpalys, built in: the page of YOUR Rofpalys server in a WebView, with its own screen to type the server address (assets/rofpalys).
+          It has its own task (its own card in the recent apps) and its own process, so the music cannot disturb the mouse mapping.
+          usesCleartextTraffic (above) is for a server that is reached by an http:// address on your own Wi-Fi.
+        -->
+        <activity
+            android:name=".RofpalysActivity"
+            android:label="@string/rofpalys_name"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|layoutDirection|locale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:process=":rofpalys"
+            android:taskAffinity="org.kyto.mouse.rofpalys"
+            android:windowSoftInputMode="adjustResize">
+            <!-- rofpalys://connect?u=https%3A%2F%2Fexample.trycloudflare.com  (the "Open in the app" button of the Rofpalys web page) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:host="connect" android:scheme="rofpalys" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".RofpalysPlayback"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            android:process=":rofpalys"
+            android:stopWithTask="false" />
 
         <service
             android:name=".OverlayService"

@@ -4,4 +4,10 @@
     <string name="gamespace_short">Gamespace</string>
     <string name="mobilepc_name">Kyto Mobile PC</string>
     <string name="mobilepc_short">Mobile PC</string>
+    <string name="rofpalys_name">Rofpalys</string>
+    <string name="rofpalys_channel">Rofpalys now playing</string>
+    <string name="rofpalys_prev">Previous</string>
+    <string name="rofpalys_play">Play</string>
+    <string name="rofpalys_pause">Pause</string>
+    <string name="rofpalys_next">Next</string>
 </resources>

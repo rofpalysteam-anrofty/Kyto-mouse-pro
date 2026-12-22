@@ -2,6 +2,21 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.8.0] - 2026-12-23 - Rofpalys inside the app
+
+Not tested on a real phone by the author (see 0.6.0). The automatic build only proves that it compiles and that the helper-command tests pass.
+
+### Added
+- **Rofpalys is now part of this APK** (code of the Rofpalys App for Android, 5.19.0, merged in). A third choice, **Rofpalys**, on the start screen (and an app shortcut: press and hold the icon). Its first screen is the same as in the Rofpalys app: type the address of **your** Rofpalys server once, then sign in and play. The server keeps the songs, accounts and chat; the app keeps only the address and the language (the language of Kyto is taken over when the Rofpalys screen has none yet).
+- The **"now playing" notification** of Rofpalys (logo, cover, title, artist, progress, previous / play / next, also on the lock screen and for headsets), **background playback** (foreground service, wake lock, Wi-Fi lock) and pause when the headphones come out - all as in the Rofpalys app.
+- It runs in its **own process and its own task** (its own card in the recent apps). So the music and the page cannot disturb the mouse mapping or Gamespace, and back / swiping away only affects the music. The "Open in the app" button of the Rofpalys web page (`rofpalys://connect?u=...`) opens this screen too.
+- "Open music app" (Gamespace > Music, the K menu, the floating player, Mobile PC > Music) now opens the **built-in Rofpalys** unless you chose another player; Mobile PC > Music has a *Use Rofpalys (built in)* button. The floating music player and the Music keys work with its notification as before.
+- New permission `FOREGROUND_SERVICE_MEDIA_PLAYBACK`. The app now allows `http://` server addresses (for a server on your own Wi-Fi); the usual `https://` tunnel address needs no such thing.
+- All new texts in six languages.
+
+### License note
+The merged Rofpalys files are marked GPL-3.0-or-later (same author as Rofpalys); the rest of the repository stays BSL-1.0. A built APK that includes both is distributed under the terms of GPL-3.0-or-later as a whole (see README).
+
 ## [0.7.0] - 2026-12-22 - One icon, new logo, five backgrounds, exact crosshair, eight game tools
 
 Not tested on a real phone by the author (see 0.6.0). The automatic build only proves that it compiles and that the helper-command tests pass.

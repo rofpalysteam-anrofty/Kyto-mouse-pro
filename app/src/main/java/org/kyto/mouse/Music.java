@@ -15,7 +15,6 @@ import org.kyto.mouse.core.AndroidKeys;
  */
 final class Music {
     static final String ROFPALYS_PKG = "org.rofpalys.app";
-    static final String ROFPALYS_RELEASES = "https://github.com/rofpalysteam-anrofty/Rofpalys-App/releases";
 
     private Music() {
     }
@@ -74,19 +73,31 @@ final class Music {
         return backend.pressKey(key);
     }
 
-    /** The package of the player the "Open music app" button starts: the one chosen, else Rofpalys when it is installed. */
+    /**
+     * The package of the player the "Open music app" button starts: the one chosen. Empty means the Rofpalys that is built into this app (it
+     * is also what the chosen "org.rofpalys.app" means: the built-in one replaces the separate Rofpalys app).
+     */
     static String player(Context c) {
         String p = Store.get(c).musicPkg();
-        if (!p.isEmpty() && GameLibrary.installed(c, p)) return p;
-        if (GameLibrary.installed(c, ROFPALYS_PKG)) return ROFPALYS_PKG;
+        if (!p.isEmpty() && !p.equals(ROFPALYS_PKG) && GameLibrary.installed(c, p)) return p;
         return "";
+    }
+
+    /** The Rofpalys of this app: the screen of the Rofpalys server (its own task and process). */
+    static boolean openRofpalys(Context c) {
+        try {
+            c.startActivity(new Intent(c, RofpalysActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     static boolean openPlayer(Context c) {
         String p = player(c);
-        if (p.isEmpty()) return false;
+        if (p.isEmpty()) return openRofpalys(c);
         Intent i = GameLibrary.launchIntent(c, p);
-        if (i == null) return false;
+        if (i == null) return openRofpalys(c);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             c.startActivity(i);

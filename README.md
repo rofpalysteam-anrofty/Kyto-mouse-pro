@@ -70,7 +70,9 @@ The APK is signed with a throw-away key until the owner of the repository adds a
 
 ## Music
 
-The **Music** tab (and the **K** menu) send the media keys that headphones send, so the song that is playing answers: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (its media notification, version 5.19 and newer) or any other player. Keys such as F7 - F12 can be bound to play / pause, next, previous and volume while you play. The app cannot show the song title.
+**Rofpalys is built in.** Pick **Rofpalys** on the start screen (or press and hold the app icon > Rofpalys). On its first screen type the address of your own Rofpalys server (the phone that runs `rofpalys web --tunnel`), sign in as in the Rofpalys app, and play. It has the same notification as the Rofpalys app (cover, progress, previous / play / next, also on the lock screen) and keeps playing when you leave it. It runs in its own process and its own card in the recent apps, so the music does not touch the mouse mapping; swiping that card away (or Kyto) ends the music. The Rofpalys web page's "Open in the app" button (`rofpalys://connect?...`) opens it too. Because it shows the Rofpalys of **your** server, the songs, accounts and chat stay on your server; this app keeps only the server address and the language.
+
+The **Music** tab (and the **K** menu) send the media keys that headphones send, so the song that is playing answers: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (the built-in one, or the separate app with its media notification, version 5.19 and newer) or any other player. Keys such as F7 - F12 can be bound to play / pause, next, previous and volume while you play. The app cannot show the song title.
 
 ## Please read
 
@@ -90,4 +92,4 @@ How it works: `app/src/main/java/org/kyto/mouse/core` (engine, no Android), `...
 
 ## License
 
-[BSL-1.0](LICENSE) (Boost Software License).
+[BSL-1.0](LICENSE) (Boost Software License). The Rofpalys part (`RofpalysActivity`, `RofpalysPlayback`, `assets/rofpalys`) comes from the [Rofpalys App](https://github.com/rofpalysteam-anrofty/Rofpalys-App) of the same author and is marked GPL-3.0-or-later in its files (text in [`LICENSES/GPL-3.0-or-later.txt`](LICENSES/GPL-3.0-or-later.txt)); a built APK that includes it is therefore distributed under the terms of the GPL-3.0-or-later as a whole.

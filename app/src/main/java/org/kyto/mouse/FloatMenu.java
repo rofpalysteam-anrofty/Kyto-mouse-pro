@@ -471,7 +471,7 @@ final class FloatMenu {
                 ui.button(T.s("Mute"), false, v -> Music.press(c, backend, "mute")),
                 ui.button(T.s("Volume +"), false, v -> Music.press(c, backend, "vol_up"))));
         Button open = item(T.s("Open music app"), () -> {
-            if (!Music.openPlayer(c)) toast(T.s("No music app chosen. Choose one in the app: Music tab."));
+            if (!Music.openPlayer(c)) toast(T.s("That did not work"));
         });
         open.setLayoutParams(ui.lp(-1, -2, 0, 10, 0, 0));
         box.addView(open);

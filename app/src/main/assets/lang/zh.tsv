@@ -278,6 +278,8 @@ Reverse	反向
 Right	右
 Right bar	右侧滑条
 Right mouse button	鼠标右键
+Rofpalys (built in)	Rofpalys（内置）
+Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.	Rofpalys 已内置在本应用中：打开它，输入一次你的 Rofpalys 服务器地址即可播放。它的通知可响应这些按钮，熄屏时也可以。
 Rofpalys is not installed and no other music app is chosen.	未安装 Rofpalys，也没有选择其他音乐应用。
 Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys 是同一位开发者做的音乐播放器。它的通知（5.19 及以上版本）会响应这些按键，息屏时也可以。
 Root activation	Root 激活
@@ -389,6 +391,7 @@ Type with keyboard	用键盘打字
 Type with keyboard key	键盘打字键
 Typing: keys go to the game. ESC to leave.	打字模式：按键会发送到游戏。按 ESC 退出。
 Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	打字模式：键盘会向游戏中输入文字（聊天）。按 ESC 退出。也可以从侧边菜单启动。
+Use Rofpalys (built in)	使用 Rofpalys（内置）
 Use Shizuku	使用 Shizuku
 Use a keyboard key	使用键盘按键
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	像在电脑上一样用鼠标和键盘玩游戏：按键和点击会变成触控。
@@ -399,6 +402,7 @@ Wi-Fi is not available	Wi-Fi 不可用
 Wireless activation	无线激活
 Works with the music player that shows a media notification, Rofpalys included.	适用于会显示媒体通知的音乐播放器，包括 Rofpalys。
 Yellow	黄色
+Your own music server as an app: type its address once, then play your songs, also in the background.	把你自己的音乐服务器当作应用：输入一次地址，即可播放歌曲，后台也能播放。
 arrow	箭头
 both	两者
 cross	十字

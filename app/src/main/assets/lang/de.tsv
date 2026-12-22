@@ -278,6 +278,8 @@ Reverse	Umkehren
 Right	Rechts
 Right bar	Rechte Leiste
 Right mouse button	Rechte Maustaste
+Rofpalys (built in)	Rofpalys (integriert)
+Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.	Rofpalys ist in diese App eingebaut: öffnen, die Adresse deines Rofpalys-Servers einmal eingeben und abspielen. Die Benachrichtigung beantwortet diese Tasten, auch bei ausgeschaltetem Bildschirm.
 Rofpalys is not installed and no other music app is chosen.	Rofpalys ist nicht installiert und keine andere Musik-App gewählt.
 Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys ist der Musikplayer desselben Entwicklers. Seine Benachrichtigung (ab 5.19) reagiert auf diese Tasten, auch bei ausgeschaltetem Bildschirm.
 Root activation	Root-Aktivierung
@@ -389,6 +391,7 @@ Type with keyboard	Mit Tastatur tippen
 Type with keyboard key	Taste zum Tippen mit der Tastatur
 Typing: keys go to the game. ESC to leave.	Tippen: Tasten gehen ans Spiel. Mit ESC beenden.
 Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	Tippen: Die Tastatur schreibt ins Spiel (Chat). Mit ESC beenden. Du kannst es auch im Seitenmenü starten.
+Use Rofpalys (built in)	Rofpalys (integriert) nutzen
 Use Shizuku	Shizuku verwenden
 Use a keyboard key	Eine Tastaturtaste verwenden
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	Nutze Maus und Tastatur in deinen Spielen wie am Computer: Tasten und Klicks werden zu Touch-Eingaben.
@@ -399,6 +402,7 @@ Wi-Fi is not available	WLAN ist nicht verfügbar
 Wireless activation	Drahtlose Aktivierung
 Works with the music player that shows a media notification, Rofpalys included.	Funktioniert mit Musikplayern, die eine Medienbenachrichtigung zeigen, auch Rofpalys.
 Yellow	Gelb
+Your own music server as an app: type its address once, then play your songs, also in the background.	Dein eigener Musikserver als App: Adresse einmal eingeben, dann Songs abspielen, auch im Hintergrund.
 arrow	Pfeil
 both	beides
 cross	Kreuz
