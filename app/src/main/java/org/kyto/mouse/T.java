@@ -407,6 +407,40 @@ final class T {
         IDN.put("Clean RAM", "Bersihkan RAM");
         IDN.put("Lock rotation", "Kunci rotasi");
         IDN.put("Keep screen on", "Layar tetap nyala");
+        IDN.put("Background", "Latar");
+        IDN.put("Black hole", "Lubang hitam");
+        IDN.put("Crimson", "Merah tua");
+        IDN.put("Cyber blue", "Biru siber");
+        IDN.put("Aurora", "Aurora");
+        IDN.put("Nebula", "Nebula");
+        IDN.put("Crosshair position", "Posisi crosshair");
+        IDN.put("Drag or use the arrows", "Seret atau pakai panah");
+        IDN.put("Reset", "Atur ulang");
+        IDN.put("Middle: screen", "Tengah: layar penuh");
+        IDN.put("Middle: safe area", "Tengah: area aman");
+        IDN.put("This game", "Game ini");
+        IDN.put("All games", "Semua game");
+        IDN.put("Time for a break", "Waktunya istirahat");
+        IDN.put("min", "mnt");
+        IDN.put("Game HUD", "HUD game");
+        IDN.put("Break reminder", "Pengingat istirahat");
+        IDN.put("Eye care", "Mode mata");
+        IDN.put("Show touches", "Tampilkan sentuhan");
+        IDN.put("Mute media", "Bisukan media");
+        IDN.put("Low-latency Wi-Fi", "Wi-Fi latensi rendah");
+        IDN.put("Auto-boost", "Auto-boost");
+        IDN.put("Ping meter", "Meter ping");
+        IDN.put("This shows when you open a game from Gamespace (or switch on Side panels).", "Ini tampil saat kamu membuka game dari Gamespace (atau menyalakan Panel samping).");
+        IDN.put("Break reminder off", "Pengingat istirahat mati");
+        IDN.put("Break reminder every", "Pengingat istirahat tiap");
+        IDN.put("Eye care off", "Mode mata mati");
+        IDN.put("Low-latency Wi-Fi off", "Wi-Fi latensi rendah mati");
+        IDN.put("Low-latency Wi-Fi on (depends on the phone and the Wi-Fi, works while the screen is on)", "Wi-Fi latensi rendah aktif (tergantung ponsel dan Wi-Fi-nya, bekerja saat layar menyala)");
+        IDN.put("Wi-Fi is not available", "Wi-Fi tidak tersedia");
+        IDN.put("Auto-boost on: when a game opens from Gamespace, RAM is cleaned and performance mode and do not disturb start (needs the server)", "Auto-boost aktif: saat game dibuka dari Gamespace, RAM dibersihkan serta mode performa dan jangan ganggu dinyalakan (butuh server)");
+        IDN.put("Auto-boost off", "Auto-boost mati");
+        IDN.put("Ping meter on (a short connection to a public server every few seconds)", "Meter ping aktif (koneksi singkat ke server publik tiap beberapa detik)");
+        IDN.put("Ping meter off", "Meter ping mati");
     }
 
     private T() {

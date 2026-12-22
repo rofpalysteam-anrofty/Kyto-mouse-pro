@@ -2,6 +2,30 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.7.0] - 2026-12-22 - One icon, new logo, five backgrounds, exact crosshair, eight game tools
+
+Not tested on a real phone by the author (see 0.6.0). The automatic build only proves that it compiles and that the helper-command tests pass.
+
+### Changed
+- **One launcher icon only.** The second icon "Kyto Gamespace" is gone. Press and hold the app icon to jump straight to **Gamespace** or **Mobile PC** (app shortcuts); the start screen still offers both. If the old second icon stays on your home screen, uninstall the old version first or remove it by hand.
+- **New logo**: the Rofpalys vortex in game colours (gold, orange and violet on a dark violet field, with a gold-to-violet ring). It is also the themed (monochrome) icon, the notification icon and the round ball over games.
+- The **crosshair** is no longer placed by "centre of its window" but by exact pixels from the corner of the real screen (also under a notch, in landscape and portrait), so it sits in the middle of the screen and does not drift. Overlays made by the app are drawn at 75 % opacity so that Android 12 and newer let your taps through to the game.
+
+### Added
+- **Five Gamespace backgrounds** (Black hole, Crimson, Cyber blue, Aurora, Nebula): the palette button at the top of Gamespace and of the start screen opens a picker with previews.
+- **Crosshair position**: left panel > Crosshair > *Crosshair position*. Drag on the screen or use the arrows (1, 5 or 20 px), choose whether "middle" means the full screen or the safe area (some games draw around the notch), *Reset*, then save **for this game** or **for all games**.
+- **Eight new game tools** in the Toolbox and in the right panel:
+  1. **Game HUD** - a small bar on top of the game with time, battery, temperature, free RAM, network speed (and ping).
+  2. **Break reminder** - tap to cycle off / 30 / 45 / 60 / 90 minutes; a note and a short vibration come every interval after the game opened.
+  3. **Eye care** - a warm tint over the screen in three strengths.
+  4. **Show touches** - Android's own "show taps" dots (needs the helper).
+  5. **Mute media** - mutes or unmutes the music stream.
+  6. **Low-latency Wi-Fi** - holds a Wi-Fi lock (low-latency mode on Android 10+). What it does depends on the phone and the router, and it only works while the screen is on.
+  7. **Auto-boost** - when a game is started from Gamespace the helper first cleans RAM and switches on performance mode and do not disturb (needs the helper).
+  8. **Ping meter** - every few seconds the app opens and closes a short connection to a public server (Cloudflare, `1.1.1.1:443`) and shows the time in the numbers strip and in the HUD. Nothing is sent. It is off by default and off again after the app is closed.
+- New permissions: `VIBRATE` (break reminder) and `WAKE_LOCK` (Wi-Fi lock). Both are normal permissions with no dialog.
+- All new texts in six languages.
+
 ## [0.6.1] - 2026-12-22 - Every text in all six languages
 
 ### Added

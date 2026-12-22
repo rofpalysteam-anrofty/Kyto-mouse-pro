@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Kyto Mouse Pro</string>
     <string name="gamespace_name">Kyto Gamespace</string>
+    <string name="gamespace_short">Gamespace</string>
+    <string name="mobilepc_name">Kyto Mobile PC</string>
+    <string name="mobilepc_short">Mobile PC</string>
 </resources>

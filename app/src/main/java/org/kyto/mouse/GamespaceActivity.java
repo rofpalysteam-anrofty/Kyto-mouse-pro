@@ -53,6 +53,7 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
     private final Handler h = new Handler(Looper.getMainLooper());
 
     private FrameLayout body;
+    private FrameLayout rootView;
     private TextView clock, topTemp, topBattery;
     private final TextView[] tabText = new TextView[3];
     private final View[] tabLine = new View[3];
@@ -200,7 +201,8 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
 
     private void build() {
         FrameLayout root = new FrameLayout(this);
-        root.setBackground(Hole.background());
+        rootView = root;
+        root.setBackground(Hole.background(this));
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
@@ -226,6 +228,17 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         top.addView(topBattery);
         clock.setPadding(dp(16), 0, dp(14), 0);
         top.addView(clock);
+        top.addView(round(Hole.Icon.PALETTE, Hole.AMBER2, 34, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Pick.backdrops(GamespaceActivity.this, new Runnable() {
+                    @Override
+                    public void run() {
+                        rootView.setBackground(Hole.background(GamespaceActivity.this));
+                    }
+                });
+            }
+        }), withMargin(dp(4), 0, 0, 0));
         top.addView(round(Hole.Icon.GLOBE, Hole.AMBER2, 34, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -236,7 +249,7 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
                     }
                 });
             }
-        }), withMargin(dp(4), 0, dp(8), 0));
+        }), withMargin(dp(8), 0, dp(8), 0));
         top.addView(round(Hole.Icon.HOME, Hole.AMBER2, 34, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -815,7 +828,7 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         final Dialog dlg = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackground(Hole.background());
+        page.setBackground(Hole.background(this));
         page.setPadding(dp(24), dp(10), dp(24), dp(8));
 
         LinearLayout head = new LinearLayout(this);

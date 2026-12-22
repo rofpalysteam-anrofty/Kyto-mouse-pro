@@ -325,6 +325,8 @@ public class EngineTest {
         check(GameCmd.argv("kyto:gamemode:performance:com.x.game", 1)[2].equals("cmd game mode performance com.x.game"), "gamecmd: game mode");
         check(GameCmd.argv("kyto:gamemode:performance:com.x;reboot", 1) == null, "gamecmd: strange package refused");
         check(GameCmd.argv("kyto:snap", 42)[2].contains("snap_42.png") && GameCmd.argv("kyto:rec:stop", 1)[2].equals("killall -2 screenrecord"), "gamecmd: snap, rec");
+        check(GameCmd.argv("kyto:touches:on", 1)[2].equals("settings put system show_touches 1") && GameCmd.argv("kyto:touches:off", 1)[2].endsWith("show_touches 0"), "gamecmd: show touches on / off");
+        check(GameCmd.argv("kyto:touches:2", 1) == null && GameCmd.argv("kyto:touches", 1) == null && GameCmd.argv("kyto:touches:on:1", 1) == null, "gamecmd: strange show touches refused");
         check(GameCmd.argv("reboot", 1) == null && GameCmd.argv("kyto:rm -rf /", 1) == null && GameCmd.argv("kyto:dnd:maybe", 1) == null, "gamecmd: anything else refused");
 
         // Android kernels list only "eventN" as handler (no "mouse2", no "kbd"): the mouse is known by its X / Y axes, the keyboard by its letters

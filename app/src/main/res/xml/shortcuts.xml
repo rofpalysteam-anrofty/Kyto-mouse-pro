@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Press and hold the app icon: Gamespace and Mobile PC open directly. (One icon only, no second launcher icon.) -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="gamespace"
+        android:shortcutLongLabel="@string/gamespace_name"
+        android:shortcutShortLabel="@string/gamespace_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="org.kyto.mouse.GamespaceActivity"
+            android:targetPackage="org.kyto.mouse" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="mobilepc"
+        android:shortcutLongLabel="@string/mobilepc_name"
+        android:shortcutShortLabel="@string/mobilepc_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="org.kyto.mouse.MainActivity"
+            android:targetPackage="org.kyto.mouse" />
+    </shortcut>
+</shortcuts>

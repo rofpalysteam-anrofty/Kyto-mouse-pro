@@ -11,14 +11,20 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.provider.Settings;
+import android.view.DisplayCutout;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -52,7 +58,11 @@ public class GamespaceService extends Service implements GsTools.Host {
     private float d;
     private int sw, sh;
     private String pkg = "";
-    private View edgeL, edgeR, cross, panelRoot;
+    private View edgeL, edgeR, cross, tint, panelRoot, banner;
+    private Editor editor;
+    private TextView hud;
+    private int crossDx, crossDy, crossPx;
+    private long startedAt;
     private GsTools.Strip strip;
     private GsTools.Grid grid;
 
@@ -124,6 +134,7 @@ public class GamespaceService extends Service implements GsTools.Host {
             wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
         }
         if (in != null && in.getStringExtra(X_PKG) != null && !in.getStringExtra(X_PKG).isEmpty()) pkg = in.getStringExtra(X_PKG);
+        if (!running) startedAt = SystemClock.elapsedRealtime();
         running = true;
         windows();
         return START_NOT_STICKY;
@@ -134,7 +145,15 @@ public class GamespaceService extends Service implements GsTools.Host {
         super.onConfigurationChanged(c);
         if (running) {
             close(false);
+            stopEditor();
             windows();
+            // the display may report its new size a moment after the turn, so place everything once more
+            h.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (running && editor == null) windows();
+                }
+            }, 600);
         }
     }
 
@@ -143,10 +162,16 @@ public class GamespaceService extends Service implements GsTools.Host {
         running = false;
         h.removeCallbacksAndMessages(null);
         close(false);
+        stopEditor();
         remove(edgeL);
         remove(edgeR);
         remove(cross);
-        edgeL = edgeR = cross = null;
+        remove(tint);
+        remove(hud);
+        remove(banner);
+        edgeL = edgeR = cross = tint = banner = null;
+        hud = null;
+        GsTools.releaseWifi();
         super.onDestroy();
     }
 
@@ -187,16 +212,48 @@ public class GamespaceService extends Service implements GsTools.Host {
         return p;
     }
 
+    /**
+     * A window that is placed by its top left corner on the real screen, also under a notch (x = 0, y = 0 is the corner of the display).
+     * Used for what has to sit on an exact spot: the crosshair, the tint, the position editor.
+     */
+    private WindowManager.LayoutParams exact(int w, int hh, int x, int y, boolean touchable, boolean see) {
+        WindowManager.LayoutParams p = new WindowManager.LayoutParams(w, hh, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS | (touchable ? 0 : WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+                        | (store.flag("awake", false) ? WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON : 0),
+                PixelFormat.TRANSLUCENT);
+        p.gravity = Gravity.TOP | Gravity.START;
+        p.x = x;
+        p.y = y;
+        // Android 12 and newer let a tap through a window of another app only when that window is at most 80 % opaque
+        if (see) p.alpha = 0.75f;
+        if (Build.VERSION.SDK_INT >= 30) p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        else if (Build.VERSION.SDK_INT >= 28) p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        return p;
+    }
+
+    /** A small window that nothing can touch (the numbers on top of the game, the break note). */
+    private WindowManager.LayoutParams plain(int gravity, int y) {
+        WindowManager.LayoutParams p = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                        | (store.flag("awake", false) ? WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON : 0),
+                PixelFormat.TRANSLUCENT);
+        p.gravity = gravity;
+        p.y = y;
+        p.alpha = 0.75f;
+        return p;
+    }
+
     private void windows() {
-        d = getResources().getDisplayMetrics().density;
-        android.util.DisplayMetrics dm = new android.util.DisplayMetrics();
-        wm.getDefaultDisplay().getRealMetrics(dm);
-        sw = dm.widthPixels;
-        sh = dm.heightPixels;
+        windowsMetrics();
         remove(edgeL);
         remove(edgeR);
         remove(cross);
-        edgeL = edgeR = cross = null;
+        remove(tint);
+        remove(hud);
+        edgeL = edgeR = cross = tint = null;
+        hud = null;
+        h.removeCallbacks(hudTick);
         int tall = Math.round(sh * 0.40f);
         try {
             if (store.flag("edge_l", true)) {
@@ -207,13 +264,73 @@ public class GamespaceService extends Service implements GsTools.Host {
                 edgeR = new Edge(this, true);
                 wm.addView(edgeR, params(dp(22), tall, Gravity.END | Gravity.CENTER_VERTICAL, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL));
             }
+            int level = store.num("eye_level", 0);
+            if (level > 0) {
+                // warm tint over the whole screen; the window is 75 % opaque, so the colour is made stronger by the same amount
+                int a = Math.round(255 * EYE_ALPHA[Math.min(EYE_ALPHA.length - 1, level)] / 0.75f);
+                tint = new View(this);
+                tint.setBackgroundColor(Color.argb(Math.min(255, a), 255, 168, 56));
+                wm.addView(tint, exact(-1, -1, 0, 0, false, true));
+            }
             if (store.flag("cross", false)) {
-                int size = dp(Math.max(16, store.num("cross_size", 28)) * 2 + 8);
+                loadCross();
+                crossPx = (dp(Math.max(16, store.num("cross_size", 28)) * 2 + 8) / 2) * 2;
                 cross = new Cross(this);
-                wm.addView(cross, params(size, size, Gravity.CENTER, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE));
+                wm.addView(cross, crossParams());
+            }
+            if (store.flag("hud", false)) {
+                hud = new TextView(this);
+                hud.setTextSize(11.5f);
+                hud.setTypeface(Hole.head());
+                hud.setTextColor(Hole.TEXT);
+                hud.setPadding(dp(10), dp(4), dp(10), dp(4));
+                hud.setBackground(box(0xCC07040C, Hole.EDGE, 12));
+                wm.addView(hud, plain(Gravity.TOP | Gravity.CENTER_HORIZONTAL, dp(6)));
+                hudTick.run();
             }
         } catch (Throwable t) {
             toast(String.valueOf(t.getMessage()));
+        }
+        scheduleBreak();
+    }
+
+    // ---------------------------------------------------------------- crosshair place
+
+    /** The offset of the crosshair from the middle: for this game when it has one, else for all games. */
+    private void loadCross() {
+        int gx = store.num("cross_dx", 0), gy = store.num("cross_dy", 0);
+        crossDx = pkg.isEmpty() ? gx : store.num("cross_dx_" + pkg, gx);
+        crossDy = pkg.isEmpty() ? gy : store.num("cross_dy_" + pkg, gy);
+    }
+
+    /** The middle of the screen in pixels (or of the part that is not under a notch), plus the offset. */
+    private float[] crossCentre() {
+        float l = 0, t = 0, r = sw, b = sh;
+        if (store.num("cross_mode", 0) == 1 && Build.VERSION.SDK_INT >= 29) {
+            try {
+                DisplayCutout dc = wm.getDefaultDisplay().getCutout();
+                if (dc != null) {
+                    l = dc.getSafeInsetLeft();
+                    t = dc.getSafeInsetTop();
+                    r = sw - dc.getSafeInsetRight();
+                    b = sh - dc.getSafeInsetBottom();
+                }
+            } catch (Throwable ignore) {
+            }
+        }
+        return new float[]{(l + r) / 2f + crossDx, (t + b) / 2f + crossDy};
+    }
+
+    private WindowManager.LayoutParams crossParams() {
+        float[] c = crossCentre();
+        return exact(crossPx, crossPx, Math.round(c[0]) - crossPx / 2, Math.round(c[1]) - crossPx / 2, false, true);
+    }
+
+    private void moveCross() {
+        if (cross == null) return;
+        try {
+            wm.updateViewLayout(cross, crossParams());
+        } catch (Throwable ignore) {
         }
     }
 
@@ -306,6 +423,265 @@ public class GamespaceService extends Service implements GsTools.Host {
             } else if (style == 2) {
                 c.drawCircle(cx, cy, r * 0.7f, p);
             }
+        }
+    }
+
+    // ---------------------------------------------------------------- numbers on top, eye care, break reminder
+
+    private static final float[] EYE_ALPHA = {0f, 0.10f, 0.20f, 0.30f};
+
+    private final Runnable hudTick = new Runnable() {
+        @Override
+        public void run() {
+            if (hud == null) return;
+            GsStats s = GsStats.read(GamespaceService.this);
+            StringBuilder b = new StringBuilder();
+            b.append(android.text.format.DateFormat.format("HH:mm", System.currentTimeMillis()));
+            if (s.battery >= 0) b.append("  \u00B7  ").append(s.battery).append(s.charging ? "%+" : "%");
+            if (s.tempC >= 0) b.append("  \u00B7  ").append(Math.round(s.tempC)).append("\u00B0C");
+            b.append("  \u00B7  RAM ").append(s.ramPct).append('%');
+            if (s.kbPerSec >= 0) b.append("  \u00B7  ").append(s.kbPerSec).append(" KB/s");
+            if (GsPing.running()) b.append("  \u00B7  ").append(GsPing.ms >= 0 ? GsPing.ms + " ms" : "-- ms");
+            hud.setText(b);
+            h.postDelayed(this, 1000);
+        }
+    };
+
+    private final Runnable breaker = new Runnable() {
+        @Override
+        public void run() {
+            int played = (int) ((SystemClock.elapsedRealtime() - startedAt) / 60000L);
+            showNote(T.s("Time for a break") + " (" + played + " " + T.s("min") + ")");
+            try {
+                Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                if (v != null) v.vibrate(VibrationEffect.createWaveform(new long[]{0, 250, 120, 250}, -1));
+            } catch (Throwable ignore) {
+            }
+            scheduleBreak();
+        }
+    };
+
+    private final Runnable hideNote = new Runnable() {
+        @Override
+        public void run() {
+            remove(banner);
+            banner = null;
+        }
+    };
+
+    /** The next break note comes when the time since the game opened is a whole number of intervals. */
+    private void scheduleBreak() {
+        h.removeCallbacks(breaker);
+        int min = store.num("break_min", 0);
+        if (min <= 0) return;
+        long every = min * 60000L, now = SystemClock.elapsedRealtime();
+        long next = startedAt + ((now - startedAt) / every + 1) * every;
+        h.postDelayed(breaker, Math.max(1000L, next - now));
+    }
+
+    private void showNote(String text) {
+        h.removeCallbacks(hideNote);
+        remove(banner);
+        banner = null;
+        TextView t = label(text, 13.5f, Hole.AMBER2, true);
+        t.setPadding(dp(14), dp(7), dp(14), dp(7));
+        t.setBackground(box(0xEE07040C, Hole.AMBER, 14));
+        try {
+            wm.addView(t, plain(Gravity.TOP | Gravity.CENTER_HORIZONTAL, dp(48)));
+            banner = t;
+            h.postDelayed(hideNote, 7000);
+        } catch (Throwable ignore) {
+        }
+    }
+
+    // ---------------------------------------------------------------- the crosshair position editor
+
+    private void stopEditor() {
+        Editor e = editor;
+        editor = null;
+        if (e != null) remove(e.root);
+    }
+
+    /** Opens the editor: drag the crosshair, or nudge it with the arrows, then save it for this game or for all games. */
+    private void editCross() {
+        close(false);
+        if (editor != null) return;
+        store.setFlag("cross", true);
+        windows();
+        editor = new Editor();
+        try {
+            wm.addView(editor.root, exact(-1, -1, 0, 0, true, false));
+            editor.place();
+        } catch (Throwable t) {
+            editor = null;
+            toast(String.valueOf(t.getMessage()));
+        }
+    }
+
+    private final class Editor {
+        final FrameLayout root = new FrameLayout(GamespaceService.this);
+        final LinearLayout panel = new LinearLayout(GamespaceService.this);
+        TextView readout, stepBtn, modeBtn;
+        final int origX = crossDx, origY = crossDy;
+        int step = 1, baseX, baseY;
+        float downX, downY;
+
+        Editor() {
+            root.setBackgroundColor(0x26000000);
+            root.setOnTouchListener(new View.OnTouchListener() {
+                @Override
+                public boolean onTouch(View v, MotionEvent e) {
+                    switch (e.getActionMasked()) {
+                        case MotionEvent.ACTION_DOWN:
+                            downX = e.getRawX();
+                            downY = e.getRawY();
+                            baseX = crossDx;
+                            baseY = crossDy;
+                            return true;
+                        case MotionEvent.ACTION_MOVE:
+                            crossDx = baseX + Math.round(e.getRawX() - downX);
+                            crossDy = baseY + Math.round(e.getRawY() - downY);
+                            changed();
+                            return true;
+                        case MotionEvent.ACTION_UP:
+                        case MotionEvent.ACTION_CANCEL:
+                            place();
+                            return true;
+                        default:
+                            return true;
+                    }
+                }
+            });
+            panel.setOrientation(LinearLayout.VERTICAL);
+            panel.setBackground(box(0xF20B0814, Hole.EDGE, 14));
+            panel.setPadding(dp(10), dp(8), dp(10), dp(8));
+            panel.setClickable(true);
+            panel.addView(label(T.s("Crosshair position").toUpperCase(Locale.ROOT), 12.5f, Hole.AMBER2, true));
+            readout = label("", 11.5f, Hole.TEXT, false);
+            panel.addView(readout);
+
+            LinearLayout arrows = new LinearLayout(GamespaceService.this);
+            arrows.addView(button("\u2190", false, nudge(-1, 0)), weight());
+            arrows.addView(button("\u2191", false, nudge(0, -1)), weight());
+            arrows.addView(button("\u2193", false, nudge(0, 1)), weight());
+            arrows.addView(button("\u2192", false, nudge(1, 0)), weight());
+            stepBtn = button("1 px", false, new Runnable() {
+                @Override
+                public void run() {
+                    step = step == 1 ? 5 : (step == 5 ? 20 : 1);
+                    stepBtn.setText((step + " px").toUpperCase(Locale.ROOT));
+                }
+            });
+            arrows.addView(stepBtn, weight());
+            panel.addView(arrows);
+
+            LinearLayout row2 = new LinearLayout(GamespaceService.this);
+            row2.addView(button(T.s("Reset"), false, new Runnable() {
+                @Override
+                public void run() {
+                    crossDx = 0;
+                    crossDy = 0;
+                    changed();
+                    place();
+                }
+            }), weight());
+            modeBtn = button(modeText(), false, new Runnable() {
+                @Override
+                public void run() {
+                    store.setNum("cross_mode", store.num("cross_mode", 0) == 1 ? 0 : 1);
+                    modeBtn.setText(modeText().toUpperCase(Locale.ROOT));
+                    changed();
+                    place();
+                }
+            });
+            row2.addView(modeBtn, weight());
+            panel.addView(row2);
+
+            LinearLayout row3 = new LinearLayout(GamespaceService.this);
+            row3.addView(button(pkg.isEmpty() ? T.s("Save") : T.s("This game"), true, new Runnable() {
+                @Override
+                public void run() {
+                    save(false);
+                }
+            }), weight());
+            row3.addView(button(T.s("All games"), true, new Runnable() {
+                @Override
+                public void run() {
+                    save(true);
+                }
+            }), weight());
+            panel.addView(row3);
+            panel.addView(button(T.s("Cancel"), false, new Runnable() {
+                @Override
+                public void run() {
+                    crossDx = origX;
+                    crossDy = origY;
+                    changed();
+                    finish();
+                }
+            }), new LinearLayout.LayoutParams(-1, -2));
+            root.addView(panel, new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+            changed();
+        }
+
+        String modeText() {
+            return store.num("cross_mode", 0) == 1 ? T.s("Middle: safe area") : T.s("Middle: screen");
+        }
+
+        Runnable nudge(final int dx, final int dy) {
+            return new Runnable() {
+                @Override
+                public void run() {
+                    crossDx += dx * step;
+                    crossDy += dy * step;
+                    changed();
+                    place();
+                }
+            };
+        }
+
+        void changed() {
+            crossDx = Math.max(-sw / 2, Math.min(sw / 2, crossDx));
+            crossDy = Math.max(-sh / 2, Math.min(sh / 2, crossDy));
+            moveCross();
+            readout.setText(T.s("Drag or use the arrows") + "   X " + (crossDx > 0 ? "+" : "") + crossDx + "  Y " + (crossDy > 0 ? "+" : "") + crossDy);
+        }
+
+        /** The panel goes to the side (or the edge) that is away from the crosshair. */
+        void place() {
+            float[] c = crossCentre();
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
+            if (sw > sh) {
+                lp.width = Math.min(dp(300), Math.round(sw * 0.45f));
+                lp.gravity = (c[0] > sw * 0.6f ? Gravity.START : Gravity.END) | Gravity.CENTER_VERTICAL;
+                lp.setMargins(dp(12), 0, dp(12), 0);
+            } else {
+                lp.width = sw - dp(24);
+                lp.gravity = (c[1] > sh * 0.55f ? Gravity.TOP : Gravity.BOTTOM) | Gravity.CENTER_HORIZONTAL;
+                lp.setMargins(0, dp(44), 0, dp(24));
+            }
+            panel.setLayoutParams(lp);
+        }
+
+        void save(boolean all) {
+            if (all || pkg.isEmpty()) {
+                store.setNum("cross_dx", crossDx);
+                store.setNum("cross_dy", crossDy);
+                for (String g : store.games()) {
+                    store.setNum("cross_dx_" + g, crossDx);
+                    store.setNum("cross_dy_" + g, crossDy);
+                }
+            }
+            if (!pkg.isEmpty()) {
+                store.setNum("cross_dx_" + pkg, crossDx);
+                store.setNum("cross_dy_" + pkg, crossDy);
+            }
+            finish();
+        }
+
+        void finish() {
+            stopEditor();
+            windows();
         }
     }
 
@@ -628,6 +1004,12 @@ public class GamespaceService extends Service implements GsTools.Host {
             }
         });
         c.addView(size, new LinearLayout.LayoutParams(-1, -2));
+        c.addView(button(T.s("Crosshair position"), false, new Runnable() {
+            @Override
+            public void run() {
+                editCross();
+            }
+        }), new LinearLayout.LayoutParams(-1, -2));
         c.addView(button(store.flag("cross", false) ? T.s("Hide crosshair") : T.s("Show crosshair"), false, new Runnable() {
             @Override
             public void run() {

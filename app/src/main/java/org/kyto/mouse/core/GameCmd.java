@@ -48,6 +48,7 @@ public final class GameCmd {
             }
             if (c.equals("dnd") && (on || off)) return sh("cmd notification set_dnd " + (on ? "priority" : "off"));
             if (c.equals("headsup") && (on || off)) return sh("settings put global heads_up_notifications_enabled " + (on ? "1" : "0"));
+            if (c.equals("touches") && (on || off)) return sh("settings put system show_touches " + (on ? "1" : "0"));
             if (c.equals("rot") && (on || off)) return sh("settings put system accelerometer_rotation " + (on ? "1" : "0"));
             if (c.equals("perf") && (on || off)) return sh("cmd power set-fixed-performance-mode-enabled " + (on ? "true" : "false"));
             if (c.equals("bright") && v.matches("[0-9]{1,3}")) {

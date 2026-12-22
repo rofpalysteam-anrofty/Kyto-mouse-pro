@@ -39,6 +39,108 @@ final class Hole {
         return g;
     }
 
+    /** The backgrounds the person can choose from (texts go through T.s). */
+    static final String[] BACKDROPS = {"Black hole", "Crimson", "Cyber blue", "Aurora", "Nebula"};
+
+    /** The background the person chose (Store number "gs_bg"). */
+    static Drawable background(Context c) {
+        return new Backdrop(c, Store.get(c).num("gs_bg", 0));
+    }
+
+    /**
+     * Five backgrounds: black + violet with an orange glow (Black hole), black + red with slanted lines (Crimson), navy + cyan with a faint
+     * grid (Cyber blue), black + green and violet clouds (Aurora), purple + pink with many stars (Nebula). Everything is drawn in code.
+     */
+    static final class Backdrop extends Drawable {
+        private static final int[][] BASE = {
+                {0xFF020204, 0xFF0A0614, 0xFF030206}, {0xFF0A0204, 0xFF170409, 0xFF050102}, {0xFF010409, 0xFF04122A, 0xFF010510},
+                {0xFF010806, 0xFF04120E, 0xFF010604}, {0xFF08020F, 0xFF150524, 0xFF05010A}};
+        // glow A and B: colour, x, y, radius (as a share of the width)
+        private static final int[] GLOW_A = {0x55FF8A1E, 0x66FF2D46, 0x5522E0FF, 0x5519E3B1, 0x55D946FF};
+        private static final float[][] POS_A = {{0.78f, 0.45f, 0.55f}, {0.10f, 0.10f, 0.60f}, {0.50f, 1.00f, 0.70f}, {0.25f, 0.35f, 0.60f}, {0.50f, 0.50f, 0.65f}};
+        private static final int[] GLOW_B = {0x44803CFF, 0x55B3001E, 0x443C8DFF, 0x44A07CFF, 0x44FF5C8A};
+        private static final float[][] POS_B = {{0.12f, 0.95f, 0.50f}, {0.92f, 0.95f, 0.60f}, {0.92f, 0.08f, 0.45f}, {0.85f, 0.70f, 0.55f}, {0.08f, 0.10f, 0.45f}};
+        private static final int[] STARS = {70, 24, 26, 46, 110};
+
+        private final int v;
+        private final float dp;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float[] star;                 // x, y (0..1), size, alpha per star
+        private Shader base, a, b;
+        private int w, h;
+
+        Backdrop(Context c, int variant) {
+            v = ((variant % BASE.length) + BASE.length) % BASE.length;
+            dp = c.getResources().getDisplayMetrics().density;
+            java.util.Random r = new java.util.Random(7919L * (v + 1));
+            int n = STARS[v];
+            star = new float[n * 4];
+            for (int i = 0; i < n; i++) {
+                star[i * 4] = r.nextFloat();
+                star[i * 4 + 1] = r.nextFloat();
+                star[i * 4 + 2] = 0.5f + r.nextFloat() * 1.3f;
+                star[i * 4 + 3] = 0.15f + r.nextFloat() * 0.6f;
+            }
+        }
+
+        @Override
+        protected void onBoundsChange(Rect r) {
+            w = r.width();
+            h = r.height();
+            if (w <= 0 || h <= 0) return;
+            base = new LinearGradient(0, 0, 0, h, BASE[v], null, Shader.TileMode.CLAMP);
+            a = new RadialGradient(POS_A[v][0] * w, POS_A[v][1] * h, Math.max(1, POS_A[v][2] * w), GLOW_A[v], 0x00000000, Shader.TileMode.CLAMP);
+            b = new RadialGradient(POS_B[v][0] * w, POS_B[v][1] * h, Math.max(1, POS_B[v][2] * w), GLOW_B[v], 0x00000000, Shader.TileMode.CLAMP);
+        }
+
+        @Override
+        public void draw(Canvas c) {
+            if (base == null) return;
+            Rect r = getBounds();
+            c.save();
+            c.translate(r.left, r.top);
+            p.setStyle(Paint.Style.FILL);
+            p.setShader(base);
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(a);
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(b);
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
+            if (v == 1) {                                   // slanted lines, like a racing logo
+                p.setColor(0x16FF3B4E);
+                p.setStrokeWidth(Math.max(1f, dp * 1.4f));
+                float gap = 30f * dp;
+                for (float x = -h; x < w; x += gap) c.drawLine(x, h, x + h * 0.7f, 0, p);
+            } else if (v == 2) {                            // a faint grid
+                p.setColor(0x1222A7FF);
+                p.setStrokeWidth(Math.max(1f, dp));
+                float gap = 40f * dp;
+                for (float x = 0; x < w; x += gap) c.drawLine(x, 0, x, h, p);
+                for (float y = 0; y < h; y += gap) c.drawLine(0, y, w, y, p);
+            }
+            for (int i = 0; i < star.length; i += 4) {
+                p.setColor(0xFFFFFFFF);
+                p.setAlpha((int) (star[i + 3] * 255));
+                c.drawCircle(star[i] * w, star[i + 1] * h, star[i + 2] * dp, p);
+            }
+            c.restore();
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter f) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
+        }
+    }
+
     /** Colour of a number: green is good, yellow so-so, red bad (good01 = 1 is as good as it gets). */
     static int level(float good01) {
         return good01 >= 0.5f ? GREEN : (good01 >= 0.25f ? YELLOW : RED);
@@ -236,7 +338,8 @@ final class Hole {
     static final class Icon extends Drawable {
         static final int CHIP = 0, SIGNAL = 1, THERMO = 2, STAR = 3, CLIP = 4, NO = 5, PAD = 6, CLEAN = 7, GEAR = 8, GLOBE = 9, MUSIC = 10,
                 CAMERA = 11, RECORD = 12, FAN = 13, SUN = 14, VOLUME = 15, BOLT = 16, CROSS = 17, PLUS = 18, GRID = 19, PLAY = 20, MOUSE = 21,
-                EYE = 22, ROTATE = 23, HOME = 24, CHEVRON = 25, BATTERY = 26, PREV = 27, NEXT = 28, PAUSE = 29, SCREEN = 30;
+                EYE = 22, ROTATE = 23, HOME = 24, CHEVRON = 25, BATTERY = 26, PREV = 27, NEXT = 28, PAUSE = 29, SCREEN = 30,
+                PALETTE = 31, CLOCK = 32, TAP = 33, SPEED = 34, MUTE = 35, PULSE = 36;
         private final int kind, color;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -552,6 +655,60 @@ final class Hole {
                     solid();
                     c.drawRect(6, 4.5f, 10.4f, 19.5f, p);
                     c.drawRect(13.6f, 4.5f, 18, 19.5f, p);
+                    break;
+                }
+                case PALETTE: {
+                    stroke();
+                    c.drawCircle(12, 12, 9.5f, p);
+                    solid();
+                    c.drawCircle(8, 10, 1.5f, p);
+                    c.drawCircle(12, 7, 1.5f, p);
+                    c.drawCircle(16.2f, 10, 1.5f, p);
+                    c.drawCircle(15.5f, 15.2f, 1.5f, p);
+                    break;
+                }
+                case CLOCK: {
+                    stroke();
+                    c.drawCircle(12, 12, 9.2f, p);
+                    c.drawLine(12, 12, 12, 6.2f, p);
+                    c.drawLine(12, 12, 16.2f, 14.2f, p);
+                    break;
+                }
+                case TAP: {
+                    solid();
+                    c.drawCircle(12, 12, 2.6f, p);
+                    stroke();
+                    c.drawCircle(12, 12, 6.4f, p);
+                    p.setAlpha(Math.max(70, p.getAlpha() / 2));
+                    c.drawCircle(12, 12, 10f, p);
+                    break;
+                }
+                case SPEED: {
+                    stroke();
+                    c.drawArc(new RectF(2.5f, 3.5f, 21.5f, 22.5f), 150, 240, false, p);
+                    c.drawLine(12, 13, 16.6f, 8.2f, p);
+                    solid();
+                    c.drawCircle(12, 13, 1.8f, p);
+                    break;
+                }
+                case MUTE: {
+                    solid();
+                    c.drawPath(poly(3, 9, 7.5f, 9, 12.5f, 5, 12.5f, 19, 7.5f, 15, 3, 15), p);
+                    stroke();
+                    c.drawLine(15.5f, 9.5f, 21, 15, p);
+                    c.drawLine(21, 9.5f, 15.5f, 15, p);
+                    break;
+                }
+                case PULSE: {
+                    stroke();
+                    Path q = new Path();
+                    q.moveTo(2, 12);
+                    q.lineTo(7, 12);
+                    q.lineTo(9.5f, 5);
+                    q.lineTo(13.5f, 19);
+                    q.lineTo(16, 12);
+                    q.lineTo(22, 12);
+                    c.drawPath(q, p);
                     break;
                 }
                 default: {

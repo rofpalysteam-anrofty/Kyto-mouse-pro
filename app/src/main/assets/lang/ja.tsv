@@ -21,20 +21,30 @@ Add your first game	最初のゲームを追加しましょう
 Add your games here. PLAY starts the mapping with the game's profile and opens the game.	ここにゲームを追加します。「プレイ」を押すと、そのゲームのプロファイルでマッピングを開始し、ゲームを開きます。
 Add your games in the app first (Game tab).	先にアプリでゲームを追加してください（ゲームタブ）。
 Added	追加しました
+All games	すべてのゲーム
 Allow	許可
 Allow "Display over other apps" first	先に「他のアプリの上に重ねて表示」を許可してください
 Allow Kyto Mouse Pro in Shizuku	Shizuku で Kyto Mouse Pro を許可
 Allow song info	曲情報を許可
 An independent app. Not affiliated with any other mouse-mapping app.	独立したアプリです。他のマウスマッピングアプリとは無関係です。
+Aurora	オーロラ
 Auto tap	オートタップ
+Auto-boost	オートブースト
+Auto-boost off	オートブーストをオフ
+Auto-boost on: when a game opens from Gamespace, RAM is cleaned and performance mode and do not disturb start (needs the server)	オートブーストをオンにしました。Gamespace からゲームを開くと、RAMのクリーン・パフォーマンスモード・サイレントが自動で始まります（サーバーが必要）
 Back	戻る
 Back to lobby (pointer)	ロビーに戻る（ポインター）
+Background	背景
 Basic settings	基本設定
 Black / Blue	ブラック / ブルー
 Black / Red	ブラック / レッド
+Black hole	ブラックホール
 Block pop-ups	ポップアップをブロック
 Blue	青
 Booster	ブースター
+Break reminder	休憩リマインダー
+Break reminder every	休憩リマインダー 間隔
+Break reminder off	休憩リマインダーをオフ
 Button	ボタン
 Button mode	ボタンモード
 CONNECTED	接続済み
@@ -66,9 +76,12 @@ Copied	コピーしました
 Copy	コピー
 Could not connect to Shizuku	Shizuku に接続できませんでした
 Could not start	開始できませんでした
+Crimson	クリムゾン
 Cross	十字
 Crosshair	クロスヘア
+Crosshair position	クロスヘアの位置
 Cyan	シアン
+Cyber blue	サイバーブルー
 Delete	削除
 Diagnostics	診断
 Display over other apps: allowed	他のアプリの上に重ねて表示：許可済み
@@ -77,6 +90,7 @@ Do not disturb	サイレント
 Done	完了
 Dot	ドット
 Down	下
+Drag or use the arrows	ドラッグするか矢印を使います
 Drag the buttons to where they are in your game. Tap one to select it.	ボタンをゲーム内の位置までドラッグしてください。タップで選択します。
 Drag the circle to where the mouse button should touch.	円をマウスボタンでタッチしたい位置にドラッグしてください。
 Drag the circle to where the swipe starts and the small ring to where it ends.	円をスワイプの開始位置に、小さなリングを終了位置にドラッグしてください。
@@ -90,12 +104,15 @@ Edit layout (opens in 5 s)	レイアウトを編集（5秒後に開く）
 Every	間隔
 Exit	終了
 Export	エクスポート
+Eye care	目の保護
+Eye care off	目の保護をオフ
 F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 前の曲、F8 再生 / 一時停止、F9 次の曲、F10 音量 -、F11 音量 +、F12 ミュート。
 FPS view	FPS 視点
 Floating music	フローティング音楽
 Four keys move your character	4つのキーでキャラクターを動かす
 Free look	フリールック
 Game	ゲーム
+Game HUD	ゲームHUD
 Games	ゲーム
 Gamespace	Gamespace
 Gap	中抜き
@@ -146,6 +163,9 @@ Lobby first: pointer in the lobby, camera in the match	ロビーから開始：�
 Lock rotation	回転をロック
 Look sensitivity X	視点感度 X
 Look sensitivity Y	視点感度 Y
+Low-latency Wi-Fi	低遅延Wi-Fi
+Low-latency Wi-Fi off	低遅延Wi-Fiをオフ
+Low-latency Wi-Fi on (depends on the phone and the Wi-Fi, works while the screen is on)	低遅延Wi-Fiをオンにしました（端末とWi-Fiによって効果が異なります。画面点灯中のみ有効）
 Macro	マクロ
 Macros	マクロ
 Mapping is off	マッピングはオフです
@@ -153,6 +173,8 @@ Mapping is on. Press ` to pause.	マッピングはオンです。` キーで一
 Mapping paused	マッピングを一時停止しました
 Match	マッチ
 Match: no pointer. Moving the mouse moves the screen like a finger.	マッチ：ポインターなし。マウスを動かすと指のように画面が動きます。
+Middle: safe area	中心：セーフエリア
+Middle: screen	中心：画面全体
 Mobile PC	Mobile PC
 Mouse	マウス
 Mouse Pro	Mouse Pro
@@ -170,7 +192,9 @@ Music	音楽
 Music app	音楽アプリ
 Music keys in the game	ゲーム中の音楽キー
 Mute	ミュート
+Mute media	メディアをミュート
 Name	名前
+Nebula	星雲
 Needs a one-time step from a computer	パソコンでの初回手順が必要です
 Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	root 化されたスマートフォンが必要です（Magisk、KernelSU など）。「サーバーを起動」を押すと、root 管理アプリが一度確認します。サーバーは停止するか再起動するまで動き続けます。
 Never played	未プレイ
@@ -208,6 +232,9 @@ Performance mode on (depends on the phone)	パフォーマンスモードをオ�
 Permissions	権限
 Picture	画像
 Picture saved	画像を保存しました
+Ping meter	Ping表示
+Ping meter off	Ping表示をオフ
+Ping meter on (a short connection to a public server every few seconds)	Ping表示をオンにしました（数秒ごとに公開サーバーへ短く接続します）
 Pink	ピンク
 Play	プレイ
 Play / pause	再生 / 一時停止
@@ -245,6 +272,7 @@ Recording saved in Movies/KytoGamespace	録画を Movies/KytoGamespace に保存
 Red	赤
 Remove from Gamespace	Gamespace から削除
 Rename	名前を変更
+Reset	リセット
 Resume	再開
 Reverse	反転
 Right	右
@@ -280,6 +308,7 @@ Show keymap indicator	キーマップのインジケーターを表示
 Show player	プレイヤーを表示
 Show the layout on the game	ゲーム上にレイアウトを表示
 Show touch points	タッチポイントを表示
+Show touches	タッチを表示
 Side	サイド
 Side panels	サイドパネル
 Size	サイズ
@@ -347,9 +376,12 @@ Theme	テーマ
 There are changes. Press Exit again to throw them away.	変更があります。破棄するにはもう一度「終了」を押してください。
 There is only one look area	視点エリアは1つだけです
 There is only one move stick	移動スティックは1つだけです
+This game	このゲーム
 This game is not installed	このゲームはインストールされていません
 This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	この方法にはアプリ内での ADB ペアリングが必要ですが、このバージョンにはありません。代わりに Shizuku を使ってください。ワイヤレスデバッグ（Android 11 以降）ならパソコンなしでも起動できます。
+This shows when you open a game from Gamespace (or switch on Side panels).	Gamespace からゲームを開く（またはサイドパネルをオンにする）と表示されます。
 Time	時間
+Time for a break	休憩の時間です
 Toolbox	ツールボックス
 Tools	ツール
 Turn the screen to landscape while mapping (like a game booster)	マッピング中は画面を横向きにする（ゲームブースターのように）
@@ -363,6 +395,7 @@ Use a mouse and keyboard in your games, like on a computer: keys and clicks beco
 Volume +	音量 +
 Volume -	音量 -
 White	白
+Wi-Fi is not available	Wi-Fiを利用できません
 Wireless activation	ワイヤレスでの有効化
 Works with the music player that shows a media notification, Rofpalys included.	メディア通知を表示する音楽プレイヤーで動作します（Rofpalys を含む）。
 Yellow	黄
@@ -372,6 +405,7 @@ cross	十字
 dot	ドット
 hold	長押し
 loop	ループ
+min	分
 off	オフ
 on	オン
 press	押す

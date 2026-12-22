@@ -48,6 +48,7 @@ final class Launch {
             else if (changed) c.startService(new Intent(c, OverlayService.class).setAction(OverlayService.A_PROFILE));
         }
         store.noteLaunch(pkg);
+        if (store.flag("boost", false)) GsTools.boost(backend, store, pkg);
         if (store.flag("panel", true) && Settings.canDrawOverlays(c)) GamespaceService.start(c, pkg);
         li.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {

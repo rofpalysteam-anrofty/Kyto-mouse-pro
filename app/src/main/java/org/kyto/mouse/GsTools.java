@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioManager;
+import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
@@ -62,11 +64,22 @@ final class GsTools {
             new Def("clean", Hole.Icon.CLEAN, "Clean RAM"),
             new Def("rot", Hole.Icon.ROTATE, "Lock rotation"),
             new Def("cross", Hole.Icon.CROSS, "Crosshair"),
-            new Def("awake", Hole.Icon.SUN, "Keep screen on"),
+            new Def("awake", Hole.Icon.SCREEN, "Keep screen on"),
             new Def("map", Hole.Icon.MOUSE, "Mouse mapping"),
             new Def("panel", Hole.Icon.GRID, "Side panels"),
             new Def("music", Hole.Icon.MUSIC, "Floating music"),
+            new Def("hud", Hole.Icon.SPEED, "Game HUD"),
+            new Def("break", Hole.Icon.CLOCK, "Break reminder"),
+            new Def("eye", Hole.Icon.SUN, "Eye care"),
+            new Def("touches", Hole.Icon.TAP, "Show touches"),
+            new Def("mute", Hole.Icon.MUTE, "Mute media"),
+            new Def("wifi", Hole.Icon.SIGNAL, "Low-latency Wi-Fi"),
+            new Def("boost", Hole.Icon.STAR, "Auto-boost"),
+            new Def("ping", Hole.Icon.PULSE, "Ping meter"),
     };
+
+    /** The break reminder steps in minutes (0 = off). */
+    static final int[] BREAKS = {0, 30, 45, 60, 90};
 
     static volatile boolean recording;
     private static final Handler H = new Handler(Looper.getMainLooper());
@@ -110,6 +123,69 @@ final class GsTools {
         }
     }
 
+    static boolean touchesOn(Context c) {
+        try {
+            return Settings.System.getInt(c.getContentResolver(), "show_touches", 0) == 1;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    static boolean muted(Context c) {
+        try {
+            AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+            return am != null && am.isStreamMute(AudioManager.STREAM_MUSIC);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    // the Wi-Fi lock: asks the Wi-Fi chip to keep the connection ready (a lower delay) while the screen is on; what it does depends on the phone
+    private static WifiManager.WifiLock wifiLock;
+
+    static synchronized boolean wifiHeld() {
+        return wifiLock != null && wifiLock.isHeld();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static synchronized boolean wifiOn(Context c) {
+        try {
+            WifiManager w = (WifiManager) c.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (w == null) return false;
+            int mode = Build.VERSION.SDK_INT >= 29 ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY : WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+            wifiLock = w.createWifiLock(mode, "kyto:gamespace");
+            wifiLock.setReferenceCounted(false);
+            wifiLock.acquire();
+            return wifiLock.isHeld();
+        } catch (Throwable t) {
+            wifiLock = null;
+            return false;
+        }
+    }
+
+    static synchronized void releaseWifi() {
+        try {
+            if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
+        } catch (Throwable ignore) {
+        }
+        wifiLock = null;
+    }
+
+    /** What "auto-boost" does as a game starts: clean the memory, performance mode, do not disturb (all need the helper to run). */
+    static void boost(Backend b, Store st, String pkg) {
+        if (b == null || !b.connected()) return;
+        b.forceStop("kyto:kill-all");
+        b.forceStop("kyto:perf:on");
+        st.setFlag("perf", true);
+        if (pkg != null && !pkg.isEmpty()) b.forceStop("kyto:gamemode:performance:" + pkg);
+        b.forceStop("kyto:dnd:on");
+    }
+
+    private static void overlayHint(Host h, boolean on) {
+        if (GamespaceService.running) GamespaceService.refresh(h.ctx());
+        else if (on) h.toast(T.s("This shows when you open a game from Gamespace (or switch on Side panels)."));
+    }
+
     static boolean isOn(Host h, String id) {
         Context c = h.ctx();
         Store st = Store.get(c);
@@ -124,6 +200,14 @@ final class GsTools {
             case "map": return OverlayService.running;
             case "panel": return GamespaceService.running;
             case "music": return MusicWidget.running;
+            case "hud": return st.flag("hud", false);
+            case "break": return st.num("break_min", 0) > 0;
+            case "eye": return st.num("eye_level", 0) > 0;
+            case "touches": return touchesOn(c);
+            case "mute": return muted(c);
+            case "wifi": return wifiHeld();
+            case "boost": return st.flag("boost", false);
+            case "ping": return GsPing.running();
             default: return false;
         }
     }
@@ -267,6 +351,65 @@ final class GsTools {
                 }
                 break;
             }
+            case "hud": {
+                boolean on = !st.flag("hud", false);
+                st.setFlag("hud", on);
+                overlayHint(h, on);
+                break;
+            }
+            case "break": {
+                int cur = st.num("break_min", 0), at = 0;
+                for (int i = 0; i < BREAKS.length; i++) if (BREAKS[i] == cur) at = i;
+                int next = BREAKS[(at + 1) % BREAKS.length];
+                st.setNum("break_min", next);
+                h.toast(next == 0 ? T.s("Break reminder off") : T.s("Break reminder every") + " " + next + " " + T.s("min"));
+                overlayHint(h, false);
+                break;
+            }
+            case "eye": {
+                int next = (st.num("eye_level", 0) + 1) % 4;
+                st.setNum("eye_level", next);
+                h.toast(next == 0 ? T.s("Eye care off") : T.s("Eye care") + " " + next + "/3");
+                overlayHint(h, false);
+                break;
+            }
+            case "touches": {
+                if (!needServer(h)) return;
+                cmd(h, touchesOn(c) ? "kyto:touches:off" : "kyto:touches:on");
+                break;
+            }
+            case "mute": {
+                try {
+                    AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+                    if (am != null) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, muted(c) ? AudioManager.ADJUST_UNMUTE : AudioManager.ADJUST_MUTE, 0);
+                } catch (Throwable t) {
+                    h.toast(String.valueOf(t.getMessage()));
+                }
+                break;
+            }
+            case "wifi": {
+                if (wifiHeld()) {
+                    releaseWifi();
+                    h.toast(T.s("Low-latency Wi-Fi off"));
+                } else if (wifiOn(c)) {
+                    h.toast(T.s("Low-latency Wi-Fi on (depends on the phone and the Wi-Fi, works while the screen is on)"));
+                } else {
+                    h.toast(T.s("Wi-Fi is not available"));
+                }
+                break;
+            }
+            case "boost": {
+                boolean on = !st.flag("boost", false);
+                st.setFlag("boost", on);
+                h.toast(on ? T.s("Auto-boost on: when a game opens from Gamespace, RAM is cleaned and performance mode and do not disturb start (needs the server)") : T.s("Auto-boost off"));
+                break;
+            }
+            case "ping": {
+                boolean on = !GsPing.running();
+                GsPing.set(on);
+                h.toast(on ? T.s("Ping meter on (a short connection to a public server every few seconds)") : T.s("Ping meter off"));
+                break;
+            }
             default:
                 break;
         }
@@ -353,6 +496,8 @@ final class GsTools {
                 ((ImageView) o[2]).setImageDrawable(new Hole.Icon(d.icon, on ? Hole.AMBER2 : Hole.TEXT));
                 String label = T.s(d.label);
                 if (d.id.equals("rec") && recording) label = T.s("Stop recording");
+                if (d.id.equals("break") && Store.get(c).num("break_min", 0) > 0) label += " " + Store.get(c).num("break_min", 0) + " " + T.s("min");
+                if (d.id.equals("eye") && Store.get(c).num("eye_level", 0) > 0) label += " " + Store.get(c).num("eye_level", 0) + "/3";
                 ((TextView) o[3]).setText(label);
                 ((TextView) o[3]).setTextColor(on ? Hole.AMBER2 : Hole.TEXT);
             }
@@ -441,7 +586,8 @@ final class GsTools {
     /** The strip with temperature, network speed, free RAM and battery. update() puts in fresh numbers. */
     static final class Strip {
         final LinearLayout view;
-        private final TextView temp, net, ram, bat;
+        private final TextView temp, net, ram, bat, ping;
+        private final View pingCol;
         private final Context c;
 
         Strip(Context c, float textSp) {
@@ -453,6 +599,8 @@ final class GsTools {
             net = cell(view, Hole.Icon.SIGNAL, textSp);
             ram = cell(view, Hole.Icon.CHIP, textSp);
             bat = cell(view, Hole.Icon.BATTERY, textSp);
+            ping = cell(view, Hole.Icon.PULSE, textSp);
+            pingCol = (View) ping.getParent();
             update();
         }
 
@@ -482,6 +630,11 @@ final class GsTools {
             ram.setTextColor(s.ramColor());
             bat.setText(s.battery < 0 ? "--" : s.battery + "%" + (s.charging ? "+" : ""));
             bat.setTextColor(s.battery >= 0 && s.battery <= 15 && !s.charging ? Hole.RED : Hole.TEXT);
+            boolean p = GsPing.running();
+            pingCol.setVisibility(p ? View.VISIBLE : View.GONE);
+            int ms = GsPing.ms;
+            ping.setText(ms < 0 ? "--" : ms + " ms");
+            ping.setTextColor(ms < 0 ? Hole.DIM : (ms <= 60 ? Hole.GREEN : (ms <= 120 ? Hole.YELLOW : Hole.RED)));
         }
     }
 }

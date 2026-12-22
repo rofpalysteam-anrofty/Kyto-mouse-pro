@@ -9,6 +9,9 @@
     <!-- Gamespace: the network delay number (a short connection to a public server) and the do-not-disturb switch -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Gamespace: the break reminder buzzes, and the low-latency Wi-Fi switch holds a Wi-Fi lock -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
@@ -45,26 +48,17 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Gamespace: the games on one black-hole screen. A second icon in the launcher opens it directly. -->
+        <!-- Gamespace: the games on one black-hole screen. Press and hold the app icon to open it directly (see res/xml/shortcuts.xml). -->
         <activity
             android:name=".GamespaceActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
-
-        <activity-alias
-            android:name=".GamespaceLauncher"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/gamespace_name"
-            android:targetActivity=".GamespaceActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
+            android:screenOrientation="sensorLandscape" />
 
         <service
             android:name=".OverlayService"

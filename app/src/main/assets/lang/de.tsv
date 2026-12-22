@@ -21,20 +21,30 @@ Add your first game	Füge dein erstes Spiel hinzu
 Add your games here. PLAY starts the mapping with the game's profile and opens the game.	Füge hier deine Spiele hinzu. „Spielen“ startet die Zuordnung mit dem Profil des Spiels und öffnet das Spiel.
 Add your games in the app first (Game tab).	Füge deine Spiele zuerst in der App hinzu (Tab „Game“).
 Added	Hinzugefügt
+All games	Alle Spiele
 Allow	Erlauben
 Allow "Display over other apps" first	Erlaube zuerst „Über anderen Apps anzeigen“
 Allow Kyto Mouse Pro in Shizuku	Kyto Mouse Pro in Shizuku erlauben
 Allow song info	Songinfo erlauben
 An independent app. Not affiliated with any other mouse-mapping app.	Eine unabhängige App. Nicht mit anderen Maus-Zuordnungs-Apps verbunden.
+Aurora	Polarlicht
 Auto tap	Auto-Tippen
+Auto-boost	Auto-Boost
+Auto-boost off	Auto-Boost aus
+Auto-boost on: when a game opens from Gamespace, RAM is cleaned and performance mode and do not disturb start (needs the server)	Auto-Boost an: Beim Öffnen eines Spiels aus Gamespace wird der RAM bereinigt, und Leistungsmodus sowie Nicht stören starten (Server nötig)
 Back	Zurück
 Back to lobby (pointer)	Zurück zur Lobby (Zeiger)
+Background	Hintergrund
 Basic settings	Grundeinstellungen
 Black / Blue	Schwarz / Blau
 Black / Red	Schwarz / Rot
+Black hole	Schwarzes Loch
 Block pop-ups	Pop-ups blockieren
 Blue	Blau
 Booster	Booster
+Break reminder	Pausenerinnerung
+Break reminder every	Pausenerinnerung alle
+Break reminder off	Pausenerinnerung aus
 Button	Schaltfläche
 Button mode	Schaltflächenmodus
 CONNECTED	VERBUNDEN
@@ -66,9 +76,12 @@ Copied	Kopiert
 Copy	Kopieren
 Could not connect to Shizuku	Verbindung zu Shizuku fehlgeschlagen
 Could not start	Start fehlgeschlagen
+Crimson	Karmesin
 Cross	Kreuz
 Crosshair	Fadenkreuz
+Crosshair position	Fadenkreuz-Position
 Cyan	Cyan
+Cyber blue	Cyberblau
 Delete	Löschen
 Diagnostics	Diagnose
 Display over other apps: allowed	Über anderen Apps anzeigen: erlaubt
@@ -77,6 +90,7 @@ Do not disturb	Nicht stören
 Done	Fertig
 Dot	Punkt
 Down	Unten
+Drag or use the arrows	Ziehen oder Pfeile nutzen
 Drag the buttons to where they are in your game. Tap one to select it.	Ziehe die Schaltflächen an die Stelle, wo sie in deinem Spiel sind. Tippe eine an, um sie auszuwählen.
 Drag the circle to where the mouse button should touch.	Ziehe den Kreis dorthin, wo die Maustaste berühren soll.
 Drag the circle to where the swipe starts and the small ring to where it ends.	Ziehe den Kreis dorthin, wo das Wischen beginnt, und den kleinen Ring dorthin, wo es endet.
@@ -90,12 +104,15 @@ Edit layout (opens in 5 s)	Layout bearbeiten (öffnet in 5 s)
 Every	Alle
 Exit	Beenden
 Export	Exportieren
+Eye care	Augenschutz
+Eye care off	Augenschutz aus
 F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 zurück, F8 Wiedergabe / Pause, F9 weiter, F10 Lautstärke -, F11 Lautstärke +, F12 stumm.
 FPS view	FPS-Sicht
 Floating music	Schwebende Musik
 Four keys move your character	Vier Tasten bewegen deine Figur
 Free look	Freier Blick
 Game	Game
+Game HUD	Spiel-HUD
 Games	Spiele
 Gamespace	Gamespace
 Gap	Lücke
@@ -146,6 +163,9 @@ Lobby first: pointer in the lobby, camera in the match	Zuerst Lobby: Zeiger in d
 Lock rotation	Drehung sperren
 Look sensitivity X	Blickempfindlichkeit X
 Look sensitivity Y	Blickempfindlichkeit Y
+Low-latency Wi-Fi	Wi-Fi mit niedriger Latenz
+Low-latency Wi-Fi off	Wi-Fi mit niedriger Latenz aus
+Low-latency Wi-Fi on (depends on the phone and the Wi-Fi, works while the screen is on)	Wi-Fi mit niedriger Latenz an (hängt vom Handy und vom WLAN ab, wirkt bei eingeschaltetem Bildschirm)
 Macro	Makro
 Macros	Makros
 Mapping is off	Zuordnung ist aus
@@ -153,6 +173,8 @@ Mapping is on. Press ` to pause.	Zuordnung ist an. Mit ` pausieren.
 Mapping paused	Zuordnung pausiert
 Match	Match
 Match: no pointer. Moving the mouse moves the screen like a finger.	Match: kein Zeiger. Mausbewegungen bewegen den Bildschirm wie ein Finger.
+Middle: safe area	Mitte: sicherer Bereich
+Middle: screen	Mitte: Bildschirm
 Mobile PC	Mobile PC
 Mouse	Maus
 Mouse Pro	Mouse Pro
@@ -170,7 +192,9 @@ Music	Musik
 Music app	Musik-App
 Music keys in the game	Musiktasten im Spiel
 Mute	Stumm
+Mute media	Medien stummschalten
 Name	Name
+Nebula	Nebel
 Needs a one-time step from a computer	Braucht einmalig einen Schritt am Computer
 Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	Braucht ein gerootetes Handy (Magisk, KernelSU …). Tippe auf „Server starten“: Dein Root-Manager fragt einmal nach. Der Server läuft, bis du ihn stoppst oder das Handy neu startest.
 Never played	Noch nie gespielt
@@ -208,6 +232,9 @@ Performance mode on (depends on the phone)	Leistungsmodus an (hängt vom Handy a
 Permissions	Berechtigungen
 Picture	Bild
 Picture saved	Bild gespeichert
+Ping meter	Ping-Anzeige
+Ping meter off	Ping-Anzeige aus
+Ping meter on (a short connection to a public server every few seconds)	Ping-Anzeige an (alle paar Sekunden eine kurze Verbindung zu einem öffentlichen Server)
 Pink	Rosa
 Play	Spielen
 Play / pause	Wiedergabe / Pause
@@ -245,6 +272,7 @@ Recording saved in Movies/KytoGamespace	Aufnahme gespeichert in Movies/KytoGames
 Red	Rot
 Remove from Gamespace	Aus Gamespace entfernen
 Rename	Umbenennen
+Reset	Zurücksetzen
 Resume	Fortsetzen
 Reverse	Umkehren
 Right	Rechts
@@ -280,6 +308,7 @@ Show keymap indicator	Tastenbelegungs-Anzeige zeigen
 Show player	Player anzeigen
 Show the layout on the game	Layout über dem Spiel anzeigen
 Show touch points	Touchpunkte anzeigen
+Show touches	Berührungen zeigen
 Side	Seite
 Side panels	Seitenpanels
 Size	Größe
@@ -347,9 +376,12 @@ Theme	Design
 There are changes. Press Exit again to throw them away.	Es gibt Änderungen. Tippe erneut auf „Beenden“, um sie zu verwerfen.
 There is only one look area	Es gibt nur einen Blickbereich
 There is only one move stick	Es gibt nur einen Bewegungs-Stick
+This game	Dieses Spiel
 This game is not installed	Dieses Spiel ist nicht installiert
 This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	Diese Methode braucht ADB-Kopplung in der App, die es in dieser Version nicht gibt. Nutze stattdessen Shizuku: Mit dem Drahtlosen Debugging (Android 11 oder neuer) startet es auch ohne Computer.
+This shows when you open a game from Gamespace (or switch on Side panels).	Das erscheint, wenn du ein Spiel aus Gamespace öffnest (oder die Seitenpanels einschaltest).
 Time	Zeit
+Time for a break	Zeit für eine Pause
 Toolbox	Toolbox
 Tools	Werkzeuge
 Turn the screen to landscape while mapping (like a game booster)	Bildschirm beim Zuordnen ins Querformat drehen (wie ein Game-Booster)
@@ -363,6 +395,7 @@ Use a mouse and keyboard in your games, like on a computer: keys and clicks beco
 Volume +	Lautstärke +
 Volume -	Lautstärke -
 White	Weiß
+Wi-Fi is not available	WLAN ist nicht verfügbar
 Wireless activation	Drahtlose Aktivierung
 Works with the music player that shows a media notification, Rofpalys included.	Funktioniert mit Musikplayern, die eine Medienbenachrichtigung zeigen, auch Rofpalys.
 Yellow	Gelb
@@ -372,6 +405,7 @@ cross	Kreuz
 dot	Punkt
 hold	halten
 loop	Schleife
+min	Min.
 off	aus
 on	an
 press	drücken

@@ -21,20 +21,30 @@ Add your first game	첫 게임을 추가하세요
 Add your games here. PLAY starts the mapping with the game's profile and opens the game.	여기에 게임을 추가하세요. ‘플레이’를 누르면 해당 게임의 프로필로 매핑을 시작하고 게임을 엽니다.
 Add your games in the app first (Game tab).	먼저 앱에서 게임을 추가하세요(게임 탭).
 Added	추가됨
+All games	모든 게임
 Allow	허용
 Allow "Display over other apps" first	먼저 ‘다른 앱 위에 표시’를 허용하세요
 Allow Kyto Mouse Pro in Shizuku	Shizuku에서 Kyto Mouse Pro 허용
 Allow song info	곡 정보 허용
 An independent app. Not affiliated with any other mouse-mapping app.	독립 앱입니다. 다른 마우스 매핑 앱과 관련이 없습니다.
+Aurora	오로라
 Auto tap	자동 탭
+Auto-boost	자동 부스트
+Auto-boost off	자동 부스트 꺼짐
+Auto-boost on: when a game opens from Gamespace, RAM is cleaned and performance mode and do not disturb start (needs the server)	자동 부스트 켜짐: Gamespace에서 게임을 열면 RAM 정리, 성능 모드, 방해 금지가 시작됩니다 (서버 필요)
 Back	뒤로
 Back to lobby (pointer)	로비로 돌아가기 (포인터)
+Background	배경
 Basic settings	기본 설정
 Black / Blue	블랙 / 블루
 Black / Red	블랙 / 레드
+Black hole	블랙홀
 Block pop-ups	팝업 차단
 Blue	파란색
 Booster	부스터
+Break reminder	휴식 알림
+Break reminder every	휴식 알림 간격
+Break reminder off	휴식 알림 꺼짐
 Button	버튼
 Button mode	버튼 모드
 CONNECTED	연결됨
@@ -66,9 +76,12 @@ Copied	복사됨
 Copy	복사
 Could not connect to Shizuku	Shizuku에 연결할 수 없습니다
 Could not start	시작할 수 없습니다
+Crimson	크림슨
 Cross	십자
 Crosshair	조준점
+Crosshair position	조준점 위치
 Cyan	청록색
+Cyber blue	사이버 블루
 Delete	삭제
 Diagnostics	진단
 Display over other apps: allowed	다른 앱 위에 표시: 허용됨
@@ -77,6 +90,7 @@ Do not disturb	방해 금지
 Done	완료
 Dot	점
 Down	아래
+Drag or use the arrows	끌거나 화살표를 사용하세요
 Drag the buttons to where they are in your game. Tap one to select it.	버튼을 게임 속 위치로 끌어다 놓으세요. 탭하면 선택됩니다.
 Drag the circle to where the mouse button should touch.	마우스 버튼이 터치할 위치로 원을 끌어다 놓으세요.
 Drag the circle to where the swipe starts and the small ring to where it ends.	원을 스와이프 시작 위치로, 작은 링을 끝나는 위치로 끌어다 놓으세요.
@@ -90,12 +104,15 @@ Edit layout (opens in 5 s)	레이아웃 편집 (5초 후 열림)
 Every	간격
 Exit	나가기
 Export	내보내기
+Eye care	눈 보호
+Eye care off	눈 보호 꺼짐
 F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 이전 곡, F8 재생 / 일시정지, F9 다음 곡, F10 볼륨 -, F11 볼륨 +, F12 음소거.
 FPS view	FPS 시점
 Floating music	플로팅 음악
 Four keys move your character	키 네 개로 캐릭터 이동
 Free look	자유 시점
 Game	게임
+Game HUD	게임 HUD
 Games	게임
 Gamespace	Gamespace
 Gap	틈
@@ -146,6 +163,9 @@ Lobby first: pointer in the lobby, camera in the match	로비로 시작: 로비�
 Lock rotation	회전 잠금
 Look sensitivity X	시점 감도 X
 Look sensitivity Y	시점 감도 Y
+Low-latency Wi-Fi	저지연 Wi-Fi
+Low-latency Wi-Fi off	저지연 Wi-Fi 꺼짐
+Low-latency Wi-Fi on (depends on the phone and the Wi-Fi, works while the screen is on)	저지연 Wi-Fi 켜짐 (기기와 Wi-Fi에 따라 다르며, 화면이 켜져 있을 때 작동합니다)
 Macro	매크로
 Macros	매크로
 Mapping is off	매핑이 꺼져 있습니다
@@ -153,6 +173,8 @@ Mapping is on. Press ` to pause.	매핑이 켜져 있습니다. `를 누르면 �
 Mapping paused	매핑이 일시정지되었습니다
 Match	매치
 Match: no pointer. Moving the mouse moves the screen like a finger.	매치: 포인터 없음. 마우스를 움직이면 손가락처럼 화면이 움직입니다.
+Middle: safe area	중앙: 안전 영역
+Middle: screen	중앙: 화면 전체
 Mobile PC	Mobile PC
 Mouse	마우스
 Mouse Pro	Mouse Pro
@@ -170,7 +192,9 @@ Music	음악
 Music app	음악 앱
 Music keys in the game	게임 중 음악 키
 Mute	음소거
+Mute media	미디어 음소거
 Name	이름
+Nebula	성운
 Needs a one-time step from a computer	컴퓨터에서 한 번 설정해야 합니다
 Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	루팅된 휴대전화(Magisk, KernelSU 등)가 필요합니다. ‘서버 시작’을 누르면 루트 관리자가 한 번 물어봅니다. 서버는 중지하거나 휴대전화를 다시 시작할 때까지 계속 실행됩니다.
 Never played	플레이 기록 없음
@@ -208,6 +232,9 @@ Performance mode on (depends on the phone)	성능 모드 켜짐 (기기에 따�
 Permissions	권한
 Picture	그림
 Picture saved	그림이 저장되었습니다
+Ping meter	핑 표시
+Ping meter off	핑 표시 꺼짐
+Ping meter on (a short connection to a public server every few seconds)	핑 표시 켜짐 (몇 초마다 공용 서버에 짧게 연결합니다)
 Pink	분홍색
 Play	플레이
 Play / pause	재생 / 일시정지
@@ -245,6 +272,7 @@ Recording saved in Movies/KytoGamespace	녹화 파일이 Movies/KytoGamespace에
 Red	빨간색
 Remove from Gamespace	Gamespace에서 제거
 Rename	이름 변경
+Reset	초기화
 Resume	계속
 Reverse	반전
 Right	오른쪽
@@ -280,6 +308,7 @@ Show keymap indicator	키맵 표시기 보이기
 Show player	플레이어 표시
 Show the layout on the game	게임 위에 레이아웃 표시
 Show touch points	터치 지점 표시
+Show touches	터치 표시
 Side	측면
 Side panels	사이드 패널
 Size	크기
@@ -347,9 +376,12 @@ Theme	테마
 There are changes. Press Exit again to throw them away.	변경 사항이 있습니다. 버리려면 ‘나가기’를 한 번 더 누르세요.
 There is only one look area	시점 영역은 하나만 있을 수 있습니다
 There is only one move stick	이동 스틱은 하나만 있을 수 있습니다
+This game	이 게임
 This game is not installed	이 게임이 설치되어 있지 않습니다
 This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	이 방법은 앱 안에서 ADB 페어링이 필요한데 이 버전에는 없습니다. 대신 Shizuku를 사용하세요. 무선 디버깅(Android 11 이상)으로 컴퓨터 없이도 시작할 수 있습니다.
+This shows when you open a game from Gamespace (or switch on Side panels).	Gamespace에서 게임을 열거나 사이드 패널을 켜면 표시됩니다.
 Time	시간
+Time for a break	쉬어 갈 시간이에요
 Toolbox	툴박스
 Tools	도구
 Turn the screen to landscape while mapping (like a game booster)	매핑하는 동안 화면을 가로로 전환 (게임 부스터처럼)
@@ -363,6 +395,7 @@ Use a mouse and keyboard in your games, like on a computer: keys and clicks beco
 Volume +	볼륨 +
 Volume -	볼륨 -
 White	흰색
+Wi-Fi is not available	Wi-Fi를 사용할 수 없습니다
 Wireless activation	무선 활성화
 Works with the music player that shows a media notification, Rofpalys included.	미디어 알림을 표시하는 음악 플레이어에서 작동합니다(Rofpalys 포함).
 Yellow	노란색
@@ -372,6 +405,7 @@ cross	십자
 dot	점
 hold	누르고 있기
 loop	반복
+min	분
 off	꺼짐
 on	켜짐
 press	누르기

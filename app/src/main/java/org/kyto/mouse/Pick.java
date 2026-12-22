@@ -99,6 +99,78 @@ final class Pick {
         return dlg;
     }
 
+    /** The five backgrounds, each as a small picture. Choosing one saves it (Store number "gs_bg") and runs `changed`. */
+    static void backdrops(final Activity a, final Runnable changed) {
+        final float d = a.getResources().getDisplayMetrics().density;
+        final Store store = Store.get(a);
+        final Dialog dlg = new Dialog(a);
+        dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(card(a, 0xFF0E0A18, Hole.AMBER, 14));
+        box.setPadding(Math.round(16 * d), Math.round(12 * d), Math.round(16 * d), Math.round(10 * d));
+        TextView t = new TextView(a);
+        t.setText(T.s("Background"));
+        t.setTextColor(Hole.AMBER);
+        t.setTextSize(17);
+        t.setTypeface(Hole.head());
+        t.setPadding(0, 0, 0, Math.round(8 * d));
+        box.addView(t);
+        LinearLayout row = new LinearLayout(a);
+        int now = store.num("gs_bg", 0);
+        for (int i = 0; i < Hole.BACKDROPS.length; i++) {
+            final int idx = i;
+            LinearLayout col = new LinearLayout(a);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER_HORIZONTAL);
+            col.setPadding(Math.round(5 * d), 0, Math.round(5 * d), 0);
+            View pic = new View(a);
+            pic.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                    new Hole.Backdrop(a, i), card(a, Color.TRANSPARENT, i == now ? Hole.AMBER2 : 0xFF3A3050, 10)}));
+            col.addView(pic, new LinearLayout.LayoutParams(Math.round(104 * d), Math.round(62 * d)));
+            TextView n = new TextView(a);
+            n.setText(T.s(Hole.BACKDROPS[i]));
+            n.setTextSize(12);
+            n.setTextColor(i == now ? Hole.AMBER2 : Hole.DIM);
+            n.setPadding(0, Math.round(4 * d), 0, 0);
+            col.addView(n);
+            col.setClickable(true);
+            col.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    store.setNum("gs_bg", idx);
+                    dlg.dismiss();
+                    if (changed != null) changed.run();
+                }
+            });
+            row.addView(col);
+        }
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(a);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        box.addView(hs, new LinearLayout.LayoutParams(-1, -2));
+        TextView close = new TextView(a);
+        close.setText(T.s("Done"));
+        close.setTextColor(Hole.DIM);
+        close.setTextSize(14);
+        close.setGravity(Gravity.END);
+        close.setPadding(0, Math.round(10 * d), Math.round(6 * d), Math.round(4 * d));
+        close.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dlg.dismiss();
+            }
+        });
+        box.addView(close, new LinearLayout.LayoutParams(-1, -2));
+        dlg.setContentView(box);
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setLayout(Math.min(Math.round(620 * d), a.getResources().getDisplayMetrics().widthPixels - Math.round(40 * d)), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        dlg.show();
+    }
+
     /** The language list. `changed` runs after a new language is chosen (the screen rebuilds itself there). */
     static void language(final Activity a, final Runnable changed) {
         String[] names = new String[T.LANGS.length];

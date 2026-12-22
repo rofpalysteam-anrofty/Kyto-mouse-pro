@@ -78,7 +78,7 @@ public class StartActivity extends Activity {
 
     private void build() {
         FrameLayout root = new FrameLayout(this);
-        root.setBackground(Hole.background());
+        root.setBackground(Hole.background(this));
 
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -177,9 +177,34 @@ public class StartActivity extends Activity {
                 });
             }
         });
+        // ---- the background button, then the language button, top right
+        final FrameLayout rootRef = root;
+        FrameLayout pal = new FrameLayout(this);
+        pal.setBackground(Pick.card(this, 0xFF120C1E, Hole.EDGE, 18));
+        ImageView pi = new ImageView(this);
+        pi.setImageDrawable(new Hole.Icon(Hole.Icon.PALETTE, Hole.AMBER2));
+        pal.addView(pi, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
+        pal.setClickable(true);
+        pal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Pick.backdrops(StartActivity.this, new Runnable() {
+                    @Override
+                    public void run() {
+                        rootRef.setBackground(Hole.background(StartActivity.this));
+                    }
+                });
+            }
+        });
+        LinearLayout topRight = new LinearLayout(this);
+        topRight.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(36), dp(36));
+        pl.rightMargin = dp(8);
+        topRight.addView(pal, pl);
+        topRight.addView(lang, new LinearLayout.LayoutParams(-2, -2));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
         lp.setMargins(0, dp(12), dp(18), 0);
-        root.addView(lang, lp);
+        root.addView(topRight, lp);
 
         setContentView(root);
     }
