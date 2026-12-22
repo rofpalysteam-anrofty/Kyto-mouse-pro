@@ -2,6 +2,13 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.6.1] - 2026-12-22 - Every text in all six languages
+
+### Added
+- Chinese, Japanese, Korean and German now cover **every** text of the app (about 380 texts and the "How to use" help), not only the new Gamespace ones. English stays the default.
+- A **Language** button in Mobile PC > Settings > Theme (the start screen and Gamespace already had a globe button).
+- The help text now explains Gamespace and what to do when Android sees the mouse but the helper cannot read it.
+
 ## [0.6.0] - 2026-12-22 - Gamespace, the start screen and six languages
 
 Not tested on a real phone by the author. Everything below was written and checked by the automatic build, not by playing a game. Please say what works and what does not.

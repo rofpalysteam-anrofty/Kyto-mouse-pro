@@ -1,79 +1,385 @@
 # Kyto Mouse Pro - ja. One line per text: English, a tab, the translation (\n = new line).
+1. Install Shizuku.\n2. Open Shizuku and start it. Android 11 or newer: turn on Wireless debugging in Developer options and follow the steps inside Shizuku. Older Android: use a computer and the command that Shizuku shows.\n3. Come back here and press Allow in Shizuku.\n4. Plug in your mouse and keyboard, then press Start.	1. Shizuku をインストールします。\n2. Shizuku を開いて起動します。Android 11 以降：開発者向けオプションで「ワイヤレスデバッグ」をオンにし、Shizuku の手順に従ってください。それより古い Android：パソコンで Shizuku に表示されるコマンドを実行します。\n3. ここに戻り、Shizuku で「許可」を押します。\n4. マウスとキーボードを接続して「開始」を押します。
+1. Turn on Developer options (Settings > About phone > tap Build number 7 times) and turn on USB debugging.\n2. Connect the phone to your computer with the cable and allow USB debugging on the phone.\n3. On the computer open a terminal where adb is installed and run this command:	1. 開発者向けオプションをオンにし（設定 > デバイス情報 > ビルド番号を7回タップ）、USBデバッグをオンにします。\n2. ケーブルでスマートフォンをパソコンにつなぎ、スマートフォンでUSBデバッグを許可します。\n3. adb がインストールされたパソコンでターミナルを開き、次のコマンドを実行します：
+4. When it says the server started, unplug the cable and plug in your mouse and keyboard (OTG). Then press Check connection and Start.\nAfter you restart the phone, do steps 2 and 3 again.	4. サーバーが起動したと表示されたらケーブルを抜き、マウスとキーボード（OTG）を接続します。その後「接続を確認」と「開始」を押します。\nスマートフォンを再起動した後は、手順2と3をやり直してください。
+A key for music, volume, Home or Back	音楽・音量・ホーム・戻る用のキー
+A key runs a series of touches	1つのキーで一連のタッチを実行
+A key slides a finger from one spot to another	1つのキーで指をある場所から別の場所へスライド
+A key touches a spot on the screen	1つのキーで画面上の一点をタッチ
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	ゲームの上に浮かぶ小さなプレイヤー。曲名・ジャケット・進行状況・ボタンを表示します。好きな場所にドラッグでき、タップで開きます。
+Action	アクション
+Activation	有効化
+Activation method	有効化の方法
+Add a key	キーを追加
+Add component	コンポーネントを追加
+Add game	ゲームを追加
 Add games	ゲームを追加
 Add games to Gamespace	Gamespace にゲームを追加
+Add macro	マクロを追加
+Add the usual keys (F7 - F12)	よく使うキーを追加（F7 - F12）
 Add your first game	最初のゲームを追加しましょう
+Add your games here. PLAY starts the mapping with the game's profile and opens the game.	ここにゲームを追加します。「プレイ」を押すと、そのゲームのプロファイルでマッピングを開始し、ゲームを開きます。
+Add your games in the app first (Game tab).	先にアプリでゲームを追加してください（ゲームタブ）。
+Added	追加しました
+Allow	許可
+Allow "Display over other apps" first	先に「他のアプリの上に重ねて表示」を許可してください
+Allow Kyto Mouse Pro in Shizuku	Shizuku で Kyto Mouse Pro を許可
 Allow song info	曲情報を許可
+An independent app. Not affiliated with any other mouse-mapping app.	独立したアプリです。他のマウスマッピングアプリとは無関係です。
+Auto tap	オートタップ
+Back	戻る
+Back to lobby (pointer)	ロビーに戻る（ポインター）
+Basic settings	基本設定
+Black / Blue	ブラック / ブルー
+Black / Red	ブラック / レッド
 Block pop-ups	ポップアップをブロック
+Blue	青
 Booster	ブースター
+Button	ボタン
+Button mode	ボタンモード
+CONNECTED	接続済み
+Cable / Computer activation	ケーブル / パソコンでの有効化
+Cancel	キャンセル
+Change method	方法を変更
+Check connection	接続を確認
+Choose Home for the pointer or Match for the camera.	ポインターなら「Home」、カメラなら「Match」を選んでください。
+Choose a picture first: Settings > Pointer	先に画像を選んでください：設定 > ポインター
+Choose a picture for the pointer	ポインターの画像を選ぶ
+Choose from list	リストから選択
+Choose how Kyto Mouse Pro gets the rights to read the mouse and keyboard and to touch the screen. You can change it later in Settings > Activation method.	Kyto Mouse Pro がマウスとキーボードを読み取り、画面をタッチするための権限を得る方法を選びます。後から「設定 > 有効化の方法」で変更できます。
 Choose how to activate first (Mobile PC).	先に有効化の方法を選んでください（Mobile PC）。
 Choose how to use it	使い方を選んでください
+Choose music app	音楽アプリを選ぶ
 Choose the profile for this game	このゲームのプロファイルを選ぶ
 Circle	円
 Clean RAM	RAMクリーン
 Cleaning ...	クリーニング中…
+Close	閉じる
+Colour	色
+Components	コンポーネント
+Components: tap, swipe, mouse wheel, joystick, FPS view, free look, skill aim, auto tap, action (music, Home, Back), recoil control, macro.	コンポーネント：タップ、スワイプ、マウスホイール、ジョイスティック、FPS 視点、フリールック、スキルエイム、オートタップ、アクション（音楽・ホーム・戻る）、反動制御、マクロ。
+Connected	接続済み
+Connecting ...	接続中…
+Connecting to Shizuku ...	Shizuku に接続中…
+Controls the song that is playing now. It works with Rofpalys and with any player that shows a media notification.	今再生中の曲を操作します。Rofpalys と、メディア通知を表示するすべてのプレイヤーで使えます。
+Copied	コピーしました
+Copy	コピー
+Could not connect to Shizuku	Shizuku に接続できませんでした
+Could not start	開始できませんでした
 Cross	十字
 Crosshair	クロスヘア
+Cyan	シアン
+Delete	削除
+Diagnostics	診断
+Display over other apps: allowed	他のアプリの上に重ねて表示：許可済み
+Display over other apps: not allowed	他のアプリの上に重ねて表示：未許可
 Do not disturb	サイレント
 Done	完了
 Dot	ドット
+Down	下
+Drag the buttons to where they are in your game. Tap one to select it.	ボタンをゲーム内の位置までドラッグしてください。タップで選択します。
+Drag the circle to where the mouse button should touch.	円をマウスボタンでタッチしたい位置にドラッグしてください。
+Drag the circle to where the swipe starts and the small ring to where it ends.	円をスワイプの開始位置に、小さなリングを終了位置にドラッグしてください。
+Drag to move	ドラッグして移動
+Duplicate	複製
 Edge bars	エッジバー
+Edit	編集
+Edit keymap	キーマップを編集
+Edit layout	レイアウトを編集
+Edit layout (opens in 5 s)	レイアウトを編集（5秒後に開く）
+Every	間隔
+Exit	終了
+Export	エクスポート
+F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 前の曲、F8 再生 / 一時停止、F9 次の曲、F10 音量 -、F11 音量 +、F12 ミュート。
+FPS view	FPS 視点
 Floating music	フローティング音楽
+Four keys move your character	4つのキーでキャラクターを動かす
+Free look	フリールック
+Game	ゲーム
+Games	ゲーム
 Gamespace	Gamespace
 Gap	中抜き
+Get Rofpalys	Rofpalys を入手
+Get Shizuku	Shizuku を入手
+Green	緑
+Help	ヘルプ
 Hide crosshair	クロスヘアを隠す
 Hide player	プレイヤーを隠す
+Highest mouse polling rate (Hz)	マウスの最大ポーリングレート（Hz）
+Hold a key to look around with a second finger	キーを押している間、2本目の指で周りを見回す
+Hold a key, aim with the mouse, let go to cast	キーを押し、マウスで狙い、離して発動
+Home	ホーム
+Home screen	ホーム画面
+Home: the normal pointer. Left click taps.	ホーム：通常のポインター。左クリックでタップします。
+How to use\n1. In Settings choose an activation method and finish its steps (the dot turns green).\n2. Plug in your mouse and keyboard with an OTG adapter.\n3. In the Game tab add your game and press Play (or press Start and open the game yourself).\n4. Tap the round K button over the game, choose Edit keymap, then + Add component to put the buttons where they are in your game.\n5. Press the pause key (` by default) to give the mouse and keyboard back to Android, press it again to continue. Hold the pointer key (Left Alt) to get a pointer and click on the screen.\n\nGamespace\n- On the start screen choose GameSpace. Add your games with +, pick one and press Start game: the mouse mapping and the side panels start, then the game opens.\n- In the game, swipe in from the left or right edge of the screen to open the panels (tools, brightness, volume, crosshair, Home / Match).\n- Floating music: Music tab, or the music tool in the panel. Allow notification access once so that it can show the song.\n\nGood to know\n- If the mouse also moves a pointer in Android while mapping, taking the mouse away from Android did not work on your phone (see Diagnostics, line grab).\n- If Diagnostics says Android sees the mouse but the server cannot read it, press Stop and Start in the Game tab once, and plug the mouse in again.\n- The music buttons work with a player that shows a media notification (Rofpalys included).\n- Some online games ban accounts that use mouse and keyboard tools. Use this only where it is allowed. The risk is yours.\n- If something does nothing, open Diagnostics (Game tab), copy the text and send it to the developer.	使い方\n1. 「設定」で有効化の方法を選び、手順を完了します（点が緑になります）。\n2. OTG アダプターでマウスとキーボードを接続します。\n3. ゲームタブでゲームを追加し、「プレイ」を押します（または「開始」を押して自分でゲームを開きます）。\n4. ゲーム上の丸い K ボタンをタップし、「キーマップを編集」→「+ コンポーネントを追加」で、ゲーム内の位置にボタンを置きます。\n5. 一時停止キー（初期値は `）でマウスとキーボードを Android に戻し、もう一度押すと再開します。ポインターキー（左 Alt）を押している間はポインターが表示され、画面をクリックできます。\n\nGamespace\n- 開始画面で GameSpace を選びます。+ でゲームを追加し、1つ選んで「ゲーム開始」を押すと、マウスマッピングとサイドパネルが始まり、ゲームが開きます。\n- ゲーム中に画面の左端または右端から内側へスワイプすると、パネル（ツール、明るさ、音量、クロスヘア、Home / Match）が開きます。\n- フローティング音楽：音楽タブ、またはパネルの音楽ツール。通知へのアクセスを一度許可すると曲が表示されます。\n\nご注意\n- マッピング中もマウスが Android のポインターを動かす場合、お使いの端末では Android からマウスを切り離せていません（診断の grab の行を参照）。\n- 診断に「Android にはマウスが見えているがサーバーが読み取れない」と出たら、ゲームタブで「停止」→「開始」を一度行い、マウスを挿し直してください。\n- 音楽ボタンは、メディア通知を表示するプレイヤー（Rofpalys を含む）で動作します。\n- 一部のオンラインゲームでは、マウスやキーボードのツールを使うアカウントが禁止されます。許可されているゲームでのみ使い、自己責任でお使いください。\n- 何も起きないときは、診断（ゲームタブ）を開き、テキストをコピーして開発者に送ってください。
+Import	インポート
+In the game, the round K button opens the side menu: profile, keymap, settings, typing, music, task manager.	ゲーム中、丸い K ボタンでサイドメニューが開きます：プロファイル、キーマップ、設定、入力、音楽、タスクマネージャー。
+In the lobby the mouse moves a pointer and clicks. Walking (W A S D) or this key starts the match: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too.	ロビーではマウスでポインターを動かしてクリックします。歩く（W A S D）かこのキーでマッチが始まります。ポインターが消え、マウスが画面上の指のようにカメラを回します。ボールメニューでも切り替えられます。
+Indicator clearness	インジケーターの濃さ
+Indicator colour	インジケーターの色
+Items	項目
+Joystick	ジョイスティック
+Keep at least one profile	プロファイルを最低1つ残してください
 Keep screen on	画面を点灯したままにする
+Keep the indicators during the match (otherwise they fade away)	マッチ中もインジケーターを残す（オフにすると薄れて消えます）
+Key	キー
+Keyboard key	キーボードのキー
+Keyboard: Android sees it, but the server cannot read it yet	キーボード：Android には見えていますが、サーバーはまだ読み取れません
+Keyboard: connect the server first	キーボード：先にサーバーに接続してください
+Keyboard: connected	キーボード：接続済み
+Keyboard: not found. Plug it in with an OTG adapter.	キーボード：見つかりません。OTG アダプターで接続してください。
+Keymap	キーマップ
+Keymap settings	キーマップ設定
+Keys	キー
 Language	言語
+Layout editor	レイアウトエディター
+Layout saved	レイアウトを保存しました
+Left	左
 Left bar	左バー
+Left mouse button	マウスの左ボタン
+Legacy mode starts the server through the Shizuku shell instead of Shizuku's user service. Use it if the normal Shizuku mode does not connect on your phone.	レガシーモードは、Shizuku のユーザーサービスではなく Shizuku のシェル経由でサーバーを起動します。通常の Shizuku モードで接続できない場合に使ってください。
+Lift the look finger after (ms)	視点の指を離すまでの時間（ms）
+Loading ...	読み込み中…
 Lobby	ロビー
+Lobby / match key	ロビー / マッチ切り替えキー
+Lobby first: pointer in the lobby, camera in the match	ロビーから開始：ロビーではポインター、マッチではカメラ
 Lock rotation	回転をロック
+Look sensitivity X	視点感度 X
+Look sensitivity Y	視点感度 Y
+Macro	マクロ
+Macros	マクロ
+Mapping is off	マッピングはオフです
+Mapping is on. Press ` to pause.	マッピングはオンです。` キーで一時停止します。
+Mapping paused	マッピングを一時停止しました
 Match	マッチ
+Match: no pointer. Moving the mouse moves the screen like a finger.	マッチ：ポインターなし。マウスを動かすと指のように画面が動きます。
 Mobile PC	Mobile PC
+Mouse	マウス
 Mouse Pro	Mouse Pro
+Mouse button	マウスボタン
 Mouse mapping	マウスマッピング
 Mouse mapping is off	マウスマッピングはオフです
 Mouse mapping is ready	マウスマッピングの準備ができました
 Mouse mode	マウスモード
+Mouse wheel	マウスホイール
+Mouse: Android sees it, but the server cannot read it yet	マウス：Android には見えていますが、サーバーはまだ読み取れません
+Mouse: connect the server first	マウス：先にサーバーに接続してください
+Mouse: connected	マウス：接続済み
+Mouse: not found. Plug it in with an OTG adapter.	マウス：見つかりません。OTG アダプターで接続してください。
+Music	音楽
+Music app	音楽アプリ
+Music keys in the game	ゲーム中の音楽キー
+Mute	ミュート
+Name	名前
+Needs a one-time step from a computer	パソコンでの初回手順が必要です
+Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	root 化されたスマートフォンが必要です（Magisk、KernelSU など）。「サーバーを起動」を押すと、root 管理アプリが一度確認します。サーバーは停止するか再起動するまで動き続けます。
 Never played	未プレイ
+New	新規
+Next song	次の曲
 No game yet	ゲームがありません
+No keys yet. A key can play / pause, change the song or the volume while you play.	キーはまだありません。プレイ中にキーで再生 / 一時停止、曲の切り替え、音量調整ができます。
+No limit	制限なし
+No music app chosen. Choose one in the app: Music tab.	音楽アプリが選ばれていません。アプリの音楽タブで選んでください。
 No music playing	再生中の音楽はありません
+No server found. Start it first.	サーバーが見つかりません。先に起動してください。
+No typing key	入力キーなし
+Not available in this version	このバージョンでは利用できません
+Nothing here yet. Press + Add component.	ここにはまだ何もありません。「+ コンポーネントを追加」を押してください。
+Notifications: allowed	通知：許可済み
+Notifications: not allowed	通知：未許可
+OFFLINE	オフライン
+OK	OK
+Only the left or the right mouse button	マウスの左ボタンか右ボタンだけ
+Opacity	不透明度
+Open Diagnostics in Tools.	「ツール」で診断を開いてください。
+Open Shizuku	Shizuku を開く
+Open music app	音楽アプリを開く
 Open the last choice next time without asking	次回から確認せず前回の選択を開く
+Open your game now. The editor appears over it in 5 seconds.	今すぐゲームを開いてください。5秒後にエディターがその上に表示されます。
+Options	オプション
+Other	その他
+Other method	他の方法
+Paste a profile here	ここにプロファイルを貼り付け
+Pause	一時停止
+Pause key	一時停止キー
 Performance	パフォーマンス
 Performance mode off	パフォーマンスモードをオフにしました
 Performance mode on (depends on the phone)	パフォーマンスモードをオンにしました（機種によります）
+Permissions	権限
+Picture	画像
+Picture saved	画像を保存しました
+Pink	ピンク
+Play	プレイ
+Play / pause	再生 / 一時停止
+Play mobile games with a mouse and keyboard, like on a PC.	パソコンのように、マウスとキーボードでスマホゲームを遊べます。
+Pointer	ポインター
+Pointer colour	ポインターの色
+Pointer key	ポインターキー
+Pointer key works as	ポインターキーの動作
+Pointer size	ポインターのサイズ
+Pointer size follows the screen	ポインターのサイズを画面に合わせる
+Pointer speed	ポインター速度
+Pointer style	ポインターのスタイル
+Press Start first	先に「開始」を押してください
+Press a key on your keyboard	キーボードのキーを押してください
+Press a key or a mouse button	キーまたはマウスボタンを押してください
+Press the button. The counter must go up by one although you do not touch the pad.	ボタンを押してください。パッドに触れていなくてもカウンターが1つ増えるはずです。
+Press the key for DOWN	「下」のキーを押してください
+Press the key for LEFT	「左」のキーを押してください
+Press the key for RIGHT	「右」のキーを押してください
+Press the key for UP	「上」のキーを押してください
+Press the key or the mouse button now ...	今すぐキーまたはマウスボタンを押してください…
+Press the key that fires (for example the left mouse button)	発射のキーを押してください（例：マウスの左ボタン）
+Press the key that stops the macro	マクロを止めるキーを押してください
+Preview	プレビュー
+Previous song	前の曲
+Profile	プロファイル
+Profile copied to the clipboard	プロファイルをクリップボードにコピーしました
+Pulls the camera down while you fire	発射中にカメラを下へ引く
 RAM cleaned	RAMをクリーニングしました
+Recent apps	最近使ったアプリ
+Recoil control	反動制御
 Record	録画
 Recording (3 minutes at most). Open this tool again to stop.	録画中（最長3分）。止めるにはこのツールをもう一度開いてください。
 Recording saved in Movies/KytoGamespace	録画を Movies/KytoGamespace に保存しました
+Red	赤
 Remove from Gamespace	Gamespace から削除
+Rename	名前を変更
+Resume	再開
+Reverse	反転
+Right	右
 Right bar	右バー
+Right mouse button	マウスの右ボタン
+Rofpalys is not installed and no other music app is chosen.	Rofpalys がインストールされておらず、他の音楽アプリも選ばれていません。
+Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys は同じ開発者の音楽プレイヤーです。その通知（5.19 以降）がこれらのボタンに応答し、画面オフでも動作します。
+Root activation	root での有効化
+Root permission is asked when you press Start	「開始」を押すと root 権限を求められます
+Root was refused or is not available	root が拒否されたか、利用できません
+Runs	実行方法
+Save	保存
 Screenshot	スクリーンショット
 Screenshot saved in Pictures/KytoGamespace	スクリーンショットを Pictures/KytoGamespace に保存しました
+Script	スクリプト
 Search	検索
+Select	選択
+Select a button first	先にボタンを選択してください
 Selected game	選択中のゲーム
+Send test tap	テストタップを送信
+Sensitivity	感度
+Settings	設定
+Setup	セットアップ
+Setup steps	セットアップ手順
+Shizuku is installed but not running	Shizuku はインストール済みですが起動していません
+Shizuku is not installed	Shizuku がインストールされていません
+Shizuku is not ready	Shizuku の準備ができていません
+Shizuku is not ready: keys cannot be learned	Shizuku の準備ができていません：キーを登録できません
+Shizuku is ready	Shizuku の準備ができました
+Shizuku needs your permission	Shizuku の許可が必要です
 Show crosshair	クロスヘアを表示
+Show keymap indicator	キーマップのインジケーターを表示
 Show player	プレイヤーを表示
+Show the layout on the game	ゲーム上にレイアウトを表示
+Show touch points	タッチポイントを表示
+Side	サイド
 Side panels	サイドパネル
+Size	サイズ
+Skill aim	スキルエイム
+Start	開始
 Start game	ゲーム開始
 Start it in Mobile PC (Game tab).	Mobile PC（ゲームタブ）で開始してください。
+Start match (mouse turns the camera)	マッチ開始（マウスでカメラを回す）
+Start server	サーバーを起動
 Start the server, or allow Do not disturb access for this app.	サーバーを起動するか、このアプリに「サイレントモード」のアクセスを許可してください。
+Status	状態
+Status: lobby (pointer)	状態：ロビー（ポインター）
+Status: mapping (game mode)	状態：マッピング中（ゲームモード）
+Status: off	状態：オフ
+Status: paused	状態：一時停止中
+Status: pointer mode	状態：ポインターモード
+Status: typing with the keyboard	状態：キーボードで入力中
+Stop	停止
+Stop asks Android to close the game completely (like Force stop in the app settings).	「停止」は Android にゲームを完全に終了させます（アプリ設定の「強制停止」と同じ）。
+Stop key	停止キー
+Stop mapping	マッピングを停止
+Stop music	音楽を停止
 Stop panels	パネルを停止
 Stop recording	録画を停止
+Stop server	サーバーを停止
+Stopped	停止しました
+Style	スタイル
+Swipe	スワイプ
 Swipe in from the edge of the screen to open the panels	画面の端から内側へスワイプするとパネルが開きます
+Take the keyboard away from Android while mapping	マッピング中は Android からキーボードを切り離す
+Take the mouse away from Android while mapping	マッピング中は Android からマウスを切り離す
+Tap	タップ
 Tap + to add your games.	+ をタップしてゲームを追加します。
 Tap here to allow notification access (to see the song)	ここをタップして通知へのアクセスを許可（曲を表示するため）
+Tap here, then press a key on your keyboard (for example N): it is used right away	ここをタップしてからキーボードのキー（例：N）を押すと、すぐに使われます
+Tap length (ms)	タップ時間（ms）
 Tap the picture to open the music app	画像をタップすると音楽アプリが開きます
 Tap the ring to clean the RAM	リングをタップしてRAMをクリーニング
+Taps again and again while you hold the key	キーを押している間、何度もタップし続ける
+Task manager	タスクマネージャー
+Test touch	タッチテスト
 That did not work	うまくいきませんでした
+That is not a profile	これはプロファイルではありません
+That key is already used in this profile	そのキーはこのプロファイルで既に使われています
+That picture could not be read	その画像を読み込めませんでした
+The connection to the server was lost	サーバーとの接続が切れました
 The crosshair shows when you open a game from Gamespace (or switch on Side panels).	Gamespace からゲームを開くと（またはサイドパネルをオンにすると）クロスヘアが表示されます。
 The game lobby with tools, side panels over the game and a floating music player.	ツール、ゲーム上のサイドパネル、フローティング音楽プレイヤーを備えたゲームロビー。
 The list is empty.	リストは空です。
+The look area uses the mouse movement	視点エリアはマウスの動きを使います
+The macro taps the middle of the screen. Change its script in the app: Keymap > Macros.	このマクロは画面の中央をタップします。スクリプトはアプリの「キーマップ > マクロ」で変更できます。
 The mouse mapping is not running. Start it with the Mouse mapping switch.	マウスマッピングが動作していません。「マウスマッピング」スイッチで開始してください。
+The mouse turns the camera	マウスでカメラを回す
+The mouse wheel scrolls here. Drag the circle to the place.	マウスホイールはここでスクロールします。円をその場所にドラッグしてください。
 The player is hidden	プレイヤーは非表示です
 The player is showing	プレイヤーを表示中です
 The screen stays on while a game is open from Gamespace (or Side panels is on).	Gamespace からゲームを開いている間（またはサイドパネルがオンの間）、画面は点灯したままになります。
+The server did not come up. See Diagnostics.	サーバーが起動しませんでした。診断を確認してください。
+The server is not ready: keys cannot be learned	サーバーの準備ができていません：キーを登録できません
+The server is not running.	サーバーが動作していません。
+The server is not running. Start it from a computer first (see the steps).	サーバーが動作していません。先にパソコンから起動してください（手順を参照）。
+The server is not running: choose from the list.	サーバーが動作していません：リストから選んでください。
+The wheel scrolls at a spot (zoom, lists)	ホイールで一点をスクロール（ズーム、リスト）
+Theme	テーマ
+There are changes. Press Exit again to throw them away.	変更があります。破棄するにはもう一度「終了」を押してください。
+There is only one look area	視点エリアは1つだけです
+There is only one move stick	移動スティックは1つだけです
+This game is not installed	このゲームはインストールされていません
+This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	この方法にはアプリ内での ADB ペアリングが必要ですが、このバージョンにはありません。代わりに Shizuku を使ってください。ワイヤレスデバッグ（Android 11 以降）ならパソコンなしでも起動できます。
+Time	時間
 Toolbox	ツールボックス
+Tools	ツール
+Turn the screen to landscape while mapping (like a game booster)	マッピング中は画面を横向きにする（ゲームブースターのように）
+Type with keyboard	キーボードで入力
+Type with keyboard key	キーボード入力キー
+Typing: keys go to the game. ESC to leave.	入力中：キーはゲームに送られます。ESC で終了。
+Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	入力中：キーボードの文字がゲーム（チャット）に入力されます。ESC で終了。サイドメニューからも開始できます。
+Use Shizuku	Shizuku を使う
+Use a keyboard key	キーボードのキーを使う
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	パソコンのように、ゲームでマウスとキーボードを使います。キーとクリックがタッチに変わります。
+Volume +	音量 +
+Volume -	音量 -
+White	白
+Wireless activation	ワイヤレスでの有効化
+Works with the music player that shows a media notification, Rofpalys included.	メディア通知を表示する音楽プレイヤーで動作します（Rofpalys を含む）。
+Yellow	黄
+arrow	矢印
+both	両方
+cross	十字
+dot	ドット
+hold	長押し
+loop	ループ
+off	オフ
+on	オン
+press	押す
+press: once. hold: while held. loop: again and again while held. toggle: on / off. release: when you let go. both: on press and on release.	押す：1回。長押し：押している間。ループ：押している間くり返す。切り替え：オン / オフ。離す：離したとき。両方：押したときと離したとき。
+release	離す
+ring	リング
+selected one	選択中のもの
 song info is not allowed yet	曲情報はまだ許可されていません
 starts	回起動
+tap	タップ
+toggle	切り替え

@@ -1,79 +1,385 @@
 # Kyto Mouse Pro - de. One line per text: English, a tab, the translation (\n = new line).
+1. Install Shizuku.\n2. Open Shizuku and start it. Android 11 or newer: turn on Wireless debugging in Developer options and follow the steps inside Shizuku. Older Android: use a computer and the command that Shizuku shows.\n3. Come back here and press Allow in Shizuku.\n4. Plug in your mouse and keyboard, then press Start.	1. Installiere Shizuku.\n2. Öffne Shizuku und starte es. Android 11 oder neuer: Aktiviere in den Entwickleroptionen das „Drahtlose Debugging“ und folge den Schritten in Shizuku. Ältere Android-Versionen: Führe mit einem Computer den Befehl aus, den Shizuku anzeigt.\n3. Komm hierher zurück und tippe in Shizuku auf „Erlauben“.\n4. Schließe Maus und Tastatur an und tippe dann auf „Starten“.
+1. Turn on Developer options (Settings > About phone > tap Build number 7 times) and turn on USB debugging.\n2. Connect the phone to your computer with the cable and allow USB debugging on the phone.\n3. On the computer open a terminal where adb is installed and run this command:	1. Aktiviere die Entwickleroptionen (Einstellungen > Über das Telefon > siebenmal auf die Build-Nummer tippen) und schalte USB-Debugging ein.\n2. Verbinde das Handy per Kabel mit dem Computer und erlaube das USB-Debugging am Handy.\n3. Öffne am Computer ein Terminal, in dem adb installiert ist, und führe diesen Befehl aus:
+4. When it says the server started, unplug the cable and plug in your mouse and keyboard (OTG). Then press Check connection and Start.\nAfter you restart the phone, do steps 2 and 3 again.	4. Sobald der Server gestartet ist, ziehe das Kabel ab und schließe Maus und Tastatur an (OTG). Tippe dann auf „Verbindung prüfen“ und „Starten“.\nNach einem Neustart des Handys wiederhole die Schritte 2 und 3.
+A key for music, volume, Home or Back	Eine Taste für Musik, Lautstärke, Home oder Zurück
+A key runs a series of touches	Eine Taste führt eine Reihe von Berührungen aus
+A key slides a finger from one spot to another	Eine Taste wischt einen Finger von einer Stelle zur anderen
+A key touches a spot on the screen	Eine Taste berührt eine Stelle auf dem Bildschirm
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	Ein kleiner Player, der über deinem Spiel schwebt: Titel, Bild, Fortschritt und Tasten. Ziehe ihn beliebig, tippe zum Öffnen.
+Action	Aktion
+Activation	Aktivierung
+Activation method	Aktivierungsmethode
+Add a key	Taste hinzufügen
+Add component	Komponente hinzufügen
+Add game	Spiel hinzufügen
 Add games	Spiele hinzufügen
 Add games to Gamespace	Spiele zu Gamespace hinzufügen
+Add macro	Makro hinzufügen
+Add the usual keys (F7 - F12)	Die üblichen Tasten hinzufügen (F7 - F12)
 Add your first game	Füge dein erstes Spiel hinzu
+Add your games here. PLAY starts the mapping with the game's profile and opens the game.	Füge hier deine Spiele hinzu. „Spielen“ startet die Zuordnung mit dem Profil des Spiels und öffnet das Spiel.
+Add your games in the app first (Game tab).	Füge deine Spiele zuerst in der App hinzu (Tab „Game“).
+Added	Hinzugefügt
+Allow	Erlauben
+Allow "Display over other apps" first	Erlaube zuerst „Über anderen Apps anzeigen“
+Allow Kyto Mouse Pro in Shizuku	Kyto Mouse Pro in Shizuku erlauben
 Allow song info	Songinfo erlauben
+An independent app. Not affiliated with any other mouse-mapping app.	Eine unabhängige App. Nicht mit anderen Maus-Zuordnungs-Apps verbunden.
+Auto tap	Auto-Tippen
+Back	Zurück
+Back to lobby (pointer)	Zurück zur Lobby (Zeiger)
+Basic settings	Grundeinstellungen
+Black / Blue	Schwarz / Blau
+Black / Red	Schwarz / Rot
 Block pop-ups	Pop-ups blockieren
+Blue	Blau
 Booster	Booster
+Button	Schaltfläche
+Button mode	Schaltflächenmodus
+CONNECTED	VERBUNDEN
+Cable / Computer activation	Aktivierung per Kabel / Computer
+Cancel	Abbrechen
+Change method	Methode ändern
+Check connection	Verbindung prüfen
+Choose Home for the pointer or Match for the camera.	Wähle Home für den Zeiger oder Match für die Kamera.
+Choose a picture first: Settings > Pointer	Wähle zuerst ein Bild: Einstellungen > Zeiger
+Choose a picture for the pointer	Bild für den Zeiger wählen
+Choose from list	Aus Liste wählen
+Choose how Kyto Mouse Pro gets the rights to read the mouse and keyboard and to touch the screen. You can change it later in Settings > Activation method.	Wähle, wie Kyto Mouse Pro die Rechte zum Lesen von Maus und Tastatur und zum Berühren des Bildschirms erhält. Du kannst das später unter Einstellungen > Aktivierungsmethode ändern.
 Choose how to activate first (Mobile PC).	Wähle zuerst die Aktivierung (Mobile PC).
 Choose how to use it	Wähle, wie du es nutzen willst
+Choose music app	Musik-App wählen
 Choose the profile for this game	Profil für dieses Spiel wählen
 Circle	Kreis
 Clean RAM	RAM bereinigen
 Cleaning ...	Wird bereinigt …
+Close	Schließen
+Colour	Farbe
+Components	Komponenten
+Components: tap, swipe, mouse wheel, joystick, FPS view, free look, skill aim, auto tap, action (music, Home, Back), recoil control, macro.	Komponenten: Tippen, Wischen, Mausrad, Joystick, FPS-Sicht, freier Blick, Skill-Zielen, Auto-Tippen, Aktion (Musik, Home, Zurück), Rückstoßkontrolle, Makro.
+Connected	Verbunden
+Connecting ...	Verbindung wird hergestellt …
+Connecting to Shizuku ...	Verbindung zu Shizuku …
+Controls the song that is playing now. It works with Rofpalys and with any player that shows a media notification.	Steuert den Titel, der gerade läuft. Funktioniert mit Rofpalys und mit jedem Player, der eine Medienbenachrichtigung zeigt.
+Copied	Kopiert
+Copy	Kopieren
+Could not connect to Shizuku	Verbindung zu Shizuku fehlgeschlagen
+Could not start	Start fehlgeschlagen
 Cross	Kreuz
 Crosshair	Fadenkreuz
+Cyan	Cyan
+Delete	Löschen
+Diagnostics	Diagnose
+Display over other apps: allowed	Über anderen Apps anzeigen: erlaubt
+Display over other apps: not allowed	Über anderen Apps anzeigen: nicht erlaubt
 Do not disturb	Nicht stören
 Done	Fertig
 Dot	Punkt
+Down	Unten
+Drag the buttons to where they are in your game. Tap one to select it.	Ziehe die Schaltflächen an die Stelle, wo sie in deinem Spiel sind. Tippe eine an, um sie auszuwählen.
+Drag the circle to where the mouse button should touch.	Ziehe den Kreis dorthin, wo die Maustaste berühren soll.
+Drag the circle to where the swipe starts and the small ring to where it ends.	Ziehe den Kreis dorthin, wo das Wischen beginnt, und den kleinen Ring dorthin, wo es endet.
+Drag to move	Zum Verschieben ziehen
+Duplicate	Duplizieren
 Edge bars	Randleisten
+Edit	Bearbeiten
+Edit keymap	Tastenbelegung bearbeiten
+Edit layout	Layout bearbeiten
+Edit layout (opens in 5 s)	Layout bearbeiten (öffnet in 5 s)
+Every	Alle
+Exit	Beenden
+Export	Exportieren
+F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 zurück, F8 Wiedergabe / Pause, F9 weiter, F10 Lautstärke -, F11 Lautstärke +, F12 stumm.
+FPS view	FPS-Sicht
 Floating music	Schwebende Musik
+Four keys move your character	Vier Tasten bewegen deine Figur
+Free look	Freier Blick
+Game	Game
+Games	Spiele
 Gamespace	Gamespace
 Gap	Lücke
+Get Rofpalys	Rofpalys herunterladen
+Get Shizuku	Shizuku herunterladen
+Green	Grün
+Help	Hilfe
 Hide crosshair	Fadenkreuz ausblenden
 Hide player	Player ausblenden
+Highest mouse polling rate (Hz)	Höchste Mausabtastrate (Hz)
+Hold a key to look around with a second finger	Taste halten, um mit einem zweiten Finger umzuschauen
+Hold a key, aim with the mouse, let go to cast	Taste halten, mit der Maus zielen, loslassen zum Auslösen
+Home	Home
+Home screen	Startbildschirm
+Home: the normal pointer. Left click taps.	Home: der normale Zeiger. Linksklick tippt.
+How to use\n1. In Settings choose an activation method and finish its steps (the dot turns green).\n2. Plug in your mouse and keyboard with an OTG adapter.\n3. In the Game tab add your game and press Play (or press Start and open the game yourself).\n4. Tap the round K button over the game, choose Edit keymap, then + Add component to put the buttons where they are in your game.\n5. Press the pause key (` by default) to give the mouse and keyboard back to Android, press it again to continue. Hold the pointer key (Left Alt) to get a pointer and click on the screen.\n\nGamespace\n- On the start screen choose GameSpace. Add your games with +, pick one and press Start game: the mouse mapping and the side panels start, then the game opens.\n- In the game, swipe in from the left or right edge of the screen to open the panels (tools, brightness, volume, crosshair, Home / Match).\n- Floating music: Music tab, or the music tool in the panel. Allow notification access once so that it can show the song.\n\nGood to know\n- If the mouse also moves a pointer in Android while mapping, taking the mouse away from Android did not work on your phone (see Diagnostics, line grab).\n- If Diagnostics says Android sees the mouse but the server cannot read it, press Stop and Start in the Game tab once, and plug the mouse in again.\n- The music buttons work with a player that shows a media notification (Rofpalys included).\n- Some online games ban accounts that use mouse and keyboard tools. Use this only where it is allowed. The risk is yours.\n- If something does nothing, open Diagnostics (Game tab), copy the text and send it to the developer.	So geht's\n1. Wähle in den Einstellungen eine Aktivierungsmethode und schließe ihre Schritte ab (der Punkt wird grün).\n2. Schließe Maus und Tastatur mit einem OTG-Adapter an.\n3. Füge im Tab „Game“ dein Spiel hinzu und tippe auf „Spielen“ (oder tippe auf „Starten“ und öffne das Spiel selbst).\n4. Tippe auf den runden K-Knopf über dem Spiel, wähle „Tastenbelegung bearbeiten“ und dann „+ Komponente hinzufügen“, um die Schaltflächen an die Stellen in deinem Spiel zu setzen.\n5. Drücke die Pausentaste (standardmäßig `), um Maus und Tastatur an Android zurückzugeben; drücke sie erneut, um fortzufahren. Halte die Zeigertaste (linke Alt-Taste), um einen Zeiger zu bekommen und auf den Bildschirm zu klicken.\n\nGamespace\n- Wähle auf dem Startbildschirm GameSpace. Füge deine Spiele mit + hinzu, wähle eines und tippe auf „Spiel starten“: Die Maus-Zuordnung und die Seitenpanels starten, dann öffnet sich das Spiel.\n- Wische im Spiel vom linken oder rechten Bildschirmrand nach innen, um die Panels zu öffnen (Werkzeuge, Helligkeit, Lautstärke, Fadenkreuz, Home / Match).\n- Schwebende Musik: Tab „Music“ oder das Musik-Werkzeug im Panel. Erlaube einmal den Zugriff auf Benachrichtigungen, damit der Titel angezeigt werden kann.\n\nGut zu wissen\n- Wenn die Maus während der Zuordnung weiter einen Zeiger in Android bewegt, hat das Trennen der Maus von Android auf deinem Handy nicht geklappt (siehe Diagnose, Zeile grab).\n- Wenn die Diagnose sagt, Android sehe die Maus, der Server könne sie aber nicht lesen, tippe im Tab „Game“ einmal auf „Stoppen“ und „Starten“ und stecke die Maus neu ein.\n- Die Musiktasten funktionieren mit einem Player, der eine Medienbenachrichtigung zeigt (auch Rofpalys).\n- Manche Online-Spiele sperren Konten, die Maus-/Tastatur-Werkzeuge nutzen. Verwende es nur dort, wo es erlaubt ist. Das Risiko trägst du.\n- Wenn etwas nichts bewirkt, öffne die Diagnose (Tab „Game“), kopiere den Text und sende ihn an den Entwickler.
+Import	Importieren
+In the game, the round K button opens the side menu: profile, keymap, settings, typing, music, task manager.	Im Spiel öffnet der runde K-Knopf das Seitenmenü: Profil, Tastenbelegung, Einstellungen, Tippen, Musik, Task-Manager.
+In the lobby the mouse moves a pointer and clicks. Walking (W A S D) or this key starts the match: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too.	In der Lobby bewegt die Maus einen Zeiger und klickt. Gehen (W A S D) oder diese Taste startet das Match: Der Zeiger verschwindet und die Maus dreht die Kamera wie ein Finger auf dem Bildschirm. Das Kugelmenü schaltet ebenfalls um.
+Indicator clearness	Deutlichkeit der Anzeigen
+Indicator colour	Farbe der Anzeigen
+Items	Einträge
+Joystick	Joystick
+Keep at least one profile	Behalte mindestens ein Profil
 Keep screen on	Bildschirm anlassen
+Keep the indicators during the match (otherwise they fade away)	Anzeigen während des Matches behalten (sonst verblassen sie)
+Key	Taste
+Keyboard key	Tastaturtaste
+Keyboard: Android sees it, but the server cannot read it yet	Tastatur: Android sieht sie, aber der Server kann sie noch nicht lesen
+Keyboard: connect the server first	Tastatur: Verbinde zuerst den Server
+Keyboard: connected	Tastatur: verbunden
+Keyboard: not found. Plug it in with an OTG adapter.	Tastatur: nicht gefunden. Schließe sie mit einem OTG-Adapter an.
+Keymap	Tastenbelegung
+Keymap settings	Tastenbelegung – Einstellungen
+Keys	Tasten
 Language	Sprache
+Layout editor	Layout-Editor
+Layout saved	Layout gespeichert
+Left	Links
 Left bar	Linke Leiste
+Left mouse button	Linke Maustaste
+Legacy mode starts the server through the Shizuku shell instead of Shizuku's user service. Use it if the normal Shizuku mode does not connect on your phone.	Der Legacy-Modus startet den Server über die Shizuku-Shell statt über Shizukus Benutzerdienst. Nutze ihn, wenn sich der normale Shizuku-Modus auf deinem Handy nicht verbindet.
+Lift the look finger after (ms)	Blick-Finger abheben nach (ms)
+Loading ...	Wird geladen …
 Lobby	Lobby
+Lobby / match key	Lobby-/Match-Taste
+Lobby first: pointer in the lobby, camera in the match	Zuerst Lobby: Zeiger in der Lobby, Kamera im Match
 Lock rotation	Drehung sperren
+Look sensitivity X	Blickempfindlichkeit X
+Look sensitivity Y	Blickempfindlichkeit Y
+Macro	Makro
+Macros	Makros
+Mapping is off	Zuordnung ist aus
+Mapping is on. Press ` to pause.	Zuordnung ist an. Mit ` pausieren.
+Mapping paused	Zuordnung pausiert
 Match	Match
+Match: no pointer. Moving the mouse moves the screen like a finger.	Match: kein Zeiger. Mausbewegungen bewegen den Bildschirm wie ein Finger.
 Mobile PC	Mobile PC
+Mouse	Maus
 Mouse Pro	Mouse Pro
+Mouse button	Maustaste
 Mouse mapping	Maus-Zuordnung
 Mouse mapping is off	Maus-Zuordnung ist aus
 Mouse mapping is ready	Maus-Zuordnung ist bereit
 Mouse mode	Mausmodus
+Mouse wheel	Mausrad
+Mouse: Android sees it, but the server cannot read it yet	Maus: Android sieht sie, aber der Server kann sie noch nicht lesen
+Mouse: connect the server first	Maus: Verbinde zuerst den Server
+Mouse: connected	Maus: verbunden
+Mouse: not found. Plug it in with an OTG adapter.	Maus: nicht gefunden. Schließe sie mit einem OTG-Adapter an.
+Music	Musik
+Music app	Musik-App
+Music keys in the game	Musiktasten im Spiel
+Mute	Stumm
+Name	Name
+Needs a one-time step from a computer	Braucht einmalig einen Schritt am Computer
+Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	Braucht ein gerootetes Handy (Magisk, KernelSU …). Tippe auf „Server starten“: Dein Root-Manager fragt einmal nach. Der Server läuft, bis du ihn stoppst oder das Handy neu startest.
 Never played	Noch nie gespielt
+New	Neu
+Next song	Nächster Titel
 No game yet	Noch kein Spiel
+No keys yet. A key can play / pause, change the song or the volume while you play.	Noch keine Tasten. Eine Taste kann beim Spielen Wiedergabe / Pause, Titelwechsel oder Lautstärke steuern.
+No limit	Kein Limit
+No music app chosen. Choose one in the app: Music tab.	Keine Musik-App gewählt. Wähle eine in der App: Tab „Music“.
 No music playing	Keine Musik aktiv
+No server found. Start it first.	Kein Server gefunden. Starte ihn zuerst.
+No typing key	Keine Tipp-Taste
+Not available in this version	In dieser Version nicht verfügbar
+Nothing here yet. Press + Add component.	Noch nichts hier. Tippe auf „+ Komponente hinzufügen“.
+Notifications: allowed	Benachrichtigungen: erlaubt
+Notifications: not allowed	Benachrichtigungen: nicht erlaubt
+OFFLINE	OFFLINE
+OK	OK
+Only the left or the right mouse button	Nur die linke oder rechte Maustaste
+Opacity	Deckkraft
+Open Diagnostics in Tools.	Öffne die Diagnose unter „Werkzeuge“.
+Open Shizuku	Shizuku öffnen
+Open music app	Musik-App öffnen
 Open the last choice next time without asking	Nächstes Mal ohne Nachfrage die letzte Wahl öffnen
+Open your game now. The editor appears over it in 5 seconds.	Öffne jetzt dein Spiel. Der Editor erscheint in 5 Sekunden darüber.
+Options	Optionen
+Other	Andere
+Other method	Andere Methode
+Paste a profile here	Profil hier einfügen
+Pause	Pause
+Pause key	Pausetaste
 Performance	Leistung
 Performance mode off	Leistungsmodus aus
 Performance mode on (depends on the phone)	Leistungsmodus an (hängt vom Handy ab)
+Permissions	Berechtigungen
+Picture	Bild
+Picture saved	Bild gespeichert
+Pink	Rosa
+Play	Spielen
+Play / pause	Wiedergabe / Pause
+Play mobile games with a mouse and keyboard, like on a PC.	Spiele Handyspiele mit Maus und Tastatur – wie am PC.
+Pointer	Zeiger
+Pointer colour	Zeigerfarbe
+Pointer key	Zeigertaste
+Pointer key works as	Zeigertaste funktioniert als
+Pointer size	Zeigergröße
+Pointer size follows the screen	Zeigergröße folgt dem Bildschirm
+Pointer speed	Zeigergeschwindigkeit
+Pointer style	Zeigerstil
+Press Start first	Tippe zuerst auf „Starten“
+Press a key on your keyboard	Drücke eine Taste auf deiner Tastatur
+Press a key or a mouse button	Drücke eine Taste oder Maustaste
+Press the button. The counter must go up by one although you do not touch the pad.	Drücke die Schaltfläche. Der Zähler muss um eins steigen, obwohl du das Feld nicht berührst.
+Press the key for DOWN	Drücke die Taste für UNTEN
+Press the key for LEFT	Drücke die Taste für LINKS
+Press the key for RIGHT	Drücke die Taste für RECHTS
+Press the key for UP	Drücke die Taste für OBEN
+Press the key or the mouse button now ...	Drücke jetzt die Taste oder Maustaste …
+Press the key that fires (for example the left mouse button)	Drücke die Feuertaste (zum Beispiel die linke Maustaste)
+Press the key that stops the macro	Drücke die Taste, die das Makro stoppt
+Preview	Vorschau
+Previous song	Vorheriger Titel
+Profile	Profil
+Profile copied to the clipboard	Profil in die Zwischenablage kopiert
+Pulls the camera down while you fire	Zieht die Kamera beim Feuern nach unten
 RAM cleaned	RAM bereinigt
+Recent apps	Zuletzt verwendete Apps
+Recoil control	Rückstoßkontrolle
 Record	Aufnahme
 Recording (3 minutes at most). Open this tool again to stop.	Aufnahme läuft (höchstens 3 Minuten). Zum Beenden dieses Werkzeug erneut öffnen.
 Recording saved in Movies/KytoGamespace	Aufnahme gespeichert in Movies/KytoGamespace
+Red	Rot
 Remove from Gamespace	Aus Gamespace entfernen
+Rename	Umbenennen
+Resume	Fortsetzen
+Reverse	Umkehren
+Right	Rechts
 Right bar	Rechte Leiste
+Right mouse button	Rechte Maustaste
+Rofpalys is not installed and no other music app is chosen.	Rofpalys ist nicht installiert und keine andere Musik-App gewählt.
+Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys ist der Musikplayer desselben Entwicklers. Seine Benachrichtigung (ab 5.19) reagiert auf diese Tasten, auch bei ausgeschaltetem Bildschirm.
+Root activation	Root-Aktivierung
+Root permission is asked when you press Start	Die Root-Berechtigung wird beim Tippen auf „Starten“ abgefragt
+Root was refused or is not available	Root wurde abgelehnt oder ist nicht verfügbar
+Runs	Ausführung
+Save	Speichern
 Screenshot	Screenshot
 Screenshot saved in Pictures/KytoGamespace	Screenshot gespeichert in Pictures/KytoGamespace
+Script	Skript
 Search	Suchen
+Select	Auswählen
+Select a button first	Wähle zuerst eine Schaltfläche
 Selected game	Ausgewähltes Spiel
+Send test tap	Test-Tipp senden
+Sensitivity	Empfindlichkeit
+Settings	Einstellungen
+Setup	Einrichtung
+Setup steps	Einrichtungsschritte
+Shizuku is installed but not running	Shizuku ist installiert, läuft aber nicht
+Shizuku is not installed	Shizuku ist nicht installiert
+Shizuku is not ready	Shizuku ist nicht bereit
+Shizuku is not ready: keys cannot be learned	Shizuku ist nicht bereit: Tasten können nicht gelernt werden
+Shizuku is ready	Shizuku ist bereit
+Shizuku needs your permission	Shizuku braucht deine Erlaubnis
 Show crosshair	Fadenkreuz anzeigen
+Show keymap indicator	Tastenbelegungs-Anzeige zeigen
 Show player	Player anzeigen
+Show the layout on the game	Layout über dem Spiel anzeigen
+Show touch points	Touchpunkte anzeigen
+Side	Seite
 Side panels	Seitenpanels
+Size	Größe
+Skill aim	Skill-Zielen
+Start	Starten
 Start game	Spiel starten
 Start it in Mobile PC (Game tab).	Starte es in Mobile PC (Tab „Game“).
+Start match (mouse turns the camera)	Match starten (Maus dreht die Kamera)
+Start server	Server starten
 Start the server, or allow Do not disturb access for this app.	Starte den Server oder erlaube dieser App den Zugriff auf „Nicht stören“.
+Status	Status
+Status: lobby (pointer)	Status: Lobby (Zeiger)
+Status: mapping (game mode)	Status: Zuordnung aktiv (Spielmodus)
+Status: off	Status: aus
+Status: paused	Status: pausiert
+Status: pointer mode	Status: Zeigermodus
+Status: typing with the keyboard	Status: Tippen mit der Tastatur
+Stop	Stoppen
+Stop asks Android to close the game completely (like Force stop in the app settings).	„Stoppen“ bittet Android, das Spiel vollständig zu beenden (wie „Beenden erzwingen“ in den App-Einstellungen).
+Stop key	Stopptaste
+Stop mapping	Zuordnung stoppen
+Stop music	Musik stoppen
 Stop panels	Panels beenden
 Stop recording	Aufnahme beenden
+Stop server	Server stoppen
+Stopped	Gestoppt
+Style	Stil
+Swipe	Wischen
 Swipe in from the edge of the screen to open the panels	Wische vom Bildschirmrand nach innen, um die Panels zu öffnen
+Take the keyboard away from Android while mapping	Tastatur während der Zuordnung von Android trennen
+Take the mouse away from Android while mapping	Maus während der Zuordnung von Android trennen
+Tap	Tippen
 Tap + to add your games.	Tippe auf +, um deine Spiele hinzuzufügen.
 Tap here to allow notification access (to see the song)	Hier tippen, um Zugriff auf Benachrichtigungen zu erlauben (um den Titel zu sehen)
+Tap here, then press a key on your keyboard (for example N): it is used right away	Tippe hier und drücke dann eine Taste auf deiner Tastatur (zum Beispiel N): Sie wird sofort verwendet
+Tap length (ms)	Tippdauer (ms)
 Tap the picture to open the music app	Tippe auf das Bild, um die Musik-App zu öffnen
 Tap the ring to clean the RAM	Tippe auf den Ring, um den RAM zu bereinigen
+Taps again and again while you hold the key	Tippt immer wieder, solange du die Taste hältst
+Task manager	Task-Manager
+Test touch	Touch testen
 That did not work	Das hat nicht funktioniert
+That is not a profile	Das ist kein Profil
+That key is already used in this profile	Diese Taste wird in diesem Profil schon verwendet
+That picture could not be read	Dieses Bild konnte nicht gelesen werden
+The connection to the server was lost	Die Verbindung zum Server wurde unterbrochen
 The crosshair shows when you open a game from Gamespace (or switch on Side panels).	Das Fadenkreuz erscheint, wenn du ein Spiel über Gamespace öffnest (oder Seitenpanels einschaltest).
 The game lobby with tools, side panels over the game and a floating music player.	Die Spiele-Lobby mit Werkzeugen, Seitenpanels über dem Spiel und schwebendem Musikplayer.
 The list is empty.	Die Liste ist leer.
+The look area uses the mouse movement	Der Blickbereich nutzt die Mausbewegung
+The macro taps the middle of the screen. Change its script in the app: Keymap > Macros.	Das Makro tippt auf die Bildschirmmitte. Ändere sein Skript in der App: Tastenbelegung > Makros.
 The mouse mapping is not running. Start it with the Mouse mapping switch.	Die Maus-Zuordnung läuft nicht. Starte sie mit dem Schalter „Maus-Zuordnung“.
+The mouse turns the camera	Die Maus dreht die Kamera
+The mouse wheel scrolls here. Drag the circle to the place.	Das Mausrad scrollt hier. Ziehe den Kreis an die Stelle.
 The player is hidden	Der Player ist ausgeblendet
 The player is showing	Der Player wird angezeigt
 The screen stays on while a game is open from Gamespace (or Side panels is on).	Der Bildschirm bleibt an, solange ein Spiel über Gamespace geöffnet ist (oder Seitenpanels an sind).
+The server did not come up. See Diagnostics.	Der Server ist nicht gestartet. Siehe Diagnose.
+The server is not ready: keys cannot be learned	Der Server ist nicht bereit: Tasten können nicht gelernt werden
+The server is not running.	Der Server läuft nicht.
+The server is not running. Start it from a computer first (see the steps).	Der Server läuft nicht. Starte ihn zuerst am Computer (siehe Schritte).
+The server is not running: choose from the list.	Der Server läuft nicht: Wähle aus der Liste.
+The wheel scrolls at a spot (zoom, lists)	Das Rad scrollt an einer Stelle (Zoom, Listen)
+Theme	Design
+There are changes. Press Exit again to throw them away.	Es gibt Änderungen. Tippe erneut auf „Beenden“, um sie zu verwerfen.
+There is only one look area	Es gibt nur einen Blickbereich
+There is only one move stick	Es gibt nur einen Bewegungs-Stick
+This game is not installed	Dieses Spiel ist nicht installiert
+This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	Diese Methode braucht ADB-Kopplung in der App, die es in dieser Version nicht gibt. Nutze stattdessen Shizuku: Mit dem Drahtlosen Debugging (Android 11 oder neuer) startet es auch ohne Computer.
+Time	Zeit
 Toolbox	Toolbox
+Tools	Werkzeuge
+Turn the screen to landscape while mapping (like a game booster)	Bildschirm beim Zuordnen ins Querformat drehen (wie ein Game-Booster)
+Type with keyboard	Mit Tastatur tippen
+Type with keyboard key	Taste zum Tippen mit der Tastatur
+Typing: keys go to the game. ESC to leave.	Tippen: Tasten gehen ans Spiel. Mit ESC beenden.
+Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	Tippen: Die Tastatur schreibt ins Spiel (Chat). Mit ESC beenden. Du kannst es auch im Seitenmenü starten.
+Use Shizuku	Shizuku verwenden
+Use a keyboard key	Eine Tastaturtaste verwenden
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	Nutze Maus und Tastatur in deinen Spielen wie am Computer: Tasten und Klicks werden zu Touch-Eingaben.
+Volume +	Lautstärke +
+Volume -	Lautstärke -
+White	Weiß
+Wireless activation	Drahtlose Aktivierung
+Works with the music player that shows a media notification, Rofpalys included.	Funktioniert mit Musikplayern, die eine Medienbenachrichtigung zeigen, auch Rofpalys.
+Yellow	Gelb
+arrow	Pfeil
+both	beides
+cross	Kreuz
+dot	Punkt
+hold	halten
+loop	Schleife
+off	aus
+on	an
+press	drücken
+press: once. hold: while held. loop: again and again while held. toggle: on / off. release: when you let go. both: on press and on release.	drücken: einmal. halten: solange gehalten. Schleife: immer wieder, solange gehalten. umschalten: an / aus. loslassen: beim Loslassen. beides: beim Drücken und beim Loslassen.
+release	loslassen
+ring	Ring
+selected one	das gewählte
 song info is not allowed yet	Songinfo noch nicht erlaubt
 starts	Starts
+tap	tippen
+toggle	umschalten

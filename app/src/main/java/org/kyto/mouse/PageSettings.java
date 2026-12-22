@@ -247,6 +247,8 @@ final class PageSettings extends Page {
         p.addView(ui.buttons(
                 ui.button(T.s("Black / Red"), !blue, v -> setTheme("red")),
                 ui.button(T.s("Black / Blue"), blue, v -> setTheme("blue"))));
+        p.addView(ui.buttons(
+                ui.button(T.s("Language") + ": " + T.langName(T.lang()), false, v -> Pick.language(a, () -> a.recreate()))));
         return p;
     }
 

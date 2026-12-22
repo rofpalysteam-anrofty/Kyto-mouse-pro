@@ -1,79 +1,385 @@
 # Kyto Mouse Pro - zh. One line per text: English, a tab, the translation (\n = new line).
+1. Install Shizuku.\n2. Open Shizuku and start it. Android 11 or newer: turn on Wireless debugging in Developer options and follow the steps inside Shizuku. Older Android: use a computer and the command that Shizuku shows.\n3. Come back here and press Allow in Shizuku.\n4. Plug in your mouse and keyboard, then press Start.	1. 安装 Shizuku。\n2. 打开 Shizuku 并启动它。Android 11 及以上：在开发者选项中开启“无线调试”，然后按 Shizuku 内的步骤操作。更低版本的 Android：用电脑执行 Shizuku 显示的命令。\n3. 回到这里，在 Shizuku 中点“允许”。\n4. 插上鼠标和键盘，然后点“启动”。
+1. Turn on Developer options (Settings > About phone > tap Build number 7 times) and turn on USB debugging.\n2. Connect the phone to your computer with the cable and allow USB debugging on the phone.\n3. On the computer open a terminal where adb is installed and run this command:	1. 开启开发者选项（设置 > 关于手机 > 连续点按 7 次“版本号”），并开启 USB 调试。\n2. 用数据线把手机连接到电脑，并在手机上允许 USB 调试。\n3. 在已安装 adb 的电脑上打开终端，运行以下命令：
+4. When it says the server started, unplug the cable and plug in your mouse and keyboard (OTG). Then press Check connection and Start.\nAfter you restart the phone, do steps 2 and 3 again.	4. 显示服务端已启动后，拔下数据线，插上鼠标和键盘（OTG）。然后点“检查连接”和“启动”。\n手机重启后，需要重新执行第 2、3 步。
+A key for music, volume, Home or Back	用于音乐、音量、主页或返回的按键
+A key runs a series of touches	一个按键执行一连串触控
+A key slides a finger from one spot to another	一个按键让手指从一处滑到另一处
+A key touches a spot on the screen	一个按键点按屏幕上的一个位置
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	悬浮在游戏上方的小型播放器：显示歌曲、封面、进度和控制按钮。可随意拖动，点按即可展开。
+Action	动作
+Activation	激活
+Activation method	激活方式
+Add a key	添加按键
+Add component	添加组件
+Add game	添加游戏
 Add games	添加游戏
 Add games to Gamespace	将游戏添加到 Gamespace
+Add macro	添加宏
+Add the usual keys (F7 - F12)	添加常用按键（F7 - F12）
 Add your first game	添加你的第一个游戏
+Add your games here. PLAY starts the mapping with the game's profile and opens the game.	在这里添加你的游戏。点“开始游戏”会用该游戏的配置文件启动映射并打开游戏。
+Add your games in the app first (Game tab).	请先在应用里添加你的游戏（“游戏”标签页）。
+Added	已添加
+Allow	允许
+Allow "Display over other apps" first	请先允许“显示在其他应用上层”
+Allow Kyto Mouse Pro in Shizuku	在 Shizuku 中授权 Kyto Mouse Pro
 Allow song info	允许读取歌曲信息
+An independent app. Not affiliated with any other mouse-mapping app.	独立应用，与任何其他鼠标映射应用无关。
+Auto tap	连点
+Back	返回
+Back to lobby (pointer)	返回大厅（指针）
+Basic settings	基础设置
+Black / Blue	黑 / 蓝
+Black / Red	黑 / 红
 Block pop-ups	屏蔽弹窗
+Blue	蓝色
 Booster	加速器
+Button	按钮
+Button mode	按钮模式
+CONNECTED	已连接
+Cable / Computer activation	数据线 / 电脑激活
+Cancel	取消
+Change method	更换方式
+Check connection	检查连接
+Choose Home for the pointer or Match for the camera.	指针选 Home，视角选 Match。
+Choose a picture first: Settings > Pointer	请先选择图片：设置 > 指针
+Choose a picture for the pointer	为指针选择一张图片
+Choose from list	从列表选择
+Choose how Kyto Mouse Pro gets the rights to read the mouse and keyboard and to touch the screen. You can change it later in Settings > Activation method.	选择 Kyto Mouse Pro 以何种方式获得读取鼠标键盘和触控屏幕的权限。之后可在 设置 > 激活方式 中更改。
 Choose how to activate first (Mobile PC).	请先选择激活方式（Mobile PC）。
 Choose how to use it	选择使用方式
+Choose music app	选择音乐应用
 Choose the profile for this game	为该游戏选择配置文件
 Circle	圆圈
 Clean RAM	清理内存
 Cleaning ...	正在清理…
+Close	关闭
+Colour	颜色
+Components	组件
+Components: tap, swipe, mouse wheel, joystick, FPS view, free look, skill aim, auto tap, action (music, Home, Back), recoil control, macro.	组件：点按、滑动、鼠标滚轮、摇杆、FPS 视角、自由视角、技能瞄准、连点、动作（音乐、主页、返回）、压枪、宏。
+Connected	已连接
+Connecting ...	正在连接…
+Connecting to Shizuku ...	正在连接 Shizuku…
+Controls the song that is playing now. It works with Rofpalys and with any player that shows a media notification.	控制当前正在播放的歌曲。适用于 Rofpalys 以及任何会显示媒体通知的播放器。
+Copied	已复制
+Copy	复制
+Could not connect to Shizuku	无法连接到 Shizuku
+Could not start	无法启动
 Cross	十字
 Crosshair	准星
+Cyan	青色
+Delete	删除
+Diagnostics	诊断信息
+Display over other apps: allowed	显示在其他应用上层：已允许
+Display over other apps: not allowed	显示在其他应用上层：未允许
 Do not disturb	勿扰
 Done	完成
 Dot	圆点
+Down	下
+Drag the buttons to where they are in your game. Tap one to select it.	把按钮拖到它们在游戏中的位置。点按一个即可选中。
+Drag the circle to where the mouse button should touch.	把圆圈拖到鼠标按键应点按的位置。
+Drag the circle to where the swipe starts and the small ring to where it ends.	把圆圈拖到滑动的起点，把小圆环拖到终点。
+Drag to move	拖动以移动
+Duplicate	复制配置
 Edge bars	边缘滑条
+Edit	编辑
+Edit keymap	编辑键位
+Edit layout	编辑布局
+Edit layout (opens in 5 s)	编辑布局（5 秒后打开）
+Every	每隔
+Exit	退出
+Export	导出
+F7 previous, F8 play / pause, F9 next, F10 volume -, F11 volume +, F12 mute.	F7 上一首，F8 播放 / 暂停，F9 下一首，F10 音量 -，F11 音量 +，F12 静音。
+FPS view	FPS 视角
 Floating music	悬浮音乐
+Four keys move your character	四个按键控制角色移动
+Free look	自由视角
+Game	游戏
+Games	游戏
 Gamespace	Gamespace
 Gap	留空十字
+Get Rofpalys	获取 Rofpalys
+Get Shizuku	获取 Shizuku
+Green	绿色
+Help	帮助
 Hide crosshair	隐藏准星
 Hide player	隐藏播放器
+Highest mouse polling rate (Hz)	鼠标最高回报率（Hz）
+Hold a key to look around with a second finger	按住按键，用第二根手指环顾四周
+Hold a key, aim with the mouse, let go to cast	按住按键，用鼠标瞄准，松开即释放
+Home	主页
+Home screen	主屏幕
+Home: the normal pointer. Left click taps.	Home：普通指针，左键点击即点按。
+How to use\n1. In Settings choose an activation method and finish its steps (the dot turns green).\n2. Plug in your mouse and keyboard with an OTG adapter.\n3. In the Game tab add your game and press Play (or press Start and open the game yourself).\n4. Tap the round K button over the game, choose Edit keymap, then + Add component to put the buttons where they are in your game.\n5. Press the pause key (` by default) to give the mouse and keyboard back to Android, press it again to continue. Hold the pointer key (Left Alt) to get a pointer and click on the screen.\n\nGamespace\n- On the start screen choose GameSpace. Add your games with +, pick one and press Start game: the mouse mapping and the side panels start, then the game opens.\n- In the game, swipe in from the left or right edge of the screen to open the panels (tools, brightness, volume, crosshair, Home / Match).\n- Floating music: Music tab, or the music tool in the panel. Allow notification access once so that it can show the song.\n\nGood to know\n- If the mouse also moves a pointer in Android while mapping, taking the mouse away from Android did not work on your phone (see Diagnostics, line grab).\n- If Diagnostics says Android sees the mouse but the server cannot read it, press Stop and Start in the Game tab once, and plug the mouse in again.\n- The music buttons work with a player that shows a media notification (Rofpalys included).\n- Some online games ban accounts that use mouse and keyboard tools. Use this only where it is allowed. The risk is yours.\n- If something does nothing, open Diagnostics (Game tab), copy the text and send it to the developer.	使用方法\n1. 在“设置”中选择激活方式并完成步骤（圆点变绿）。\n2. 用 OTG 转接头插上鼠标和键盘。\n3. 在“游戏”标签页添加你的游戏并点“开始游戏”（或点“启动”后自己打开游戏）。\n4. 点游戏上方的圆形 K 按钮，选择“编辑键位”，再点“+ 添加组件”，把按钮放到游戏中对应的位置。\n5. 按暂停键（默认为 `）把鼠标和键盘还给 Android，再按一次继续。按住指针键（左 Alt）可显示指针并点击屏幕。\n\nGamespace\n- 在起始页选择 GameSpace。用 + 添加你的游戏，选中一个并点“开始游戏”：鼠标映射和侧边面板会启动，然后打开游戏。\n- 游戏中，从屏幕左边缘或右边缘向内滑动即可打开面板（工具、亮度、音量、准星、Home / Match）。\n- 悬浮音乐：在“音乐”标签页，或面板里的音乐工具。只需允许一次通知访问，就能显示歌曲。\n\n小提示\n- 如果映射时鼠标仍在移动 Android 的指针，说明你的手机上“让 Android 不再接收鼠标”没有成功（见诊断信息中的 grab 行）。\n- 如果诊断信息说 Android 能看到鼠标但服务端读不到，请在“游戏”标签页点一次“停止”再“启动”，并重新插拔鼠标。\n- 音乐按键适用于会显示媒体通知的播放器（包括 Rofpalys）。\n- 部分网络游戏会封禁使用鼠标键盘工具的账号。请只在允许的游戏中使用，风险自负。\n- 如果某项功能没有反应，请打开诊断信息（“游戏”标签页），复制文字并发给开发者。
+Import	导入
+In the game, the round K button opens the side menu: profile, keymap, settings, typing, music, task manager.	游戏中，圆形的 K 按钮可打开侧边菜单：配置文件、键位、设置、打字、音乐、任务管理器。
+In the lobby the mouse moves a pointer and clicks. Walking (W A S D) or this key starts the match: the pointer goes away and the mouse turns the camera like a finger on the screen. The ball menu switches too.	在大厅中，鼠标移动指针并可点击。按 W A S D 行走或按此键即开始对局：指针消失，鼠标像手指一样转动视角。悬浮球菜单也可以切换。
+Indicator clearness	指示器清晰度
+Indicator colour	指示器颜色
+Items	项目
+Joystick	摇杆
+Keep at least one profile	至少保留一个配置文件
 Keep screen on	屏幕常亮
+Keep the indicators during the match (otherwise they fade away)	对局中保留指示器（否则会逐渐淡出）
+Key	按键
+Keyboard key	键盘按键
+Keyboard: Android sees it, but the server cannot read it yet	键盘：Android 能看到它，但服务端暂时无法读取
+Keyboard: connect the server first	键盘：请先连接服务端
+Keyboard: connected	键盘：已连接
+Keyboard: not found. Plug it in with an OTG adapter.	键盘：未找到。请通过 OTG 转接头插入。
+Keymap	键位
+Keymap settings	键位设置
+Keys	按键
 Language	语言
+Layout editor	布局编辑器
+Layout saved	布局已保存
+Left	左
 Left bar	左侧滑条
+Left mouse button	鼠标左键
+Legacy mode starts the server through the Shizuku shell instead of Shizuku's user service. Use it if the normal Shizuku mode does not connect on your phone.	兼容模式通过 Shizuku 的 shell 而不是用户服务来启动服务端。如果普通 Shizuku 模式在你的手机上无法连接，请使用它。
+Lift the look finger after (ms)	视角手指抬起延迟（毫秒）
+Loading ...	加载中…
 Lobby	大厅
+Lobby / match key	大厅 / 对局切换键
+Lobby first: pointer in the lobby, camera in the match	先进大厅：大厅用指针，对局用视角
 Lock rotation	锁定旋转
+Look sensitivity X	视角灵敏度 X
+Look sensitivity Y	视角灵敏度 Y
+Macro	宏
+Macros	宏
+Mapping is off	映射已关闭
+Mapping is on. Press ` to pause.	映射已开启。按 ` 键暂停。
+Mapping paused	映射已暂停
 Match	对局
+Match: no pointer. Moving the mouse moves the screen like a finger.	Match：无指针，移动鼠标就像用手指滑动屏幕。
 Mobile PC	Mobile PC
+Mouse	鼠标
 Mouse Pro	Mouse Pro
+Mouse button	鼠标按键
 Mouse mapping	鼠标映射
 Mouse mapping is off	鼠标映射已关闭
 Mouse mapping is ready	鼠标映射已就绪
 Mouse mode	鼠标模式
+Mouse wheel	鼠标滚轮
+Mouse: Android sees it, but the server cannot read it yet	鼠标：Android 能看到它，但服务端暂时无法读取
+Mouse: connect the server first	鼠标：请先连接服务端
+Mouse: connected	鼠标：已连接
+Mouse: not found. Plug it in with an OTG adapter.	鼠标：未找到。请通过 OTG 转接头插入。
+Music	音乐
+Music app	音乐应用
+Music keys in the game	游戏中的音乐按键
+Mute	静音
+Name	名称
+Needs a one-time step from a computer	需要在电脑上做一次性操作
+Needs a rooted phone (Magisk, KernelSU ...). Press Start server: your root manager asks once. The server keeps running until you stop it or restart the phone.	需要已 Root 的手机（Magisk、KernelSU 等）。点“启动服务端”：你的 Root 管理器会询问一次。服务端会一直运行，直到你停止它或重启手机。
 Never played	从未游玩
+New	新建
+Next song	下一首
 No game yet	还没有游戏
+No keys yet. A key can play / pause, change the song or the volume while you play.	还没有按键。游玩时，按键可以播放 / 暂停、切歌或调节音量。
+No limit	不限制
+No music app chosen. Choose one in the app: Music tab.	尚未选择音乐应用。请在应用的“音乐”标签页中选择。
 No music playing	没有正在播放的音乐
+No server found. Start it first.	未找到服务端，请先启动。
+No typing key	无打字键
+Not available in this version	此版本暂不可用
+Nothing here yet. Press + Add component.	这里还没有内容。请点“+ 添加组件”。
+Notifications: allowed	通知：已允许
+Notifications: not allowed	通知：未允许
+OFFLINE	离线
+OK	确定
+Only the left or the right mouse button	仅限鼠标左键或右键
+Opacity	不透明度
+Open Diagnostics in Tools.	请在“工具”中打开诊断信息。
+Open Shizuku	打开 Shizuku
+Open music app	打开音乐应用
 Open the last choice next time without asking	下次直接打开上次的选择，不再询问
+Open your game now. The editor appears over it in 5 seconds.	现在请打开你的游戏。5 秒后编辑器会显示在游戏上方。
+Options	选项
+Other	其他
+Other method	其他方式
+Paste a profile here	在此粘贴配置文件
+Pause	暂停
+Pause key	暂停键
 Performance	性能
 Performance mode off	性能模式已关闭
 Performance mode on (depends on the phone)	性能模式已开启（取决于手机）
+Permissions	权限
+Picture	图片
+Picture saved	图片已保存
+Pink	粉色
+Play	开始游戏
+Play / pause	播放 / 暂停
+Play mobile games with a mouse and keyboard, like on a PC.	像在电脑上一样，用鼠标和键盘玩手机游戏。
+Pointer	指针
+Pointer colour	指针颜色
+Pointer key	指针键
+Pointer key works as	指针键的作用方式
+Pointer size	指针大小
+Pointer size follows the screen	指针大小随屏幕自动调整
+Pointer speed	指针速度
+Pointer style	指针样式
+Press Start first	请先点“启动”
+Press a key on your keyboard	请按键盘上的一个键
+Press a key or a mouse button	请按一个键或鼠标按键
+Press the button. The counter must go up by one although you do not touch the pad.	按下按钮。即使没有触碰触控板，计数也应加一。
+Press the key for DOWN	请按“向下”的按键
+Press the key for LEFT	请按“向左”的按键
+Press the key for RIGHT	请按“向右”的按键
+Press the key for UP	请按“向上”的按键
+Press the key or the mouse button now ...	现在请按下按键或鼠标按键…
+Press the key that fires (for example the left mouse button)	请按下开火键（例如鼠标左键）
+Press the key that stops the macro	请按下停止宏的按键
+Preview	预览
+Previous song	上一首
+Profile	配置文件
+Profile copied to the clipboard	配置文件已复制到剪贴板
+Pulls the camera down while you fire	开火时把视角往下拉
 RAM cleaned	内存已清理
+Recent apps	最近任务
+Recoil control	压枪
 Record	录屏
 Recording (3 minutes at most). Open this tool again to stop.	正在录制（最长 3 分钟）。再次点击此工具即可停止。
 Recording saved in Movies/KytoGamespace	录像已保存到 Movies/KytoGamespace
+Red	红色
 Remove from Gamespace	从 Gamespace 移除
+Rename	重命名
+Resume	继续
+Reverse	反向
+Right	右
 Right bar	右侧滑条
+Right mouse button	鼠标右键
+Rofpalys is not installed and no other music app is chosen.	未安装 Rofpalys，也没有选择其他音乐应用。
+Rofpalys is the music player of the same developer. Its notification (5.19 and newer) answers these buttons, also with the screen off.	Rofpalys 是同一位开发者做的音乐播放器。它的通知（5.19 及以上版本）会响应这些按键，息屏时也可以。
+Root activation	Root 激活
+Root permission is asked when you press Start	点“启动”时会请求 Root 权限
+Root was refused or is not available	Root 被拒绝或不可用
+Runs	运行方式
+Save	保存
 Screenshot	截图
 Screenshot saved in Pictures/KytoGamespace	截图已保存到 Pictures/KytoGamespace
+Script	脚本
 Search	搜索
+Select	选择
+Select a button first	请先选择一个按钮
 Selected game	已选游戏
+Send test tap	发送测试点按
+Sensitivity	灵敏度
+Settings	设置
+Setup	设置向导
+Setup steps	设置步骤
+Shizuku is installed but not running	Shizuku 已安装但未运行
+Shizuku is not installed	未安装 Shizuku
+Shizuku is not ready	Shizuku 未就绪
+Shizuku is not ready: keys cannot be learned	Shizuku 未就绪：无法录入按键
+Shizuku is ready	Shizuku 已就绪
+Shizuku needs your permission	Shizuku 需要你的授权
 Show crosshair	显示准星
+Show keymap indicator	显示键位指示器
 Show player	显示播放器
+Show the layout on the game	在游戏上显示布局
+Show touch points	显示触控点
+Side	侧边
 Side panels	侧边面板
+Size	大小
+Skill aim	技能瞄准
+Start	启动
 Start game	开始游戏
 Start it in Mobile PC (Game tab).	请在 Mobile PC（游戏标签页）中启动。
+Start match (mouse turns the camera)	开始对局（鼠标转动视角）
+Start server	启动服务端
 Start the server, or allow Do not disturb access for this app.	请启动服务端，或为本应用开启“勿扰”权限。
+Status	状态
+Status: lobby (pointer)	状态：大厅（指针）
+Status: mapping (game mode)	状态：映射中（游戏模式）
+Status: off	状态：已关闭
+Status: paused	状态：已暂停
+Status: pointer mode	状态：指针模式
+Status: typing with the keyboard	状态：正在用键盘打字
+Stop	停止
+Stop asks Android to close the game completely (like Force stop in the app settings).	“停止”会让 Android 彻底关闭游戏（相当于应用设置里的“强行停止”）。
+Stop key	停止键
+Stop mapping	停止映射
+Stop music	停止音乐
 Stop panels	停止面板
 Stop recording	停止录制
+Stop server	停止服务端
+Stopped	已停止
+Style	样式
+Swipe	滑动
 Swipe in from the edge of the screen to open the panels	从屏幕边缘向内滑动即可打开面板
+Take the keyboard away from Android while mapping	映射时让 Android 不再接收键盘
+Take the mouse away from Android while mapping	映射时让 Android 不再接收鼠标
+Tap	点按
 Tap + to add your games.	点按 + 添加你的游戏。
 Tap here to allow notification access (to see the song)	点按此处允许通知访问（以显示歌曲）
+Tap here, then press a key on your keyboard (for example N): it is used right away	点这里，然后按键盘上的一个键（例如 N）：会立即生效
+Tap length (ms)	点按时长（毫秒）
 Tap the picture to open the music app	点按图片打开音乐应用
 Tap the ring to clean the RAM	点按圆环清理内存
+Taps again and again while you hold the key	按住按键期间不断点按
+Task manager	任务管理器
+Test touch	测试触控
 That did not work	操作未成功
+That is not a profile	这不是有效的配置文件
+That key is already used in this profile	该按键在此配置文件中已被使用
+That picture could not be read	无法读取该图片
+The connection to the server was lost	与服务端的连接已断开
 The crosshair shows when you open a game from Gamespace (or switch on Side panels).	从 Gamespace 打开游戏（或开启侧边面板）时会显示准星。
 The game lobby with tools, side panels over the game and a floating music player.	游戏大厅，含工具箱、游戏中的侧边面板和悬浮音乐播放器。
 The list is empty.	列表为空。
+The look area uses the mouse movement	视角区域使用鼠标移动
+The macro taps the middle of the screen. Change its script in the app: Keymap > Macros.	该宏会点按屏幕中央。请在应用中修改脚本：键位 > 宏。
 The mouse mapping is not running. Start it with the Mouse mapping switch.	鼠标映射未运行。请用“鼠标映射”开关启动。
+The mouse turns the camera	鼠标转动视角
+The mouse wheel scrolls here. Drag the circle to the place.	鼠标滚轮在此处滚动。请把圆圈拖到相应位置。
 The player is hidden	播放器已隐藏
 The player is showing	播放器正在显示
 The screen stays on while a game is open from Gamespace (or Side panels is on).	从 Gamespace 打开游戏（或开启侧边面板）期间，屏幕保持常亮。
+The server did not come up. See Diagnostics.	服务端未能启动。请查看诊断信息。
+The server is not ready: keys cannot be learned	服务端未就绪：无法录入按键
+The server is not running.	服务端未运行。
+The server is not running. Start it from a computer first (see the steps).	服务端未运行。请先从电脑启动（见步骤）。
+The server is not running: choose from the list.	服务端未运行：请从列表中选择。
+The wheel scrolls at a spot (zoom, lists)	滚轮在某个位置滚动（缩放、列表）
+Theme	主题
+There are changes. Press Exit again to throw them away.	有未保存的更改。再按一次“退出”将放弃这些更改。
+There is only one look area	只能有一个视角区域
+There is only one move stick	只能有一个移动摇杆
+This game is not installed	未安装此游戏
+This method needs ADB pairing inside the app, which is not in this version. Use Shizuku instead: with Wireless debugging (Android 11 or newer) it also starts without a computer.	此方式需要在应用内进行 ADB 配对，当前版本尚未提供。请改用 Shizuku：配合“无线调试”（Android 11 及以上）同样无需电脑即可启动。
+Time	时间
 Toolbox	工具箱
+Tools	工具
+Turn the screen to landscape while mapping (like a game booster)	映射时将屏幕转为横屏（类似游戏加速器）
+Type with keyboard	用键盘打字
+Type with keyboard key	键盘打字键
+Typing: keys go to the game. ESC to leave.	打字模式：按键会发送到游戏。按 ESC 退出。
+Typing: the keyboard types into the game (chat). ESC leaves it. You can also start it from the side menu.	打字模式：键盘会向游戏中输入文字（聊天）。按 ESC 退出。也可以从侧边菜单启动。
+Use Shizuku	使用 Shizuku
+Use a keyboard key	使用键盘按键
 Use a mouse and keyboard in your games, like on a computer: keys and clicks become touches.	像在电脑上一样用鼠标和键盘玩游戏：按键和点击会变成触控。
+Volume +	音量 +
+Volume -	音量 -
+White	白色
+Wireless activation	无线激活
+Works with the music player that shows a media notification, Rofpalys included.	适用于会显示媒体通知的音乐播放器，包括 Rofpalys。
+Yellow	黄色
+arrow	箭头
+both	两者
+cross	十字
+dot	圆点
+hold	按住
+loop	循环
+off	关
+on	开
+press	按下
+press: once. hold: while held. loop: again and again while held. toggle: on / off. release: when you let go. both: on press and on release.	按下：触发一次。按住：按住期间持续。循环：按住期间反复触发。切换：开 / 关。松开：松手时触发。两者：按下和松开时都触发。
+release	松开
+ring	圆环
+selected one	已选中的配置
 song info is not allowed yet	尚未允许读取歌曲信息
 starts	次启动
+tap	点按
+toggle	切换
