@@ -6,6 +6,7 @@ A key for music, volume, Home or Back	用于音乐、音量、主页或返回的
 A key runs a series of touches	一个按键执行一连串触控
 A key slides a finger from one spot to another	一个按键让手指从一处滑到另一处
 A key touches a spot on the screen	一个按键点按屏幕上的一个位置
+A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys.	悬浮在游戏上方的小型 Rofpalys 播放器：歌曲封面、进度、按钮和歌曲搜索。可随意拖动，点按图片即可在 Rofpalys 中打开该歌曲。
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	悬浮在游戏上方的小型播放器：显示歌曲、封面、进度和控制按钮。可随意拖动，点按即可展开。
 Action	动作
 Activation	激活
@@ -206,6 +207,7 @@ No limit	不限制
 No music app chosen. Choose one in the app: Music tab.	尚未选择音乐应用。请在应用的“音乐”标签页中选择。
 No music playing	没有正在播放的音乐
 No server found. Start it first.	未找到服务端，请先启动。
+No songs found	没有找到歌曲
 No typing key	无打字键
 Not available in this version	此版本暂不可用
 Nothing here yet. Press + Add component.	这里还没有内容。请点“+ 添加组件”。
@@ -216,6 +218,8 @@ OK	确定
 Only the left or the right mouse button	仅限鼠标左键或右键
 Opacity	不透明度
 Open Diagnostics in Tools.	请在“工具”中打开诊断信息。
+Open Rofpalys	打开 Rofpalys
+Open Rofpalys, sign in and play a song first.	请先打开 Rofpalys、登录并播放一首歌。
 Open Shizuku	打开 Shizuku
 Open music app	打开音乐应用
 Open the last choice next time without asking	下次直接打开上次的选择，不再询问
@@ -291,6 +295,7 @@ Screenshot	截图
 Screenshot saved in Pictures/KytoGamespace	截图已保存到 Pictures/KytoGamespace
 Script	脚本
 Search	搜索
+Search songs	搜索歌曲
 Select	选择
 Select a button first	请先选择一个按钮
 Selected game	已选游戏
@@ -347,6 +352,7 @@ Tap + to add your games.	点按 + 添加你的游戏。
 Tap here to allow notification access (to see the song)	点按此处允许通知访问（以显示歌曲）
 Tap here, then press a key on your keyboard (for example N): it is used right away	点这里，然后按键盘上的一个键（例如 N）：会立即生效
 Tap length (ms)	点按时长（毫秒）
+Tap the picture to open Rofpalys	点按图片打开 Rofpalys
 Tap the picture to open the music app	点按图片打开音乐应用
 Tap the ring to clean the RAM	点按圆环清理内存
 Taps again and again while you hold the key	按住按键期间不断点按

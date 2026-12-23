@@ -147,6 +147,18 @@ public class RofpalysActivity extends Activity {
             String u = d.getQueryParameter("u");
             if (u != null && !normalize(u).isEmpty()) { loadShell("#connect=" + Uri.encode(u)); return; }
         }
+        String route = i == null ? null : i.getStringExtra("route");       // from the floating player of Kyto: "now" (the song that plays) or "search"
+        if (route != null && web.getUrl() != null && isServer(pageUrl)) {
+            if (route.equals("now")) {
+                exec("window.RW&&RW.np&&RW.np.open('now')");
+            } else if (route.equals("search")) {
+                String q = i.getStringExtra("q");
+                q = q == null ? "" : q.trim();
+                String hash = q.isEmpty() ? "'#/search'" : "'#/search/'+encodeURIComponent(" + JSONObject.quote(q) + ")";
+                exec("window.RW&&RW.go&&RW.go(" + hash + ")");
+            }
+            return;
+        }
         if (web.getUrl() == null) loadShell("");
     }
 
@@ -185,6 +197,27 @@ public class RofpalysActivity extends Activity {
             @Override
             public void run() { if (web != null) web.evaluateJavascript(js, null); }
         });
+    }
+
+    /** run a script in the page and give back its result (the search of the floating player); wakes the page when it was paused */
+    void eval(final String js, final android.webkit.ValueCallback<String> cb) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (web == null) {
+                    if (cb != null) cb.onReceiveValue(null);
+                    return;
+                }
+                web.onResume();
+                web.resumeTimers();
+                web.evaluateJavascript(js, cb);
+            }
+        });
+    }
+
+    /** true while the page of the server (not the connect screen) is shown: only then does the page know the songs */
+    boolean onServerPage() {
+        return isServer(pageUrl);
     }
 
     /* ---------------------------------------------------------------- what may be opened */

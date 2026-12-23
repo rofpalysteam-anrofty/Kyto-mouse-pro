@@ -34,7 +34,7 @@ Ini aplikasi independen dan orisinal. Tidak terkait dan tidak menyalin aplikasi 
 - **Landscape otomatis** seperti game booster saat pemetaan berjalan
 - **Tombol bulat berlogo di dalam game**: menu samping (profil, keymap, pengaturan, mengetik, musik, pengelola tugas, tombol sistem)
 - **Daftar game**: tambahkan gamemu, satu profil untuk tiap game, MAIN menjalankan semuanya
-- **Musik**: kontrol lagu (Rofpalys atau pemutar lain yang punya notifikasi media) dari aplikasi, menu K dan tombol keyboard
+- **Musik**: pemutar Rofpalys melayang di atas game (cover, progres, tombol, pencari lagu); tombol media untuk pemutar lain
 - Pengaturan: polling rate mouse tertinggi (125 / 250 / 500 / tanpa batas), titik sentuh, warna indikator, ukuran pointer
 - Profil (gandakan, ganti nama, ekspor/impor), tombol jeda, tema Hitam / Merah dan Hitam / Biru
 
@@ -65,7 +65,9 @@ APK ditandatangani dengan kunci sementara sampai pemilik repo memasang kunci tet
 
 **Rofpalys sudah ada di dalam app.** Pilih **Rofpalys** di layar awal (atau tekan-tahan ikon app > Rofpalys). Di layar pertamanya masukkan alamat server Rofpalys-mu (HP yang menjalankan `rofpalys web --tunnel`), masuk seperti di app Rofpalys, lalu putar. Notifikasinya sama seperti app Rofpalys (sampul, progres, sebelumnya / putar / berikutnya, juga di layar kunci) dan musik tetap jalan saat kamu keluar. Ia berjalan di proses dan kartu "aplikasi terbaru" sendiri, jadi tidak mengganggu mouse mapping; menggeser kartu itu (atau Kyto) menghentikan musik. Tombol "Buka di app" di halaman web Rofpalys (`rofpalys://connect?...`) juga membukanya. Karena yang tampil adalah Rofpalys dari server **milikmu**, lagu, akun, dan chat tetap di servermu; app ini hanya menyimpan alamat server dan bahasa.
 
-Tab **Musik** (dan menu **K**) mengirim tombol media seperti yang dikirim headset, jadi lagu yang sedang diputar menjawab: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (notifikasi medianya, versi 5.19 ke atas) atau pemutar lain. Tombol seperti F7 - F12 bisa diikat ke putar / jeda, lagu berikutnya / sebelumnya dan volume saat main. Aplikasi tidak bisa menampilkan judul lagu.
+**Pemutar melayang** (Gamespace > Musik, atau tile-nya) hanya mengontrol Rofpalys bawaan: gambarnya adalah cover lagu yang sedang diputar (ketuk untuk membuka lagunya di Rofpalys), ada bilah progres, sebelumnya / putar / berikutnya, volume, dan **tombol cari** yang membuka Rofpalys kecil di atas game - ketik, ketuk lagu, lagu diputar. Tidak butuh akses notifikasi. Ia hidup di proses Rofpalys, jadi menggeser kartu Rofpalys / Kyto juga menutup pemutar melayang.
+
+Menu **K** (dan Mobile PC > Musik) mengirim tombol media seperti yang dikirim headset, jadi lagu yang sedang diputar menjawab: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (notifikasi medianya, versi 5.19 ke atas) atau pemutar lain. Tombol seperti F7 - F12 bisa diikat ke putar / jeda, lagu berikutnya / sebelumnya dan volume saat main. Aplikasi tidak bisa menampilkan judul lagu.
 
 ## Harap dibaca
 

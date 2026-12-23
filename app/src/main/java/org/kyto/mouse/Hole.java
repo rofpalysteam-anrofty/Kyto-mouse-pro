@@ -339,7 +339,7 @@ final class Hole {
         static final int CHIP = 0, SIGNAL = 1, THERMO = 2, STAR = 3, CLIP = 4, NO = 5, PAD = 6, CLEAN = 7, GEAR = 8, GLOBE = 9, MUSIC = 10,
                 CAMERA = 11, RECORD = 12, FAN = 13, SUN = 14, VOLUME = 15, BOLT = 16, CROSS = 17, PLUS = 18, GRID = 19, PLAY = 20, MOUSE = 21,
                 EYE = 22, ROTATE = 23, HOME = 24, CHEVRON = 25, BATTERY = 26, PREV = 27, NEXT = 28, PAUSE = 29, SCREEN = 30,
-                PALETTE = 31, CLOCK = 32, TAP = 33, SPEED = 34, MUTE = 35, PULSE = 36;
+                PALETTE = 31, CLOCK = 32, TAP = 33, SPEED = 34, MUTE = 35, PULSE = 36, SEARCH = 37, CLOSE = 38;
         private final int kind, color;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -665,6 +665,18 @@ final class Hole {
                     c.drawCircle(12, 7, 1.5f, p);
                     c.drawCircle(16.2f, 10, 1.5f, p);
                     c.drawCircle(15.5f, 15.2f, 1.5f, p);
+                    break;
+                }
+                case SEARCH: {
+                    stroke();
+                    c.drawCircle(10f, 10f, 6.4f, p);
+                    c.drawLine(14.8f, 14.8f, 20.5f, 20.5f, p);
+                    break;
+                }
+                case CLOSE: {
+                    stroke();
+                    c.drawLine(6f, 6f, 18f, 18f, p);
+                    c.drawLine(18f, 6f, 6f, 18f, p);
                     break;
                 }
                 case CLOCK: {

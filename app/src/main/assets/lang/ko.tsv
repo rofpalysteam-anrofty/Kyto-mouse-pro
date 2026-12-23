@@ -6,6 +6,7 @@ A key for music, volume, Home or Back	음악, 볼륨, 홈, 뒤로 가기용 키
 A key runs a series of touches	키 하나로 여러 번의 터치를 실행
 A key slides a finger from one spot to another	키 하나로 손가락을 한 곳에서 다른 곳으로 밀기
 A key touches a spot on the screen	키 하나로 화면의 한 지점을 터치
+A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys.	게임 위에 떠 있는 작은 Rofpalys 플레이어: 노래 커버, 진행 상황, 버튼, 노래 검색. 어디로든 끌어 놓을 수 있고, 그림을 누르면 Rofpalys에서 그 노래가 열립니다.
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	게임 위에 떠 있는 작은 플레이어입니다. 곡, 앨범 이미지, 진행 상황, 버튼을 보여 줍니다. 원하는 곳으로 끌어 놓고, 탭하면 열립니다.
 Action	동작
 Activation	활성화
@@ -206,6 +207,7 @@ No limit	제한 없음
 No music app chosen. Choose one in the app: Music tab.	선택된 음악 앱이 없습니다. 앱의 음악 탭에서 선택하세요.
 No music playing	재생 중인 음악이 없습니다
 No server found. Start it first.	서버를 찾을 수 없습니다. 먼저 시작하세요.
+No songs found	노래를 찾을 수 없습니다
 No typing key	입력 키 없음
 Not available in this version	이 버전에서는 사용할 수 없습니다
 Nothing here yet. Press + Add component.	아직 아무것도 없습니다. ‘+ 구성요소 추가’를 누르세요.
@@ -216,6 +218,8 @@ OK	확인
 Only the left or the right mouse button	마우스 왼쪽 또는 오른쪽 버튼만
 Opacity	불투명도
 Open Diagnostics in Tools.	도구에서 진단을 여세요.
+Open Rofpalys	Rofpalys 열기
+Open Rofpalys, sign in and play a song first.	먼저 Rofpalys를 열고 로그인한 뒤 노래를 재생하세요.
 Open Shizuku	Shizuku 열기
 Open music app	음악 앱 열기
 Open the last choice next time without asking	다음부터 묻지 않고 마지막 선택으로 열기
@@ -291,6 +295,7 @@ Screenshot	스크린샷
 Screenshot saved in Pictures/KytoGamespace	스크린샷이 Pictures/KytoGamespace에 저장되었습니다
 Script	스크립트
 Search	검색
+Search songs	노래 검색
 Select	선택
 Select a button first	먼저 버튼을 선택하세요
 Selected game	선택한 게임
@@ -347,6 +352,7 @@ Tap + to add your games.	+를 눌러 게임을 추가하세요.
 Tap here to allow notification access (to see the song)	여기를 눌러 알림 접근을 허용하세요 (곡을 표시하기 위해)
 Tap here, then press a key on your keyboard (for example N): it is used right away	여기를 탭한 뒤 키보드의 키(예: N)를 누르면 바로 사용됩니다
 Tap length (ms)	탭 길이 (ms)
+Tap the picture to open Rofpalys	그림을 누르면 Rofpalys가 열립니다
 Tap the picture to open the music app	이미지를 누르면 음악 앱이 열립니다
 Tap the ring to clean the RAM	링을 눌러 RAM 정리
 Taps again and again while you hold the key	키를 누르는 동안 계속 탭

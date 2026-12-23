@@ -49,6 +49,16 @@ public class RofpalysPlayback extends Service {
     static final String A_STOP = "org.kyto.mouse.rofpalys.STOP";
     static final int ACCENT = 0xFFFF8A1E;                           // the amber of the Gamespace theme
 
+    /**
+     * What plays now, for the floating player (it lives in the same process, so it reads these directly): the song, its place and when that place was
+     * true. The place moves on by itself while it plays: position + (now - at).
+     */
+    static volatile String sId = "", sTitle = "", sArtist = "";
+    static volatile boolean sPlaying;
+    static volatile long sDur, sPos, sPosAt;
+    /** called (from any thread) when the state above changed */
+    static volatile Runnable stateListener;
+
     static volatile RofpalysPlayback instance;
     /** the cover of the song that plays (a small picture sent by the page) and the song it belongs to */
     static volatile Bitmap artBitmap;
@@ -80,11 +90,20 @@ public class RofpalysPlayback extends Service {
     /** called from the page (nowPlaying). art = the cover of this song (null: the page sends it a moment later, or the song has none) */
     static void push(Context c, String id, String title, String artist, boolean playing, long durMs, long posMs, Bitmap art) {
         if (id == null) id = "";
+        sId = id;
+        sTitle = title == null ? "" : title;
+        sArtist = artist == null ? "" : artist;
+        sPlaying = playing;
+        sDur = durMs;
+        sPos = posMs;
+        sPosAt = SystemClock.elapsedRealtime();
         if (art != null) { artBitmap = art; artSong = id; }
         else if (!id.equals(artSong)) { artBitmap = null; artSong = ""; }      // another song: the cover of the old one must not stay
+        Runnable l = stateListener;
+        if (l != null) l.run();
         RofpalysPlayback s = instance;
         if (s != null) { s.update(id, title, artist, playing, durMs, posMs); return; }
-        if (!playing || title.isEmpty()) return;                               // nothing to show before the first song plays
+        if (!playing || sTitle.isEmpty()) return;                              // nothing to show before the first song plays
         Intent i = new Intent(c, RofpalysPlayback.class).setAction(A_PUSH)
                 .putExtra("id", id).putExtra("title", title).putExtra("artist", artist).putExtra("playing", playing)
                 .putExtra("dur", durMs).putExtra("pos", posMs);
@@ -101,6 +120,22 @@ public class RofpalysPlayback extends Service {
         else c.stopService(new Intent(c, RofpalysPlayback.class));
         artBitmap = null;
         artSong = "";
+        sId = "";
+        sTitle = "";
+        sArtist = "";
+        sPlaying = false;
+        sDur = 0;
+        sPos = 0;
+        Runnable l = stateListener;
+        if (l != null) l.run();
+    }
+
+    /** run a command in the page: toggle, play, pause, next, prev or seek:<seconds>. false when the page is not there. */
+    static boolean command(String c) {
+        RofpalysActivity m = RofpalysActivity.current;
+        if (m == null) return false;
+        m.exec("window.RofpalysNative&&RofpalysNative.cmd('" + c + "')");        // c is one of our own fixed words (or seek:<number>)
+        return true;
     }
 
     @Override
@@ -151,8 +186,7 @@ public class RofpalysPlayback extends Service {
     }
 
     private void cmd(String c) {
-        RofpalysActivity m = RofpalysActivity.current;
-        if (m != null) m.exec("window.RofpalysNative&&RofpalysNative.cmd('" + c + "')");   // c is one of our own fixed words (or seek:<number>)
+        command(c);
     }
 
     void update(final String id, final String t, final String ar, final boolean p, final long d, final long pos) {

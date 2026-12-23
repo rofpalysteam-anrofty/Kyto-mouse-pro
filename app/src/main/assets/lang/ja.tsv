@@ -6,6 +6,7 @@ A key for music, volume, Home or Back	音楽・音量・ホーム・戻る用の
 A key runs a series of touches	1つのキーで一連のタッチを実行
 A key slides a finger from one spot to another	1つのキーで指をある場所から別の場所へスライド
 A key touches a spot on the screen	1つのキーで画面上の一点をタッチ
+A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys.	ゲームの上に浮かぶ小さな Rofpalys プレーヤー：ジャケット、進行状況、ボタン、曲の検索。自由にドラッグでき、画像をタップするとその曲が Rofpalys で開きます。
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	ゲームの上に浮かぶ小さなプレイヤー。曲名・ジャケット・進行状況・ボタンを表示します。好きな場所にドラッグでき、タップで開きます。
 Action	アクション
 Activation	有効化
@@ -206,6 +207,7 @@ No limit	制限なし
 No music app chosen. Choose one in the app: Music tab.	音楽アプリが選ばれていません。アプリの音楽タブで選んでください。
 No music playing	再生中の音楽はありません
 No server found. Start it first.	サーバーが見つかりません。先に起動してください。
+No songs found	曲が見つかりません
 No typing key	入力キーなし
 Not available in this version	このバージョンでは利用できません
 Nothing here yet. Press + Add component.	ここにはまだ何もありません。「+ コンポーネントを追加」を押してください。
@@ -216,6 +218,8 @@ OK	OK
 Only the left or the right mouse button	マウスの左ボタンか右ボタンだけ
 Opacity	不透明度
 Open Diagnostics in Tools.	「ツール」で診断を開いてください。
+Open Rofpalys	Rofpalys を開く
+Open Rofpalys, sign in and play a song first.	先に Rofpalys を開いてサインインし、曲を再生してください。
 Open Shizuku	Shizuku を開く
 Open music app	音楽アプリを開く
 Open the last choice next time without asking	次回から確認せず前回の選択を開く
@@ -291,6 +295,7 @@ Screenshot	スクリーンショット
 Screenshot saved in Pictures/KytoGamespace	スクリーンショットを Pictures/KytoGamespace に保存しました
 Script	スクリプト
 Search	検索
+Search songs	曲を検索
 Select	選択
 Select a button first	先にボタンを選択してください
 Selected game	選択中のゲーム
@@ -347,6 +352,7 @@ Tap + to add your games.	+ をタップしてゲームを追加します。
 Tap here to allow notification access (to see the song)	ここをタップして通知へのアクセスを許可（曲を表示するため）
 Tap here, then press a key on your keyboard (for example N): it is used right away	ここをタップしてからキーボードのキー（例：N）を押すと、すぐに使われます
 Tap length (ms)	タップ時間（ms）
+Tap the picture to open Rofpalys	画像をタップして Rofpalys を開く
 Tap the picture to open the music app	画像をタップすると音楽アプリが開きます
 Tap the ring to clean the RAM	リングをタップしてRAMをクリーニング
 Taps again and again while you hold the key	キーを押している間、何度もタップし続ける

@@ -6,6 +6,7 @@ A key for music, volume, Home or Back	Eine Taste für Musik, Lautstärke, Home o
 A key runs a series of touches	Eine Taste führt eine Reihe von Berührungen aus
 A key slides a finger from one spot to another	Eine Taste wischt einen Finger von einer Stelle zur anderen
 A key touches a spot on the screen	Eine Taste berührt eine Stelle auf dem Bildschirm
+A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys.	Ein kleiner Rofpalys-Player, der über deinem Spiel schwebt: Cover, Fortschritt, Tasten und Songsuche. Beliebig verschiebbar; Tippe auf das Bild, um den Song in Rofpalys zu öffnen.
 A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open.	Ein kleiner Player, der über deinem Spiel schwebt: Titel, Bild, Fortschritt und Tasten. Ziehe ihn beliebig, tippe zum Öffnen.
 Action	Aktion
 Activation	Aktivierung
@@ -206,6 +207,7 @@ No limit	Kein Limit
 No music app chosen. Choose one in the app: Music tab.	Keine Musik-App gewählt. Wähle eine in der App: Tab „Music“.
 No music playing	Keine Musik aktiv
 No server found. Start it first.	Kein Server gefunden. Starte ihn zuerst.
+No songs found	Keine Songs gefunden
 No typing key	Keine Tipp-Taste
 Not available in this version	In dieser Version nicht verfügbar
 Nothing here yet. Press + Add component.	Noch nichts hier. Tippe auf „+ Komponente hinzufügen“.
@@ -216,6 +218,8 @@ OK	OK
 Only the left or the right mouse button	Nur die linke oder rechte Maustaste
 Opacity	Deckkraft
 Open Diagnostics in Tools.	Öffne die Diagnose unter „Werkzeuge“.
+Open Rofpalys	Rofpalys öffnen
+Open Rofpalys, sign in and play a song first.	Öffne zuerst Rofpalys, melde dich an und spiele einen Song ab.
 Open Shizuku	Shizuku öffnen
 Open music app	Musik-App öffnen
 Open the last choice next time without asking	Nächstes Mal ohne Nachfrage die letzte Wahl öffnen
@@ -291,6 +295,7 @@ Screenshot	Screenshot
 Screenshot saved in Pictures/KytoGamespace	Screenshot gespeichert in Pictures/KytoGamespace
 Script	Skript
 Search	Suchen
+Search songs	Songs suchen
 Select	Auswählen
 Select a button first	Wähle zuerst eine Schaltfläche
 Selected game	Ausgewähltes Spiel
@@ -347,6 +352,7 @@ Tap + to add your games.	Tippe auf +, um deine Spiele hinzuzufügen.
 Tap here to allow notification access (to see the song)	Hier tippen, um Zugriff auf Benachrichtigungen zu erlauben (um den Titel zu sehen)
 Tap here, then press a key on your keyboard (for example N): it is used right away	Tippe hier und drücke dann eine Taste auf deiner Tastatur (zum Beispiel N): Sie wird sofort verwendet
 Tap length (ms)	Tippdauer (ms)
+Tap the picture to open Rofpalys	Tippe auf das Bild, um Rofpalys zu öffnen
 Tap the picture to open the music app	Tippe auf das Bild, um die Musik-App zu öffnen
 Tap the ring to clean the RAM	Tippe auf den Ring, um den RAM zu bereinigen
 Taps again and again while you hold the key	Tippt immer wieder, solange du die Taste hältst

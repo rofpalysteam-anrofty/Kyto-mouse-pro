@@ -290,6 +290,9 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
             col.setGravity(Gravity.CENTER_HORIZONTAL);
             col.setPadding(dp(22), dp(4), dp(22), 0);
             tabText[i] = label(names[i].toUpperCase(Locale.ROOT), 15, Hole.DIM, true);
+            tabText[i].setSingleLine(true);                  // a label must never wrap (the last letter was cut off)
+            tabText[i].setMinWidth(dp(64));
+            tabText[i].setGravity(Gravity.CENTER);
             col.addView(tabText[i]);
             tabLine[i] = new View(this);
             tabLine[i].setBackgroundColor(Hole.AMBER);
@@ -740,7 +743,7 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(26), 0, 0, 0);
         col.addView(label(T.s("Floating music"), 24, Hole.TEXT, true));
-        TextView hint = label(T.s("A small player that floats over your game: song, picture, progress and buttons. Drag it anywhere, tap it to open."), 13, Hole.DIM, false);
+        TextView hint = label(T.s("A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys."), 13, Hole.DIM, false);
         hint.setPadding(0, dp(2), 0, dp(10));
         col.addView(hint, new LinearLayout.LayoutParams(dp(420), -2));
         musicState = label("", 13, Hole.DIM, false);
@@ -749,10 +752,10 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         LinearLayout buttons = new LinearLayout(this);
         buttons.setGravity(Gravity.CENTER_VERTICAL);
         buttons.setPadding(0, dp(12), 0, 0);
-        buttons.addView(hex(MusicWidget.running ? T.s("Hide player") : T.s("Show player"), new View.OnClickListener() {
+        buttons.addView(hex(MusicWidget.isRunning(this) ? T.s("Hide player") : T.s("Show player"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (MusicWidget.running) {
+                if (MusicWidget.isRunning(GamespaceActivity.this)) {
                     MusicWidget.stop(GamespaceActivity.this);
                 } else {
                     String p = MusicWidget.start(GamespaceActivity.this);
@@ -771,54 +774,21 @@ public class GamespaceActivity extends Activity implements GsTools.Host {
         }), new LinearLayout.LayoutParams(dp(150), dp(40)));
         LinearLayout.LayoutParams second = new LinearLayout.LayoutParams(-2, dp(40));
         second.leftMargin = dp(10);
-        buttons.addView(hex(T.s("Open music app"), new View.OnClickListener() {
+        buttons.addView(hex(T.s("Open Rofpalys"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!Music.openPlayer(GamespaceActivity.this)) toast(T.s("That did not work"));
+                if (!Music.openRofpalys(GamespaceActivity.this)) toast(T.s("That did not work"));
             }
         }), second);
-        if (!MusicWidget.listenerAllowed(this)) {
-            LinearLayout.LayoutParams third = new LinearLayout.LayoutParams(-2, dp(40));
-            third.leftMargin = dp(10);
-            buttons.addView(hex(T.s("Allow song info"), new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    try {
-                        startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
-                    } catch (Throwable t) {
-                        toast(String.valueOf(t.getMessage()));
-                    }
-                }
-            }), third);
-        }
         col.addView(buttons);
 
-        LinearLayout keys = new LinearLayout(this);
-        keys.setGravity(Gravity.CENTER_VERTICAL);
-        keys.setPadding(0, dp(14), 0, 0);
-        keys.addView(musicKey(Hole.Icon.PREV, "prev"), withMargin(0, 0, dp(10), 0));
-        keys.addView(musicKey(Hole.Icon.PLAY, "play_pause"), withMargin(0, 0, dp(10), 0));
-        keys.addView(musicKey(Hole.Icon.NEXT, "next"), withMargin(0, 0, dp(18), 0));
-        keys.addView(musicKey(Hole.Icon.VOLUME, "vol_down"), withMargin(0, 0, dp(10), 0));
-        keys.addView(musicKey(Hole.Icon.PLUS, "vol_up"), withMargin(0, 0, 0, 0));
-        col.addView(keys);
         row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
         return row;
     }
 
-    private View musicKey(int kind, final String action) {
-        return round(kind, Hole.AMBER2, 46, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!Music.press(GamespaceActivity.this, backend, action)) toast(T.s("That did not work"));
-            }
-        });
-    }
-
     private void showMusicState() {
-        boolean on = MusicWidget.running;
-        musicState.setText((on ? T.s("The player is showing") : T.s("The player is hidden"))
-                + (MusicWidget.listenerAllowed(this) ? "" : " \u00B7 " + T.s("song info is not allowed yet")));
+        boolean on = MusicWidget.isRunning(this);
+        musicState.setText(on ? T.s("The player is showing") : T.s("The player is hidden"));
         musicState.setTextColor(on ? Hole.GREEN : Hole.DIM);
     }
 

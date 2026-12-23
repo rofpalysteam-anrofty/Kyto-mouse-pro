@@ -199,7 +199,7 @@ final class GsTools {
             case "awake": return st.flag("awake", false);
             case "map": return OverlayService.running;
             case "panel": return GamespaceService.running;
-            case "music": return MusicWidget.running;
+            case "music": return MusicWidget.isRunning(c);
             case "hud": return st.flag("hud", false);
             case "break": return st.num("break_min", 0) > 0;
             case "eye": return st.num("eye_level", 0) > 0;
@@ -344,7 +344,7 @@ final class GsTools {
                 break;
             }
             case "music": {
-                if (MusicWidget.running) MusicWidget.stop(c);
+                if (MusicWidget.isRunning(c)) MusicWidget.stop(c);
                 else {
                     String p = MusicWidget.start(c);
                     if (p != null) h.toast(p);

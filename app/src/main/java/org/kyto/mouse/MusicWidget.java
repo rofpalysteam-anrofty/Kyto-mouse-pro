@@ -1,76 +1,110 @@
 // Kyto Mouse Pro - SPDX-License-Identifier: BSL-1.0
 package org.kyto.mouse;
 
+import android.app.ActivityManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSessionManager;
-import android.media.session.PlaybackState;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.DisplayMetrics;
+import android.util.LruCache;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.CookieManager;
+import android.webkit.ValueCallback;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
- * The floating music player: a small round button (or, opened, a card) that floats over everything, also over a game. It shows the song
- * of the player that is playing (Rofpalys or any other) with its picture and progress, and has previous / play / next, a seek bar and
- * volume. The song information needs "notification access" (the person allows it once); without it the buttons still work.
+ * The floating Rofpalys player: a small round button (or, opened, a card) that floats over everything, also over a game. It controls the
+ * Rofpalys of this app only: the picture is the cover of the song that plays, the progress bar, previous / play / next and volume work on it, a tap
+ * on the picture opens that song in Rofpalys, and the magnifier opens a small Rofpalys: search for a song, tap it and it plays.
+ *
+ * It runs in the process ":rofpalys" (like the Rofpalys page and its notification), so it reads the song straight from RofpalysPlayback and talks to
+ * the page through RofpalysActivity. Because of that it must not write Store (the main process owns that file): its own small settings are in
+ * their own file.
  */
 public class MusicWidget extends Service {
     private static final String A_START = "org.kyto.mouse.MW_START", A_STOP = "org.kyto.mouse.MW_STOP";
     private static final String CHANNEL = "kyto_music";
     private static final int NOTE = 7342;
+    /** only true inside the process ":rofpalys"; the rest of the app asks isRunning() */
     static volatile boolean running;
 
     private WindowManager wm;
     private WindowManager.LayoutParams lp;
     private FrameLayout root;
-    private View bubble, card;
+    private View bubble, card, seekView, rowView;
     private ImageView bubbleArt, art, playBtn;
     private TextView title, artist, time;
     private Seek seek;
     private Eq eq;
-    private TextView access;
+    private LinearLayout mini, results;
+    private ScrollView resultsScroll;
+    private EditText query;
+    private SharedPreferences prefs;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private MediaSessionManager msm;
-    private ComponentName listener;
-    private MediaController ctl;
-    private boolean expanded, dragging;
+    private boolean expanded, miniOpen;
+    private int savedY, seq;
     private float d;
+    private ExecutorService pool;
+    private final LruCache<String, Bitmap> covers = new LruCache<>(80);
 
-    static boolean listenerAllowed(Context c) {
+    /** is the floating player on? (it lives in another process, so a static flag would not tell) */
+    @SuppressWarnings("deprecation")
+    static boolean isRunning(Context c) {
         try {
-            String s = Settings.Secure.getString(c.getContentResolver(), "enabled_notification_listeners");
-            return s != null && s.contains(c.getPackageName());
-        } catch (Throwable t) {
-            return false;
+            ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+            if (am == null) return false;
+            for (ActivityManager.RunningServiceInfo i : am.getRunningServices(200)) {
+                if (MusicWidget.class.getName().equals(i.service.getClassName())) return true;
+            }
+        } catch (Throwable ignore) {
         }
+        return false;
     }
 
     /** Starts the floating player. Returns null when it started, else what is missing. */
@@ -93,36 +127,20 @@ public class MusicWidget extends Service {
         return Math.round(v * d);
     }
 
-    private final MediaController.Callback cb = new MediaController.Callback() {
-        @Override
-        public void onMetadataChanged(MediaMetadata m) {
-            show();
-        }
-
-        @Override
-        public void onPlaybackStateChanged(PlaybackState s) {
-            show();
-        }
-
-        @Override
-        public void onSessionDestroyed() {
-            bind();
-        }
-    };
-
-    private final MediaSessionManager.OnActiveSessionsChangedListener sessions = new MediaSessionManager.OnActiveSessionsChangedListener() {
-        @Override
-        public void onActiveSessionsChanged(List<MediaController> list) {
-            bind();
-        }
-    };
-
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             if (!running) return;
             progress();
             h.postDelayed(this, 500);
+        }
+    };
+
+    /** the song changed (told from the thread of the page): show it on the main thread */
+    private final Runnable changed = new Runnable() {
+        @Override
+        public void run() {
+            show();
         }
     };
 
@@ -138,19 +156,16 @@ public class MusicWidget extends Service {
             return START_NOT_STICKY;
         }
         if (root == null) build();
-        running = true;
+        running = root != null;
         return START_NOT_STICKY;
     }
 
     @Override
     public void onDestroy() {
         running = false;
+        RofpalysPlayback.stateListener = null;
         h.removeCallbacksAndMessages(null);
-        try {
-            if (msm != null) msm.removeOnActiveSessionsChangedListener(sessions);
-        } catch (Throwable ignore) {
-        }
-        if (ctl != null) ctl.unregisterCallback(cb);
+        if (pool != null) pool.shutdownNow();
         if (root != null && wm != null) {
             try {
                 wm.removeView(root);
@@ -205,12 +220,20 @@ public class MusicWidget extends Service {
     private void build() {
         d = getResources().getDisplayMetrics().density;
         wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
-        msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
-        listener = new ComponentName(this, MusicListener.class);
-        final Store st = Store.get(this);
-        expanded = st.flag("mw_open", true);
+        prefs = getSharedPreferences("rofpalys_widget", MODE_PRIVATE);
+        pool = Executors.newFixedThreadPool(2);
+        expanded = prefs.getBoolean("open", true);
 
-        root = new FrameLayout(this);
+        root = new FrameLayout(this) {
+            @Override
+            public boolean dispatchKeyEvent(KeyEvent e) {
+                if (miniOpen && e.getKeyCode() == KeyEvent.KEYCODE_BACK) {      // Back closes the small Rofpalys (the window has the keyboard focus while it is open)
+                    if (e.getAction() == KeyEvent.ACTION_UP) closeMini();
+                    return true;
+                }
+                return super.dispatchKeyEvent(e);
+            }
+        };
 
         // the round button
         bubble = new FrameLayout(this);
@@ -265,55 +288,53 @@ public class MusicWidget extends Service {
         c.addView(top, new LinearLayout.LayoutParams(dp(300), -2));
 
         seek = new Seek(this);
+        seekView = seek;
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(18));
         sp.topMargin = dp(6);
         c.addView(seek, sp);
 
         LinearLayout row = new LinearLayout(this);
+        rowView = row;
         row.setGravity(Gravity.CENTER);
-        row.addView(iconBtn(Hole.Icon.PREV, 42, new Runnable() {
+        row.addView(iconBtn(Hole.Icon.PREV, 40, new Runnable() {
             @Override
             public void run() {
-                if (ctl != null) ctl.getTransportControls().skipToPrevious();
-                else Music.press(MusicWidget.this, Backend.get(MusicWidget.this), "prev");
+                if (!RofpalysPlayback.command("prev")) openRofpalys(null, null);
             }
         }));
         playBtn = iconBtn(Hole.Icon.PLAY, 50, new Runnable() {
             @Override
             public void run() {
-                if (ctl != null) {
-                    PlaybackState s = ctl.getPlaybackState();
-                    if (s != null && s.getState() == PlaybackState.STATE_PLAYING) ctl.getTransportControls().pause();
-                    else ctl.getTransportControls().play();
-                } else {
-                    Music.press(MusicWidget.this, Backend.get(MusicWidget.this), "play_pause");
-                }
+                if (!RofpalysPlayback.command("toggle")) openRofpalys(null, null);
             }
         });
         playBtn.setBackground(box(0x44FF8A1E, Hole.AMBER, 25));
         row.addView(playBtn);
-        row.addView(iconBtn(Hole.Icon.NEXT, 42, new Runnable() {
+        row.addView(iconBtn(Hole.Icon.NEXT, 40, new Runnable() {
             @Override
             public void run() {
-                if (ctl != null) ctl.getTransportControls().skipToNext();
-                else Music.press(MusicWidget.this, Backend.get(MusicWidget.this), "next");
+                if (!RofpalysPlayback.command("next")) openRofpalys(null, null);
             }
         }));
-        View gap = new View(this);
-        row.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
-        row.addView(iconBtn(Hole.Icon.VOLUME, 38, new Runnable() {
+        row.addView(iconBtn(Hole.Icon.SEARCH, 38, new Runnable() {
             @Override
             public void run() {
-                Music.press(MusicWidget.this, Backend.get(MusicWidget.this), "vol_down");
+                openMini();
             }
-        }));
-        row.addView(iconBtn(Hole.Icon.PLUS, 34, new Runnable() {
+        }), withLeft(6));
+        row.addView(iconBtn(Hole.Icon.VOLUME, 36, new Runnable() {
             @Override
             public void run() {
-                Music.press(MusicWidget.this, Backend.get(MusicWidget.this), "vol_up");
+                volume(-1);
+            }
+        }), withLeft(4));
+        row.addView(iconBtn(Hole.Icon.PLUS, 32, new Runnable() {
+            @Override
+            public void run() {
+                volume(1);
             }
         }));
-        row.addView(iconBtn(Hole.Icon.CHEVRON, 34, new Runnable() {
+        row.addView(iconBtn(Hole.Icon.CHEVRON, 32, new Runnable() {
             @Override
             public void run() {
                 setExpanded(false);
@@ -321,23 +342,9 @@ public class MusicWidget extends Service {
         }));
         c.addView(row, new LinearLayout.LayoutParams(-1, -2));
 
-        access = new TextView(this);
-        access.setTextColor(Hole.AMBER2);
-        access.setTextSize(11.5f);
-        access.setGravity(Gravity.CENTER);
-        access.setText(T.s("Tap here to allow notification access (to see the song)"));
-        access.setPadding(0, dp(4), 0, 0);
-        access.setClickable(true);
-        access.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                try {
-                    startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (Throwable ignore) {
-                }
-            }
-        });
-        c.addView(access);
+        mini = buildMini();
+        mini.setVisibility(View.GONE);
+        c.addView(mini, new LinearLayout.LayoutParams(dp(300), -2));
 
         root.addView(card, new FrameLayout.LayoutParams(-2, -2));
 
@@ -370,12 +377,12 @@ public class MusicWidget extends Service {
                         return true;
                     case MotionEvent.ACTION_UP:
                         if (moved) {
-                            Store.get(MusicWidget.this).setNum("mw_x", lp.x);
-                            Store.get(MusicWidget.this).setNum("mw_y", lp.y);
+                            if (!miniOpen) prefs.edit().putInt("x", lp.x).putInt("y", lp.y).apply();
                         } else if (v == bubble) {
                             setExpanded(true);
                         } else if (v == art) {
-                            if (ctl == null && !Music.openPlayer(MusicWidget.this)) access.performClick();
+                            // the picture: the song that plays, opened in Rofpalys (no song yet: Rofpalys itself)
+                            openRofpalys(RofpalysPlayback.sTitle.isEmpty() ? null : "now", null);
                         }
                         return true;
                     default:
@@ -391,85 +398,380 @@ public class MusicWidget extends Service {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
-        lp.x = st.num("mw_x", dp(14));
-        lp.y = st.num("mw_y", dp(70));
+        lp.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING;
+        lp.x = prefs.getInt("x", dp(14));
+        lp.y = prefs.getInt("y", dp(70));
         try {
             wm.addView(root, lp);
         } catch (Throwable t) {
+            root = null;
             stopSelf();
             return;
         }
         setExpanded(expanded);
-        try {
-            msm.addOnActiveSessionsChangedListener(sessions, listener);
-        } catch (Throwable ignore) {
-        }
-        bind();
+        RofpalysPlayback.stateListener = new Runnable() {
+            @Override
+            public void run() {
+                h.post(changed);
+            }
+        };
         h.post(tick);
     }
 
+    private LinearLayout.LayoutParams withLeft(float leftDp) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+        p.leftMargin = dp(leftDp);
+        return p;
+    }
+
     private void setExpanded(boolean on) {
+        if (!on && miniOpen) closeMini();
         expanded = on;
-        Store.get(this).setFlag("mw_open", on);
+        prefs.edit().putBoolean("open", on).apply();
         card.setVisibility(on ? View.VISIBLE : View.GONE);
         bubble.setVisibility(on ? View.GONE : View.VISIBLE);
         show();
     }
 
-    // ---------------------------------------------------------------- the song
+    private void volume(int dir) {
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI);
+        } catch (Throwable ignore) {
+        }
+    }
 
-    private void bind() {
-        MediaController pick = null;
-        boolean allowed = listenerAllowed(this);
-        if (allowed) {
-            try {
-                List<MediaController> l = msm.getActiveSessions(listener);
-                String pref = Store.get(this).musicPkg();
-                for (MediaController m : l) {
-                    PlaybackState s = m.getPlaybackState();
-                    if (s != null && s.getState() == PlaybackState.STATE_PLAYING) {
-                        pick = m;
-                        break;
+    /** Opens Rofpalys (its own screen): route "now" shows the song that plays, "search" the search page (with q). */
+    private void openRofpalys(String route, String q) {
+        Intent i = new Intent(this, RofpalysActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (route != null) i.putExtra("route", route);
+        if (q != null) i.putExtra("q", q);
+        try {
+            startActivity(i);
+        } catch (Throwable ignore) {
+        }
+        if (miniOpen) closeMini();
+    }
+
+    // ---------------------------------------------------------------- the small Rofpalys: search a song, tap it, it plays
+
+    private final Runnable doSearch = new Runnable() {
+        @Override
+        public void run() {
+            search(query.getText().toString().trim());
+        }
+    };
+
+    private LinearLayout buildMini() {
+        LinearLayout m = new LinearLayout(this);
+        m.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        query = new EditText(this);
+        query.setHint(T.s("Search songs"));
+        query.setHintTextColor(Hole.DIM);
+        query.setTextColor(Hole.TEXT);
+        query.setTextSize(14);
+        query.setSingleLine(true);
+        query.setInputType(InputType.TYPE_CLASS_TEXT);
+        query.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        query.setBackground(box(0xFF14101F, Hole.EDGE, 10));
+        query.setPadding(dp(10), 0, dp(10), 0);
+        query.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                h.removeCallbacks(doSearch);
+                h.postDelayed(doSearch, 280);
+            }
+        });
+        query.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int action, KeyEvent ev) {
+                if (action == EditorInfo.IME_ACTION_SEARCH) {
+                    hideIme();
+                    h.removeCallbacks(doSearch);
+                    doSearch.run();
+                    return true;
+                }
+                return false;
+            }
+        });
+        bar.addView(query, new LinearLayout.LayoutParams(0, dp(40), 1));
+        bar.addView(iconBtn(Hole.Icon.CLOSE, 38, new Runnable() {
+            @Override
+            public void run() {
+                closeMini();
+            }
+        }), withLeft(4));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, -2);
+        bp.topMargin = dp(8);
+        m.addView(bar, bp);
+
+        resultsScroll = new ScrollView(this);
+        resultsScroll.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN) hideIme();
+                return false;
+            }
+        });
+        results = new LinearLayout(this);
+        results.setOrientation(LinearLayout.VERTICAL);
+        resultsScroll.addView(results, new FrameLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, dp(180));
+        rp.topMargin = dp(6);
+        m.addView(resultsScroll, rp);
+
+        TextView open = new TextView(this);
+        open.setText(T.s("Open Rofpalys"));
+        open.setTextColor(Hole.AMBER2);
+        open.setTextSize(12.5f);
+        open.setTypeface(Hole.head());
+        open.setGravity(Gravity.END);
+        open.setPadding(dp(8), dp(8), dp(8), dp(2));
+        open.setClickable(true);
+        open.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openRofpalys("search", query.getText().toString());
+            }
+        });
+        m.addView(open, new LinearLayout.LayoutParams(-1, -2));
+        return m;
+    }
+
+    private void hideIme() {
+        try {
+            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null && query != null) im.hideSoftInputFromWindow(query.getWindowToken(), 0);
+        } catch (Throwable ignore) {
+        }
+    }
+
+    private void openMini() {
+        if (miniOpen || root == null) return;
+        miniOpen = true;
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        savedY = lp.y;
+        seekView.setVisibility(View.GONE);
+        rowView.setVisibility(View.GONE);
+        mini.setVisibility(View.VISIBLE);
+        int room = dm.heightPixels - dp(8) - dp(182) - dp(8);                   // what is left under the top of the card, the search field and the link
+        resultsScroll.getLayoutParams().height = Math.max(dp(90), Math.min(dp(250), room));
+        resultsScroll.requestLayout();
+        lp.y = dp(8);
+        lp.x = Math.max(0, Math.min(lp.x, dm.widthPixels - dp(320)));
+        // the keyboard needs a window that can have the focus (the game may notice that it lost it, for as long as this is open)
+        lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+        try {
+            wm.updateViewLayout(root, lp);
+        } catch (Throwable ignore) {
+        }
+        h.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!miniOpen) return;
+                query.requestFocus();
+                try {
+                    InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (im != null) im.showSoftInput(query, 0);
+                } catch (Throwable ignore) {
+                }
+            }
+        }, 150);
+        search(query.getText().toString().trim());
+    }
+
+    private void closeMini() {
+        if (!miniOpen) return;
+        miniOpen = false;
+        hideIme();
+        h.removeCallbacks(doSearch);
+        seq++;
+        mini.setVisibility(View.GONE);
+        seekView.setVisibility(View.VISIBLE);
+        rowView.setVisibility(View.VISIBLE);
+        lp.flags |= WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+        lp.y = savedY;
+        try {
+            wm.updateViewLayout(root, lp);
+        } catch (Throwable ignore) {
+        }
+    }
+
+    private void addNote(String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(Hole.DIM);
+        t.setTextSize(12.5f);
+        t.setPadding(dp(6), dp(10), dp(6), dp(10));
+        results.addView(t);
+    }
+
+    /** asks the page of Rofpalys (it knows the songs); the answer comes back as a list of {id, title, artist} */
+    private void search(final String q) {
+        final int my = ++seq;
+        results.removeAllViews();
+        if (q.isEmpty()) return;
+        RofpalysActivity a = RofpalysActivity.current;
+        if (a == null || !a.onServerPage()) {
+            addNote(T.s("Open Rofpalys, sign in and play a song first."));
+            return;
+        }
+        String js = "(function(){try{var r=RW.lib.search(" + JSONObject.quote(q) + ",30).songs||[];return JSON.stringify(r.map(function(s){return{id:s.id,title:s.title,artist:s.artist||''}}));}catch(e){return '[]';}})()";
+        a.eval(js, new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String v) {
+                if (my != seq || root == null) return;
+                showResults(q, v);
+            }
+        });
+    }
+
+    private void showResults(String q, String raw) {
+        results.removeAllViews();
+        final List<String> ids = new ArrayList<>();
+        List<String[]> info = new ArrayList<>();
+        try {
+            Object o = new JSONTokener(raw == null ? "[]" : raw).nextValue();           // the result of the script comes back as a quoted string
+            JSONArray ja = new JSONArray(o instanceof String ? (String) o : "[]");
+            for (int i = 0; i < ja.length(); i++) {
+                JSONObject s = ja.getJSONObject(i);
+                String id = s.optString("id", "");
+                if (id.isEmpty()) continue;
+                ids.add(id);
+                info.add(new String[]{s.optString("title", ""), s.optString("artist", "")});
+            }
+        } catch (Exception ignore) {
+            // no answer we can read: shown as "no songs found"
+        }
+        if (ids.isEmpty()) {
+            addNote(T.s("No songs found"));
+            return;
+        }
+        for (int i = 0; i < ids.size(); i++) results.addView(resultRow(ids, i, info.get(i)[0], info.get(i)[1], q));
+    }
+
+    private View resultRow(final List<String> ids, final int index, String t, String ar, final String q) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(4), dp(4), dp(4), dp(4));
+        ImageView iv = new ImageView(this);
+        iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        iv.setBackground(box(0xFF14101F, Hole.EDGE, 8));
+        iv.setClipToOutline(true);
+        r.addView(iv, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        loadCover(ids.get(index), iv);
+        LinearLayout tx = new LinearLayout(this);
+        tx.setOrientation(LinearLayout.VERTICAL);
+        tx.setPadding(dp(10), 0, dp(4), 0);
+        TextView tt = new TextView(this);
+        tt.setText(t);
+        tt.setTextColor(Hole.TEXT);
+        tt.setTextSize(13.5f);
+        tt.setTypeface(Hole.head());
+        tt.setSingleLine(true);
+        tt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        tx.addView(tt);
+        TextView aa = new TextView(this);
+        aa.setText(ar);
+        aa.setTextColor(Hole.DIM);
+        aa.setTextSize(11.5f);
+        aa.setSingleLine(true);
+        aa.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        tx.addView(aa);
+        r.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+        r.setTag(tt);
+        r.setClickable(true);
+        r.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                playResult(ids, index, q);
+            }
+        });
+        return r;
+    }
+
+    /** plays the tapped song, with the other results after it (like tapping it in the search page of Rofpalys) */
+    private void playResult(List<String> ids, int index, String q) {
+        RofpalysActivity a = RofpalysActivity.current;
+        if (a == null) return;
+        String js = "(function(){try{RW.player.playList(" + new JSONArray(ids) + "," + index + ",{name:" + JSONObject.quote(q)
+                + ",href:'#/search/'+encodeURIComponent(" + JSONObject.quote(q) + ")});}catch(e){}})()";
+        a.eval(js, null);
+        hideIme();
+        for (int k = 0; k < results.getChildCount(); k++) {
+            Object tag = results.getChildAt(k).getTag();
+            if (tag instanceof TextView) ((TextView) tag).setTextColor(k == index ? Hole.AMBER2 : Hole.TEXT);
+        }
+    }
+
+    /** the small cover of a song from the server of Rofpalys (with the cookie of the signed-in page) */
+    private void loadCover(final String id, final ImageView iv) {
+        Bitmap have = covers.get(id);
+        if (have != null) {
+            iv.setImageBitmap(have);
+            return;
+        }
+        iv.setTag(id);
+        RofpalysActivity a = RofpalysActivity.current;
+        if (a == null || pool == null) return;
+        final String base = a.serverOrigin();
+        if (base.isEmpty()) return;
+        final String cookie = CookieManager.getInstance().getCookie(base);
+        try {
+            pool.execute(new Runnable() {
+                @Override
+                public void run() {
+                    HttpURLConnection cn = null;
+                    try {
+                        cn = (HttpURLConnection) new URL(base + "/api/cover/" + URLEncoder.encode(id, "UTF-8") + "?s=96").openConnection();
+                        cn.setConnectTimeout(4000);
+                        cn.setReadTimeout(6000);
+                        if (cookie != null) cn.setRequestProperty("Cookie", cookie);
+                        InputStream in = cn.getInputStream();
+                        final Bitmap b = BitmapFactory.decodeStream(in);
+                        in.close();
+                        if (b == null) return;
+                        covers.put(id, b);
+                        h.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (id.equals(iv.getTag())) iv.setImageBitmap(b);
+                            }
+                        });
+                    } catch (Throwable ignore) {
+                        // no cover: the dark square stays
+                    } finally {
+                        if (cn != null) cn.disconnect();
                     }
                 }
-                if (pick == null && !pref.isEmpty()) {
-                    for (MediaController m : l) if (m.getPackageName().equals(pref)) pick = m;
-                }
-                if (pick == null && !l.isEmpty()) pick = l.get(0);
-            } catch (Throwable ignore) {
-            }
+            });
+        } catch (Throwable ignore) {
+            // the service is closing
         }
-        if (ctl != null && (pick == null || !pick.getSessionToken().equals(ctl.getSessionToken()))) {
-            ctl.unregisterCallback(cb);
-            ctl = null;
-        }
-        if (pick != null && ctl == null) {
-            ctl = pick;
-            ctl.registerCallback(cb, h);
-        }
-        access.setVisibility(allowed ? View.GONE : View.VISIBLE);
-        show();
     }
 
-    private Bitmap artOf(MediaMetadata m) {
-        if (m == null) return null;
-        Bitmap b = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
-        if (b == null) b = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
-        if (b == null) b = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-        return b;
-    }
+    // ---------------------------------------------------------------- the song
 
     private void show() {
         if (root == null) return;
-        MediaMetadata m = ctl != null ? ctl.getMetadata() : null;
-        PlaybackState s = ctl != null ? ctl.getPlaybackState() : null;
-        boolean playing = s != null && s.getState() == PlaybackState.STATE_PLAYING;
-        CharSequence t = m != null ? m.getText(MediaMetadata.METADATA_KEY_TITLE) : null;
-        CharSequence a = m != null ? m.getText(MediaMetadata.METADATA_KEY_ARTIST) : null;
-        title.setText(t != null ? t : T.s("No music playing"));
-        artist.setText(a != null ? a : (ctl != null ? ctl.getPackageName() : T.s("Tap the picture to open the music app")));
-        Bitmap b = artOf(m);
-        if (b != null) {
+        String t = RofpalysPlayback.sTitle;
+        boolean has = !t.isEmpty();
+        boolean playing = has && RofpalysPlayback.sPlaying;
+        title.setText(has ? t : T.s("No music playing"));
+        artist.setText(has ? RofpalysPlayback.sArtist : T.s("Tap the picture to open Rofpalys"));
+        Bitmap b = RofpalysPlayback.artBitmap;
+        if (has && b != null && RofpalysPlayback.sId.equals(RofpalysPlayback.artSong)) {
             art.setImageBitmap(b);
             bubbleArt.setImageBitmap(roundCrop(b));
         } else {
@@ -501,23 +803,20 @@ public class MusicWidget extends Service {
         return String.format(Locale.US, "%d:%02d", s / 60, s % 60);
     }
 
+    /** the place in the song: the one the page told, moved on by the time that passed while it plays */
     private long position() {
-        PlaybackState s = ctl != null ? ctl.getPlaybackState() : null;
-        if (s == null) return 0;
-        long pos = s.getPosition();
-        if (s.getState() == PlaybackState.STATE_PLAYING) {
-            pos += (long) ((SystemClock.elapsedRealtime() - s.getLastPositionUpdateTime()) * s.getPlaybackSpeed());
-        }
+        long pos = RofpalysPlayback.sPos;
+        if (RofpalysPlayback.sPlaying) pos += SystemClock.elapsedRealtime() - RofpalysPlayback.sPosAt;
         return pos;
     }
 
     private void progress() {
-        if (root == null || !expanded) return;
-        MediaMetadata m = ctl != null ? ctl.getMetadata() : null;
-        long dur = m != null ? m.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
-        long pos = Math.min(position(), dur > 0 ? dur : Long.MAX_VALUE);
+        if (root == null || !expanded || miniOpen) return;
+        long dur = RofpalysPlayback.sDur;
+        boolean has = !RofpalysPlayback.sTitle.isEmpty();
+        long pos = Math.max(0, Math.min(position(), dur > 0 ? dur : Long.MAX_VALUE));
         seek.set(dur > 0 ? pos / (float) dur : 0f, dur);
-        time.setText(dur > 0 ? clock(pos) + " / " + clock(dur) : (ctl != null ? clock(pos) : ""));
+        time.setText(has && dur > 0 ? clock(pos) + " / " + clock(dur) : "");
     }
 
     // ---------------------------------------------------------------- small views
@@ -550,10 +849,12 @@ public class MusicWidget extends Service {
 
         @Override
         public boolean onTouchEvent(MotionEvent e) {
-            if (dur <= 0 || ctl == null) return true;
+            if (dur <= 0) return true;
             float f = Math.max(0f, Math.min(1f, e.getX() / Math.max(1, getWidth())));
             if (e.getActionMasked() == MotionEvent.ACTION_UP) {
-                ctl.getTransportControls().seekTo((long) (f * dur));
+                RofpalysPlayback.sPos = (long) (f * dur);                    // show the new place at once; the page seeks and tells us again
+                RofpalysPlayback.sPosAt = SystemClock.elapsedRealtime();
+                RofpalysPlayback.command(String.format(Locale.US, "seek:%.1f", f * dur / 1000.0));
             } else if (e.getActionMasked() == MotionEvent.ACTION_DOWN || e.getActionMasked() == MotionEvent.ACTION_MOVE) {
                 set(f, dur);
             }

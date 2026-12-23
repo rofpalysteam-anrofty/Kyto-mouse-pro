@@ -2,6 +2,26 @@
 
 All notable changes to Kyto Mouse Pro. Newest first. The text of each GitHub Release comes from here (see `tools/release_notes.py`).
 
+## [0.9.0] - 2026-12-23 - Floating player for Rofpalys only, with cover and song search
+
+Not tested on a real phone by the author (see 0.6.0). The automatic build only proves that it compiles and that the helper-command tests pass.
+
+### Changed
+- **The floating player now controls Rofpalys only** (the built-in one). It no longer needs "song info" / notification access: the song, the cover and the progress come straight from Rofpalys. The notification-access service and its button in Gamespace > Music are gone.
+- **The picture is the cover of the song that plays in Rofpalys** (the Rofpalys logo only while nothing plays). The round button shows the cover too. **Tap the picture: Rofpalys opens on that song** (Now Playing); with nothing playing it opens Rofpalys itself.
+- The progress bar, previous / play / next and the volume buttons act on Rofpalys. Drag the progress bar to jump in the song.
+- Gamespace > Music: "Open music app" is now **Open Rofpalys**, the player's state is read from the real service, and the extra media-key row was removed (the player has its own buttons). Texts about song info were dropped.
+- The bottom tabs of Gamespace were given a minimum width and single-line labels, because a screenshot showed the last letter cut off ("MUSI"). This is a guess at the cause; please send a screenshot if it still happens.
+
+### Added
+- **Song search button** (magnifier) in the floating player: it opens a **small Rofpalys** over your game with a search field and a list of songs with covers. Tap a song and it plays (the other results follow it, like in the search page of Rofpalys). *Open Rofpalys* opens the full search page. Back or the X closes it.
+- New icons (search, close); all new texts in six languages.
+
+### Notes and limits
+- The floating player now lives in the same process as Rofpalys, so **swiping away the Kyto / Rofpalys card also removes the floating player and the music**. To use the search, Rofpalys must have been opened once, signed in, since the app was started (the list comes from its page).
+- While the search is open the little window can take the keyboard focus; a game may notice that it lost the focus until you close the search.
+- The search and the cover list ask your own Rofpalys server (version 5.19 or newer); nothing goes anywhere else.
+
 ## [0.8.0] - 2026-12-23 - Rofpalys inside the app
 
 Not tested on a real phone by the author (see 0.6.0). The automatic build only proves that it compiles and that the helper-command tests pass.

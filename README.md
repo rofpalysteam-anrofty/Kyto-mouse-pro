@@ -39,7 +39,7 @@ This is an independent, original app. It is not related to, and does not copy, a
 | Pointer | hold a key for a pointer during the match; arrow / dot / cross / ring / your own picture, follows the screen size |
 | In-game menu | the round **K** button: profile, keymap, settings, typing, music, task manager, system keys |
 | Game library | add your games, a profile for each, PLAY starts everything |
-| Music | control the song (Rofpalys or any player with a media notification) from the app, the menu and keyboard keys |
+| Music | a floating Rofpalys player (cover, progress, buttons, song search) over the game; media keys for any player |
 | Settings | highest mouse polling rate (125 / 250 / 500 / no limit), show touch points, indicator colour, pointer size |
 | Profiles | many layouts, duplicate, rename, export and import |
 | Pause key | one key hands the mouse and keyboard back to Android |
@@ -72,7 +72,9 @@ The APK is signed with a throw-away key until the owner of the repository adds a
 
 **Rofpalys is built in.** Pick **Rofpalys** on the start screen (or press and hold the app icon > Rofpalys). On its first screen type the address of your own Rofpalys server (the phone that runs `rofpalys web --tunnel`), sign in as in the Rofpalys app, and play. It has the same notification as the Rofpalys app (cover, progress, previous / play / next, also on the lock screen) and keeps playing when you leave it. It runs in its own process and its own card in the recent apps, so the music does not touch the mouse mapping; swiping that card away (or Kyto) ends the music. The Rofpalys web page's "Open in the app" button (`rofpalys://connect?...`) opens it too. Because it shows the Rofpalys of **your** server, the songs, accounts and chat stay on your server; this app keeps only the server address and the language.
 
-The **Music** tab (and the **K** menu) send the media keys that headphones send, so the song that is playing answers: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (the built-in one, or the separate app with its media notification, version 5.19 and newer) or any other player. Keys such as F7 - F12 can be bound to play / pause, next, previous and volume while you play. The app cannot show the song title.
+The **floating player** (Gamespace > Music, or its tile) controls the built-in Rofpalys only: its picture is the cover of the song that plays (tap it to open the song in Rofpalys), it has a progress bar, previous / play / next, volume and a **search button** that opens a small Rofpalys over the game - type, tap a song, it plays. It needs no notification access. It lives in the Rofpalys process, so swiping the Rofpalys / Kyto card away also closes it.
+
+The **K** menu (and Mobile PC > Music) send the media keys that headphones send, so the song that is playing answers: [Rofpalys](https://github.com/rofpalysteam-anrofty/Rofpalys-App) (the built-in one, or the separate app with its media notification, version 5.19 and newer) or any other player. Keys such as F7 - F12 can be bound to play / pause, next, previous and volume while you play. 
 
 ## Please read
 

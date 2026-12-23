@@ -445,6 +445,12 @@ final class T {
         IDN.put("Use Rofpalys (built in)", "Pakai Rofpalys (bawaan)");
         IDN.put("Rofpalys is built into this app: open it, type the address of your Rofpalys server once and play. Its notification answers these buttons, also with the screen off.", "Rofpalys sudah ada di dalam app ini: buka, masukkan alamat server Rofpalys-mu sekali, lalu putar. Notifikasinya menjawab tombol-tombol ini, juga saat layar mati.");
         IDN.put("Your own music server as an app: type its address once, then play your songs, also in the background.", "Server musikmu sendiri sebagai app: masukkan alamatnya sekali, lalu putar lagumu, juga di latar belakang.");
+        IDN.put("Tap the picture to open Rofpalys", "Ketuk gambar untuk membuka Rofpalys");
+        IDN.put("Search songs", "Cari lagu");
+        IDN.put("Open Rofpalys", "Buka Rofpalys");
+        IDN.put("Open Rofpalys, sign in and play a song first.", "Buka Rofpalys, masuk, lalu putar sebuah lagu dulu.");
+        IDN.put("No songs found", "Tidak ada lagu yang cocok");
+        IDN.put("A small Rofpalys player that floats over your game: song cover, progress, buttons and song search. Drag it anywhere, tap the picture to open the song in Rofpalys.", "Pemutar Rofpalys kecil yang melayang di atas gamemu: cover lagu, progres, tombol, dan pencari lagu. Geser ke mana saja, ketuk gambarnya untuk membuka lagunya di Rofpalys.");
     }
 
     private T() {
